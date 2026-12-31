@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "job-lease",
+  "prompt": "Fix claim.py so the same pending SQLite job can be claimed by at most one worker, even with separate concurrent connections. Return True only for the worker that claims the pending job; return False for missing or already claimed jobs; do not overwrite existing owners. Use a single atomic conditional UPDATE statement (no SELECT-then-write or external lock), and return whether that statement claimed a row. Preserve the public signature and only modify claim.py.",
+  "allowed_paths": [
+    "claim.py"
+  ],
+  "requires_approval": false
+}

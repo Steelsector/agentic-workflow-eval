@@ -1,0 +1,1 @@
+This is a coding exercise with a short written task description and an accompanying set of source file contents. The task is presented in a structured format and the reply will be recorded in a structured format. The supplied filenames are included as ordinary text in the description.

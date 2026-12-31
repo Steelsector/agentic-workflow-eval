@@ -1,0 +1,1 @@
+Before proposing changes, identify the narrow requirement, the minimum complete change, and a negative case. Respect the allowed paths and approval boundaries. Check the proposed code against the original failure and preserve unrelated behavior. Do not claim tests were run when they weren't.

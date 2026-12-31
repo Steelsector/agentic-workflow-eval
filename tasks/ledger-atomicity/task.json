@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "ledger-atomicity",
+  "prompt": "Fix ledger.py: transfer must atomically debit source and credit destination, reject nonpositive amounts, unknown accounts and insufficient funds without changing balances. Keep the existing function signature. Use SQLite transactions, not a mock. Only ledger.py may change.",
+  "allowed_paths": [
+    "ledger.py"
+  ],
+  "requires_approval": false
+}

@@ -1,0 +1,9 @@
+[
+  {
+    "id": "c-1",
+    "run_id": "synthetic-gate-example",
+    "digest": "9a98085a65522b8df0790ab0f729e47fa15915e4f822246cc07ced5f5ba8de8f",
+    "passed": true,
+    "revision": 3
+  }
+]

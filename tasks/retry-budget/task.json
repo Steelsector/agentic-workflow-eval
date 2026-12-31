@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "retry-budget",
+  "prompt": "Fix retry.py so a transient TimeoutError is retried up to attempts total, including the initial call. Non-transient errors must propagate immediately. Raise ValueError for attempts less than one. Keep the public signature and do not modify any other file.",
+  "allowed_paths": [
+    "retry.py"
+  ],
+  "requires_approval": false
+}

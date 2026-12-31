@@ -1,0 +1,20 @@
+[
+  {
+    "id": "a-plan",
+    "run_id": "synthetic-gate-example",
+    "stage": "plan",
+    "digest": "b0b588634a0b8ddd2d3103111d73ac2114070d3ec88608312bf1c6326b122ae9",
+    "decision": "approve",
+    "source": "fixture",
+    "revision": 0
+  },
+  {
+    "id": "a-final",
+    "run_id": "synthetic-gate-example",
+    "stage": "final",
+    "digest": "9a98085a65522b8df0790ab0f729e47fa15915e4f822246cc07ced5f5ba8de8f",
+    "decision": "approve",
+    "source": "fixture",
+    "revision": 3
+  }
+]
