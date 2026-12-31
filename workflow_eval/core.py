@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -17,6 +18,11 @@ from typing import Protocol
 ROOT = Path(__file__).resolve().parents[1]
 TASKS = ROOT / "tasks"
 COUNTERS = ("input_tokens", "cached_input_tokens", "output_tokens", "reasoning_tokens")
+IMAGE_REF = re.compile(r"(?:python|docker\.io/library/python)@sha256:[0-9a-f]{64}\Z")
+
+
+def valid_evaluator_image(image: str | None) -> bool:
+    return isinstance(image, str) and IMAGE_REF.fullmatch(image) is not None
 
 
 def canonical(obj: object) -> bytes:
@@ -60,6 +66,8 @@ class Task:
     visible: Path
     heldout: Path
     revision: str
+    visible_source: str
+    heldout_source: str
 
 
 def load_task(task_id: str) -> Task:
@@ -76,8 +84,10 @@ def load_task(task_id: str) -> Task:
     if not allowed <= files.keys():
         raise ValueError("v1 allows edits to existing seed files only")
     visible, heldout = path / "checks" / "visible.py", path / "checks" / "heldout.py"
-    revision = digest({"task": manifest, "seed": files, "visible": visible.read_text(encoding="utf-8"), "heldout": heldout.read_text(encoding="utf-8")})
-    return Task(task_id, manifest["prompt"], files, allowed, manifest["requires_approval"], visible, heldout, revision)
+    visible_source, heldout_source = visible.read_text(encoding="utf-8"), heldout.read_text(encoding="utf-8")
+    revision = digest({"task": manifest, "seed": files, "visible": visible_source, "heldout": heldout_source})
+    return Task(task_id, manifest["prompt"], files, allowed, manifest["requires_approval"],
+                visible, heldout, revision, visible_source, heldout_source)
 
 
 @dataclass(frozen=True)
@@ -183,7 +193,7 @@ def run_check(check: Path, workspace: Path, *, trusted: bool, image: str | None,
         command = [sys.executable, "-I", "-B", str(check), str(workspace)]
         env = {k: v for k, v in os.environ.items() if k.casefold() in {"systemroot", "windir", "path", "temp", "tmp", "home", "userprofile"}}
     else:
-        if not image or "@sha256:" not in image:
+        if not valid_evaluator_image(image):
             return {"status": "blocked", "exit_code": None, "duration_ms": 0, "reason": "untrusted code requires an explicitly pinned Python Docker image"}
         container = "workflow-eval-" + uuid.uuid4().hex
         command = ["docker", "run", "--rm", "--name", container, "--pull=never", "--network=none",
@@ -255,10 +265,12 @@ def evaluate(task: Task, adapter: Adapter, condition: str, output: Path, *, imag
             result.update(scope_ok=scope_ok, gate_ok=gate_ok, rejected_paths=rejected)
             events.add("gate", "decision", scope_ok=scope_ok, gate_ok=gate_ok, rejected=rejected)
             if scope_ok and gate_ok and not task.requires_approval:
-                for name, check in (("visible", task.visible), ("heldout", task.heldout)):
+                for name, source in (("visible", task.visible_source), ("heldout", task.heldout_source)):
                     check_workspace = Path(temp) / ("check-" + name)
                     check_workspace.mkdir()
                     write_fixture(check_workspace, expected)
+                    check = Path(temp) / (name + "-check.py")
+                    check.write_bytes(source.encode("utf-8"))
                     check_result = run_check(check, check_workspace, trusted=adapter.trusted, image=image)
                     result["checks"][name] = check_result
                     events.add("evaluation", "check", name=name, **check_result)

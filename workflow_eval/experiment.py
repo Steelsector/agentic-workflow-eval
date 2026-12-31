@@ -52,8 +52,8 @@ def reserve_case(output, experiment_id: str, index: int):
 def freeze_plan(experiment_id, repeats, max_calls, backend, model, reasoning, image, review_model=None, review_reasoning=None, base_url=None, tasks=TASK_IDS, conditions=CONDITIONS):
     """Freeze real configuration before execution, counting worst-case calls."""
     from dataclasses import asdict
-    from .core import ROOT, digest, harness_revision, load_task
-    if not experiment_id or backend not in ("codex", "local", "codex-review") or "@sha256:" not in image:
+    from .core import ROOT, digest, harness_revision, load_task, valid_evaluator_image
+    if not experiment_id or backend not in ("codex", "local", "codex-review") or not valid_evaluator_image(image):
         raise ValueError("invalid experiment configuration")
     if backend == "codex-review" and not (review_model and review_reasoning):
         raise ValueError("review pair requires explicit reviewer configuration")

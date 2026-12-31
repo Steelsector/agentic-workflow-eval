@@ -28,7 +28,8 @@ class RegressionTests(unittest.TestCase):
             visible, heldout = root / "visible.py", root / "heldout.py"
             visible.write_text("import sys\nfrom pathlib import Path\n(Path(sys.argv[1])/'protected.txt').write_text('contamination')\n")
             heldout.write_text("import sys\nfrom pathlib import Path\nassert (Path(sys.argv[1])/'protected.txt').read_text()=='immutable\\n'\n")
-            task = replace(load_task("retry-budget"), visible=visible, heldout=heldout)
+            task = replace(load_task("retry-budget"), visible=visible, heldout=heldout,
+                           visible_source=visible.read_text(), heldout_source=heldout.read_text())
             result = evaluate(task, ScriptedAdapter("bad"), "test", root/"runs")
             self.assertEqual(result["status"], "pass")
 

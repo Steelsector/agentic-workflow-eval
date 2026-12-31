@@ -7,7 +7,7 @@ import subprocess
 from pathlib import Path
 
 from .adapters import ScriptedAdapter
-from .core import COUNTERS, evaluate, load_task
+from .core import COUNTERS, evaluate, load_task, valid_evaluator_image
 from .codex_adapter import CodexProposalAdapter
 from .local_adapter import LocalChatAdapter
 from .experiment import condition_text, freeze_plan, schedule, validate_frozen_case, TASK_IDS, CONDITIONS
@@ -121,7 +121,7 @@ def main():
         print(json.dumps([asdict(case) for case in schedule(args.repeats, args.max_calls)], indent=2))
         return 0
     if args.command in ("model-run", "replay"):
-        if "@sha256:" not in args.docker_image:
+        if not valid_evaluator_image(args.docker_image):
             parser.error("The evaluator image must be pinned by digest")
         check = subprocess.run(["docker", "image", "inspect", args.docker_image], capture_output=True)
         if check.returncode:
@@ -152,6 +152,7 @@ def main():
             if args.model == "gpt-6.3-astra":
                 parser.error("Provide the installed local model ID explicitly")
             adapter = LocalChatAdapter(args.base_url, args.model)
+        task = load_task(args.task)
         experiment = None
         if bool(args.frozen_plan) != bool(args.experiment_id):
             parser.error("Experiment ID and frozen plan are required together")
@@ -164,7 +165,7 @@ def main():
             if args.frozen_plan:
                 try:
                     frozen = json.loads(args.frozen_plan.read_text(encoding="utf-8"))
-                    validate_frozen_case(frozen, experiment, load_task(args.task), args.condition, guidance, args.backend,
+                    validate_frozen_case(frozen, experiment, task, args.condition, guidance, args.backend,
                                          args.model, args.reasoning, args.docker_image, args.review_model, args.review_reasoning, args.base_url)
                 except (ValueError, KeyError, TypeError, OSError) as exc:
                     parser.error(str(exc))
@@ -178,7 +179,7 @@ def main():
                 register_and_reserve(ROOT / "runs", frozen, args.case_index)
             except (FileExistsError, ValueError) as exc:
                 parser.error(str(exc))
-        result = evaluate(load_task(args.task), adapter, guidance, args.out, image=args.docker_image, condition_name=args.condition, experiment=experiment)
+        result = evaluate(task, adapter, guidance, args.out, image=args.docker_image, condition_name=args.condition, experiment=experiment)
         print(json.dumps(result, indent=2))
         return 0 if result["status"] == "pass" else 1
     if args.command == "run":
