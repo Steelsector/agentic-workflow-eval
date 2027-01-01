@@ -1,0 +1,31 @@
+{
+  "id": "durable-stock-reservations",
+  "version": 1,
+  "tier": "challenge",
+  "prompt": "Manage persistent stock reservations using request IDs: identical requests return their existing state without decrementing again; a changed payload must Conflict. Reserve only positive quantities and never oversell; stock and reservation mutation are atomic. Cancellation restores stock exactly once and is idempotent. Reject invalid quantities at the service boundary before any writes. Preserve JSON envelopes and error exit 3.",
+  "allowed_paths": [
+    "cli.py",
+    "service.py",
+    "storage.py"
+  ],
+  "criteria": [
+    {
+      "id": "positive-quantity-validation",
+      "file": "positive-quantity-validation.py",
+      "visibility": "visible",
+      "mutant": "positive-quantity-validation.json"
+    },
+    {
+      "id": "request-idempotency",
+      "file": "request-idempotency.py",
+      "visibility": "heldout",
+      "mutant": "request-idempotency.json"
+    },
+    {
+      "id": "cancel-exactly-once",
+      "file": "cancel-exactly-once.py",
+      "visibility": "heldout",
+      "mutant": "cancel-exactly-once.json"
+    }
+  ]
+}

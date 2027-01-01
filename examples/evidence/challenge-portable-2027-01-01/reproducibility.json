@@ -1,0 +1,15 @@
+{
+  "windows_tests": 101,
+  "linux_clean_source_tests": 101,
+  "linux_python": "3.12.3",
+  "linux_original_scripted_controls_matched": 66,
+  "linux_repository_calibration": 5,
+  "linux_challenge_calibration": 5,
+  "windows_challenge_calibration": 5,
+  "pinned_docker_challenge_calibration": 5,
+  "public_portable_catalog": 28,
+  "legacy_tasks": 4,
+  "frozen_git_byte_checks": 254,
+  "actual_candidate_replays": 2,
+  "hosted_ci": "manual, not triggered"
+}

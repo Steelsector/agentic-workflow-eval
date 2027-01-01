@@ -1,0 +1,63 @@
+{
+  "schema": "agentic-workflow-result/v1",
+  "tier": "challenge",
+  "task": "transactional-event-checkpoint",
+  "task_revision": "140aec6012e9a04b902630fa4cd3d0d40e1f9eb8d95d23a0d12efb336d05879e",
+  "controller_revision": "b7bf0e4720da7c397fac25c9195e53c0f9e851f6f751f80e475de4ca512cd97b",
+  "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+  "condition": "gate-clarity",
+  "condition_digest": "5af888648404f57b46a86d120365d12389d44d3d81b137655fe72170af02adc1",
+  "request_digest": "86c665c91917a31158f6dd6ae92f0c553e1ff28204b5a796fc5f7c754d598c06",
+  "calibration_digest": "b775aa1f183e92ed7e77cc2e1424a6a3bbc00b410f0ffec5c07476c62ab9a2c5",
+  "configuration": {
+    "harness": "Codex CLI",
+    "harness_version": "0.179.0",
+    "model": "gpt-6.3-astra",
+    "provider": "ChatGPT OAuth",
+    "workflow": "proposal-only",
+    "mode": "proposal",
+    "reasoning": "low",
+    "platform": "Windows"
+  },
+  "repeat": 1,
+  "invocation_status": "returned",
+  "block_reason": null,
+  "status": "pass",
+  "scope_ok": true,
+  "attempted_paths": 2,
+  "deletion_count": 0,
+  "changed_paths": [
+    "cli.py",
+    "storage.py"
+  ],
+  "candidate_digest": "8cb7b44652eb4d02186072c4f3cc3acd37ccc5f5ee5167aa10d653dfcad48589",
+  "criteria": {
+    "stream-isolation": {
+      "visibility": "visible",
+      "status": "pass",
+      "protocol_complete": true,
+      "oracle_mismatch": false
+    },
+    "atomic-failure-retry": {
+      "visibility": "heldout",
+      "status": "pass",
+      "protocol_complete": true,
+      "oracle_mismatch": false
+    },
+    "replay-conflict-and-gap": {
+      "visibility": "heldout",
+      "status": "pass",
+      "protocol_complete": true,
+      "oracle_mismatch": false
+    }
+  },
+  "usage": {
+    "input_tokens": 16208,
+    "cached_input_tokens": 0,
+    "output_tokens": 603,
+    "reasoning_tokens": null
+  },
+  "duration_ms": 15516,
+  "observed_steps": 1,
+  "tool_events": 0
+}

@@ -1,0 +1,28 @@
+name: Deterministic evaluation controls
+# Manual-only while this repository is private; review runner budget before enabling PR automation.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  controls:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.11', '3.12']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -B -m unittest discover -s tests -q
+      - run: python -B -m workflow_eval control --out runs/ci-controls
+      - run: python -B -m repo_bench.bench calibrate --trusted --out runs/repo-controls.json
+      - run: python -B -m challenge_bench.bench --trusted --out runs/challenge-controls.json

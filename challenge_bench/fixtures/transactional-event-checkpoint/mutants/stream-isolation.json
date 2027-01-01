@@ -1,0 +1,3 @@
+{
+  "cli.py": "import json,sys,storage,service\npath,action,*args=sys.argv[1:]\nstorage.init(path)\nif action!=\"apply\": raise SystemExit(2)\nstream,seq,delta,*extra=args\ntry:\n    result=service.apply(path,'default',int(seq),int(delta),bool(extra and extra[0]==\"fail\"))\n    print(json.dumps(result))\nexcept (storage.Conflict,storage.Gap,storage.SimulatedFailure,ValueError) as e:\n    print(json.dumps({\"error\":type(e).__name__}))\n    raise SystemExit(3)\n"
+}

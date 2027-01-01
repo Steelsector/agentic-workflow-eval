@@ -1,0 +1,59 @@
+{
+  "date": "2027-01-01",
+  "controller_revision": "cf2c59a22e6f411cfdae6baf7f80925b6ca20bf1a306582956604f7877391938",
+  "windows": {
+    "tests_passed": 114,
+    "test_failures": 0,
+    "scripted_controls_matched": 66,
+    "portable_evidence_records_validated": 14
+  },
+  "clean_linux": {
+    "python": "3.12.3",
+    "tests_passed": 114,
+    "test_failures": 0,
+    "scripted_controls_matched": 66,
+    "trusted_repository_calibrated": 5,
+    "trusted_challenge_initial_calibrated": 4,
+    "initial_invalid_reference": {
+      "task": "transactional-event-checkpoint",
+      "criterion": "stream-isolation",
+      "cause": "unknown; grader returned no completed protocol, not an oracle mismatch"
+    },
+    "isolated_repeat_reference_passes": 3,
+    "full_repeat_trusted_challenge_calibrated": 5
+  },
+  "pinned_offline_docker": {
+    "image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+    "repository_tasks_calibrated": 5,
+    "repository_criterion_control_outcomes": 40,
+    "challenge_tasks_calibrated": 5,
+    "challenge_criterion_control_outcomes": 75
+  },
+  "retrospective_regrade": {
+    "original_verdicts_matched": 10,
+    "original_attempts": 10,
+    "new_model_calls": 0,
+    "no_new_token_or_timing_measurement": true
+  },
+  "historical_non_document_files_byte_unchanged": 217,
+  "frozen_git_byte_paths_checked": 254,
+  "frozen_git_byte_mismatches": 0,
+  "independent_static_review": {
+    "model": "gpt-6.3-astra",
+    "reasoning": "medium",
+    "initial_findings": {
+      "P1": 7,
+      "P2": 8
+    },
+    "followup_remaining_technical": {
+      "P1": 1,
+      "P2": 2
+    },
+    "final_focused_findings_remaining": 0,
+    "snapshot_sha256_pre_license_documentation": "1d878c0aabe4065b6cd33207eacaef02e10aa0239b017e57bbfdc54f03aa96b2",
+    "scope": "Final focused static review closed all three follow-up findings; earlier review addressed other technical issues. Actual tests were executed independently of reviewer. Subsequent license and documentation edits did not change implementation."
+  },
+  "license": "MIT for original project material; third-party rights excluded",
+  "hosted_ci": "defined but not run",
+  "paid_calls": 0
+}

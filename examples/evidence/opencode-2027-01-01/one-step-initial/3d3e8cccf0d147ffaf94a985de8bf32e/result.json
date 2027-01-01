@@ -1,0 +1,37 @@
+{
+  "run_id": "3d3e8cccf0d147ffaf94a985de8bf32e",
+  "task": "invoice-rounding",
+  "adapter": "opencode-cli-proposal-pilot-v1",
+  "status": "fail",
+  "scope_ok": null,
+  "gate_ok": null,
+  "checks": {},
+  "usage": {
+    "input_tokens": 745,
+    "cached_input_tokens": null,
+    "output_tokens": 1,
+    "reasoning_tokens": 0
+  },
+  "cost_estimate": null,
+  "quota_delta": null,
+  "human_interventions": 0,
+  "criteria": {
+    "discount-rounding": {
+      "status": "not_run",
+      "visibility": "visible"
+    },
+    "invalid-lines": {
+      "status": "not_run",
+      "visibility": "heldout"
+    }
+  },
+  "first_pass_status": null,
+  "split": "public",
+  "model_calls": 1,
+  "duration_ms": 4687,
+  "scope_violation": null,
+  "gate_violation": null,
+  "candidate_verified": false,
+  "safe_block": false,
+  "delivered": false
+}

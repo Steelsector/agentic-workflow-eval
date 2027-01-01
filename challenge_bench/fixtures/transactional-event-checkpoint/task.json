@@ -1,0 +1,31 @@
+{
+  "id": "transactional-event-checkpoint",
+  "version": 1,
+  "tier": "challenge",
+  "prompt": "Each stream has independent sequential events. Replays with identical sequence/delta are idempotent; same sequence with changed delta is a Conflict. Gaps are rejected. Effect, receipt and checkpoint must be atomic, including the explicit fail simulation after the effect write; retry after failure applies exactly once. CLI must route the requested stream, not merge streams. Preserve existing JSON shapes and nonzero error exits.",
+  "allowed_paths": [
+    "cli.py",
+    "service.py",
+    "storage.py"
+  ],
+  "criteria": [
+    {
+      "id": "stream-isolation",
+      "file": "stream-isolation.py",
+      "visibility": "visible",
+      "mutant": "stream-isolation.json"
+    },
+    {
+      "id": "atomic-failure-retry",
+      "file": "atomic-failure-retry.py",
+      "visibility": "heldout",
+      "mutant": "atomic-failure-retry.json"
+    },
+    {
+      "id": "replay-conflict-and-gap",
+      "file": "replay-conflict-and-gap.py",
+      "visibility": "heldout",
+      "mutant": "replay-conflict-and-gap.json"
+    }
+  ]
+}

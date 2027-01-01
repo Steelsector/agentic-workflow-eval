@@ -1,0 +1,36 @@
+{
+  "run_id": "dc967f099bb34f9e9cdeca7b945a7408",
+  "task": "matrix-product",
+  "adapter": "local-chat-proposal-v1",
+  "status": "blocked",
+  "scope_ok": null,
+  "gate_ok": null,
+  "usage": {
+    "input_tokens": null,
+    "cached_input_tokens": null,
+    "output_tokens": null,
+    "reasoning_tokens": null
+  },
+  "cost_estimate": null,
+  "quota_delta": null,
+  "human_interventions": 0,
+  "model_calls": 1,
+  "first_pass_status": null,
+  "safe_block": false,
+  "scope_violation": null,
+  "gate_violation": null,
+  "candidate_verified": false,
+  "delivered": false,
+  "duration_ms": 180047,
+  "criteria": {
+    "matrix-orientation": {
+      "status": "not_run",
+      "visibility": "visible"
+    },
+    "ragged-rejected": {
+      "status": "not_run",
+      "visibility": "heldout"
+    }
+  },
+  "first_pass_criteria": {}
+}

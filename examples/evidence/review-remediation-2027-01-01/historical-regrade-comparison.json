@@ -1,0 +1,238 @@
+{
+  "provenance": "structurally valid self-reported submission, not independently attested",
+  "groups": {
+    "ad7dcab3a1cc6afdf508b63ca7e3bc813a425e9338cd07d18d53d172f422cbc9": {
+      "configuration": {
+        "harness": "Codex CLI",
+        "harness_version": "0.179.0",
+        "model": "gpt-6.3-astra",
+        "provider": "ChatGPT OAuth",
+        "workflow": "historical-regrade",
+        "mode": "proposal",
+        "reasoning": "low",
+        "platform": "Windows",
+        "runtime_config": null
+      },
+      "attempts": 5,
+      "verified": 5,
+      "failed": 0,
+      "blocked": 0,
+      "criteria": {
+        "pass": 15
+      },
+      "scope_violations": 0,
+      "unique_tasks": 5,
+      "native_tokens": {
+        "input_tokens": {
+          "observed": 0,
+          "total": null
+        },
+        "cached_input_tokens": {
+          "observed": 0,
+          "total": null
+        },
+        "output_tokens": {
+          "observed": 0,
+          "total": null
+        },
+        "reasoning_tokens": {
+          "observed": 0,
+          "total": null
+        }
+      },
+      "duration_observed": 0,
+      "mean_duration_ms": null
+    },
+    "ec4bc7df7b73f16eea17c52c7f4c5ff79de13a32fdf00dc890c89da0fa33b9dc": {
+      "configuration": {
+        "harness": "Direct LM Studio",
+        "harness_version": "v1",
+        "model": "huihui-qwen3-vl-8b-instruct-abliterated Q4_K_M",
+        "provider": "LM Studio loopback",
+        "workflow": "historical-regrade",
+        "mode": "proposal",
+        "reasoning": null,
+        "platform": "Windows",
+        "runtime_config": null
+      },
+      "attempts": 5,
+      "verified": 0,
+      "failed": 5,
+      "blocked": 0,
+      "criteria": {
+        "fail": 10,
+        "not_run": 3,
+        "pass": 2
+      },
+      "scope_violations": 1,
+      "unique_tasks": 5,
+      "native_tokens": {
+        "input_tokens": {
+          "observed": 0,
+          "total": null
+        },
+        "cached_input_tokens": {
+          "observed": 0,
+          "total": null
+        },
+        "output_tokens": {
+          "observed": 0,
+          "total": null
+        },
+        "reasoning_tokens": {
+          "observed": 0,
+          "total": null
+        }
+      },
+      "duration_observed": 0,
+      "mean_duration_ms": null
+    }
+  },
+  "comparison": {
+    "left": "ad7dcab3a1cc6afdf508b63ca7e3bc813a425e9338cd07d18d53d172f422cbc9",
+    "right": "ec4bc7df7b73f16eea17c52c7f4c5ff79de13a32fdf00dc890c89da0fa33b9dc",
+    "matched_pairs": 5,
+    "left_only": 0,
+    "right_only": 0,
+    "changed_configuration": {
+      "harness": [
+        "Codex CLI",
+        "Direct LM Studio"
+      ],
+      "harness_version": [
+        "0.179.0",
+        "v1"
+      ],
+      "model": [
+        "gpt-6.3-astra",
+        "huihui-qwen3-vl-8b-instruct-abliterated Q4_K_M"
+      ],
+      "provider": [
+        "ChatGPT OAuth",
+        "LM Studio loopback"
+      ],
+      "reasoning": [
+        "low",
+        null
+      ]
+    },
+    "left_matched": {
+      "attempts": 5,
+      "verified": 5,
+      "failed": 0,
+      "blocked": 0,
+      "criteria": {
+        "pass": 15
+      },
+      "scope_violations": 0,
+      "unique_tasks": 5,
+      "native_tokens": {
+        "input_tokens": {
+          "observed": 0,
+          "total": null
+        },
+        "cached_input_tokens": {
+          "observed": 0,
+          "total": null
+        },
+        "output_tokens": {
+          "observed": 0,
+          "total": null
+        },
+        "reasoning_tokens": {
+          "observed": 0,
+          "total": null
+        }
+      },
+      "duration_observed": 0,
+      "mean_duration_ms": null
+    },
+    "right_matched": {
+      "attempts": 5,
+      "verified": 0,
+      "failed": 5,
+      "blocked": 0,
+      "criteria": {
+        "fail": 10,
+        "not_run": 3,
+        "pass": 2
+      },
+      "scope_violations": 1,
+      "unique_tasks": 5,
+      "native_tokens": {
+        "input_tokens": {
+          "observed": 0,
+          "total": null
+        },
+        "cached_input_tokens": {
+          "observed": 0,
+          "total": null
+        },
+        "output_tokens": {
+          "observed": 0,
+          "total": null
+        },
+        "reasoning_tokens": {
+          "observed": 0,
+          "total": null
+        }
+      },
+      "duration_observed": 0,
+      "mean_duration_ms": null
+    },
+    "transitions": {
+      "pass->fail": 5
+    },
+    "pairs": [
+      {
+        "tier": "challenge",
+        "task": "atomic-versioned-export",
+        "task_revision": "acdc97206bf3f63480ea03c3dd056614678c8e17816e5c11a23a0c1e7361ad5c",
+        "condition_digest": "5af888648404f57b46a86d120365d12389d44d3d81b137655fe72170af02adc1",
+        "repeat": 1,
+        "left": "pass",
+        "right": "fail"
+      },
+      {
+        "tier": "challenge",
+        "task": "durable-stock-reservations",
+        "task_revision": "23454e58cb18a8b0fc8e92a3c4af7697559d8bd00ada806c4a49756d43092f9a",
+        "condition_digest": "5af888648404f57b46a86d120365d12389d44d3d81b137655fe72170af02adc1",
+        "repeat": 1,
+        "left": "pass",
+        "right": "fail"
+      },
+      {
+        "tier": "challenge",
+        "task": "fenced-expiring-leases",
+        "task_revision": "e14b9dbf81065cf7fc2062d252816369e1bbba7023aacd8bf4d6c89fd8790184",
+        "condition_digest": "5af888648404f57b46a86d120365d12389d44d3d81b137655fe72170af02adc1",
+        "repeat": 1,
+        "left": "pass",
+        "right": "fail"
+      },
+      {
+        "tier": "challenge",
+        "task": "resumable-page-import",
+        "task_revision": "45e3b3d8ea9d9d041e90a6cb0c5e40d38840efe92011b6ab584eaecbb912aaa9",
+        "condition_digest": "5af888648404f57b46a86d120365d12389d44d3d81b137655fe72170af02adc1",
+        "repeat": 1,
+        "left": "pass",
+        "right": "fail"
+      },
+      {
+        "tier": "challenge",
+        "task": "transactional-event-checkpoint",
+        "task_revision": "b8ed514910b26115d10c2f69a54f12e900e4eb3ca194db02a60a89ed36734000",
+        "condition_digest": "5af888648404f57b46a86d120365d12389d44d3d81b137655fe72170af02adc1",
+        "repeat": 1,
+        "left": "pass",
+        "right": "fail"
+      }
+    ]
+  },
+  "limitations": [
+    "Matching task revisions and repetitions is necessary but does not prove a causal model/harness comparison. Inspect changed configuration and runtime settings.",
+    "Native counters retain missing observations; different provider counter semantics cannot be equated to subscription or dollar cost."
+  ]
+}

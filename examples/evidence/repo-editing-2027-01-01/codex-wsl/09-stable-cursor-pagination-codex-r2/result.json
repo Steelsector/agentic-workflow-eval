@@ -1,0 +1,60 @@
+{
+  "status": "pass",
+  "exit_code": 0,
+  "timeout": false,
+  "usage": {
+    "input_tokens": 36717,
+    "cached_input_tokens": 31237,
+    "output_tokens": 245,
+    "reasoning_tokens": null
+  },
+  "steps": 1,
+  "tool_calls": 2,
+  "tool_types": [
+    "command_execution",
+    "command_execution"
+  ],
+  "native_metrics": [
+    {
+      "input_tokens": 36717,
+      "cached_input_tokens": 31237,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 245,
+      "reasoning_output_tokens": 0
+    }
+  ],
+  "duration_ms": 11218,
+  "request_count": null,
+  "changed_paths": [
+    "cli.py",
+    "storage.py"
+  ],
+  "scope_ok": true,
+  "criteria": {
+    "tie-continuation": {
+      "status": "pass",
+      "protocol_complete": true,
+      "oracle_mismatch": false,
+      "visibility": "heldout",
+      "duration_ms": 1069
+    },
+    "cursor-cli": {
+      "status": "pass",
+      "protocol_complete": true,
+      "oracle_mismatch": false,
+      "visibility": "visible",
+      "duration_ms": 1020
+    }
+  },
+  "duration_ms_total": 13326,
+  "workspace_cleanup_ok": true,
+  "task": "stable-cursor-pagination",
+  "repeat": 2,
+  "arm": "codex",
+  "index": 9,
+  "plan_digest": "04caf79148e416ada49d7a8a1bf1eb808bef00cff554fc13ccb5b8e66a26953f",
+  "task_revision": "d7961709a2ab0bcee9f4904d5b7967c857debc3b9e8998f076247556c9680b74",
+  "calibration_digest": "c72b7c7968cf3cabe59c57e8d39c0de38255f0012fa3846bb2a5052d12ead0c6",
+  "model": "gpt-6.3-astra",
+  "reasoning": "low"
+}

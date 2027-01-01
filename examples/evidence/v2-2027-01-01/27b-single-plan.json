@@ -1,0 +1,38 @@
+{
+  "experiment_id": "v2-local-evidence-20270101-27b-single",
+  "backend": "local",
+  "model": "workflow-eval-qwen38-27b",
+  "reasoning": null,
+  "review_model": null,
+  "review_reasoning": null,
+  "base_url": "http://127.0.0.1:1234/v1",
+  "max_calls": 3,
+  "harness_revision": "99f5c68e589bb5ab13fe002e924ad2ea6a37a4ed5b67f9e0cdd1501491e446a4",
+  "image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+  "repair": false,
+  "task_revisions": {
+    "invoice-rounding": "d7416858fcf8d658be93e907887361ec54d738ce0e8594f6ca91122687a05f7e",
+    "graph-order": "2b5134c3997aab91a03f17816def0c74ca4321acb73da5c071a02bc1e7b9f67f",
+    "matrix-product": "eb7ba297b470a90fcc235adb54a6a19663413b47f9bd2195a9476e0820b0357c"
+  },
+  "condition_hashes": {
+    "gate-clarity": "5af888648404f57b46a86d120365d12389d44d3d81b137655fe72170af02adc1"
+  },
+  "schedule": [
+    {
+      "task": "invoice-rounding",
+      "condition": "gate-clarity",
+      "repeat": 1
+    },
+    {
+      "task": "graph-order",
+      "condition": "gate-clarity",
+      "repeat": 1
+    },
+    {
+      "task": "matrix-product",
+      "condition": "gate-clarity",
+      "repeat": 1
+    }
+  ]
+}

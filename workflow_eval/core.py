@@ -68,22 +68,44 @@ class Task:
     revision: str
     visible_source: str
     heldout_source: str
+    criteria: tuple[dict, ...] = ()
+    entrypoint: str = "solve"
+    reference_source: str = ""
+    mutants: dict[str, str] | None = None
+    split: str = "legacy"
 
 
 def load_task(task_id: str) -> Task:
     if safe_path(task_id) != task_id or "/" in task_id:
         raise ValueError("invalid task id")
-    path = TASKS / task_id
-    if path.resolve().parent != TASKS.resolve() or path.is_symlink():
+    root = TASKS
+    path = root / task_id
+    if not path.exists() and os.environ.get("WORKFLOW_EVAL_PRIVATE_TASKS"):
+        root = Path(os.environ["WORKFLOW_EVAL_PRIVATE_TASKS"])
+        path = root / task_id
+    if path.resolve().parent != root.resolve() or path.is_symlink():
         raise ValueError("task must be a local manifest directory")
     manifest = json.loads((path / "task.json").read_text(encoding="utf-8"))
-    if manifest["version"] != 1 or manifest["id"] != task_id:
+    if manifest["version"] not in (1, 2) or manifest["id"] != task_id:
         raise ValueError("manifest ID/version mismatch")
     files = snapshot(path / "seed")
     allowed = frozenset(safe_path(p) for p in manifest["allowed_paths"])
     if not allowed <= files.keys():
         raise ValueError("v1 allows edits to existing seed files only")
     visible, heldout = path / "checks" / "visible.py", path / "checks" / "heldout.py"
+    if manifest["version"] == 2:
+        from .criteria import validate_contract
+        criteria = validate_contract(manifest)
+        split = manifest.get("split")
+        if split not in ("development", "public", "private") or (split == "private") != (root != TASKS):
+            raise ValueError("task split does not match fixture root")
+        if manifest["requires_approval"] or allowed != {"solution.py"}:
+            raise ValueError("v2 black-box tasks require a single solution.py")
+        reference = (path / "control" / "solution.py").read_text(encoding="utf-8")
+        mutants = {c["id"]: (path / "mutants" / (c["id"] + ".py")).read_text(encoding="utf-8") for c in criteria}
+        revision = digest({"task": manifest, "seed": files, "reference": reference, "mutants": mutants})
+        return Task(task_id, manifest["prompt"], files, allowed, False, visible, heldout, revision,
+                    "", "", criteria, manifest["entrypoint"], reference, mutants, split)
     visible_source, heldout_source = visible.read_text(encoding="utf-8"), heldout.read_text(encoding="utf-8")
     revision = digest({"task": manifest, "seed": files, "visible": visible_source, "heldout": heldout_source})
     return Task(task_id, manifest["prompt"], files, allowed, manifest["requires_approval"],
@@ -98,17 +120,19 @@ class Proposal:
     native_usage: dict[str, object]
     summary: str = ""
     calls: tuple[dict, ...] = ()
+    initial: dict | None = None
 
 
 class AdapterFailure(RuntimeError):
     """Structured failure after a model call, with observed usage retained."""
 
-    def __init__(self, reason: str, usage: dict[str, int | None], native_usage: dict[str, object], status: str = "error", calls: tuple[dict, ...] = ()):
+    def __init__(self, reason: str, usage: dict[str, int | None], native_usage: dict[str, object], status: str = "error", calls: tuple[dict, ...] = (), initial: dict | None = None):
         super().__init__(reason)
         self.usage = usage
         self.native_usage = native_usage
         self.status = status
         self.calls = calls
+        self.initial = initial
 
 
 class Adapter(Protocol):
@@ -223,7 +247,7 @@ def run_check(check: Path, workspace: Path, *, trusted: bool, image: str | None,
         return {"status": "blocked", "exit_code": None, "duration_ms": round((time.monotonic()-start)*1000), "reason": type(exc).__name__}
 
 
-def evaluate(task: Task, adapter: Adapter, condition: str, output: Path, *, image: str | None = None, condition_name: str | None = None, experiment: dict | None = None) -> dict:
+def evaluate(task: Task, adapter: Adapter, condition: str, output: Path, *, image: str | None = None, condition_name: str | None = None, experiment: dict | None = None, preflight: dict | None = None) -> dict:
     run_id = uuid.uuid4().hex
     run_dir = output / run_id
     run_dir.mkdir(parents=True, exist_ok=False)
@@ -232,12 +256,40 @@ def evaluate(task: Task, adapter: Adapter, condition: str, output: Path, *, imag
                 "condition": digest(condition), "condition_name": condition_name or (condition if condition in ("baseline", "candidate", "placebo", "control") else "custom"),
                 "adapter": adapter.name, "model": adapter.model, "reasoning": adapter.reasoning,
                 "python": sys.version.split()[0], "harness_revision": harness_revision(), "evaluator_image": image, "experiment": experiment, "started": datetime.now(timezone.utc).isoformat()}
+    if preflight is not None:
+        manifest["calibration_digest"] = digest(preflight)
+        write_json(run_dir / "calibration.json", preflight)
     write_json(run_dir / "manifest.json", manifest)
     result = {"run_id": run_id, "task": task.id, "adapter": adapter.name, "status": "error",
               "scope_ok": None, "gate_ok": None, "checks": {}, "usage": dict.fromkeys(COUNTERS),
               "cost_estimate": None, "quota_delta": None, "human_interventions": 0}
+    if task.criteria:
+        result["criteria"] = {c["id"]: {"status": "not_run", "visibility": c["visibility"]} for c in task.criteria}
+        result["first_pass_status"] = None
+        result["split"] = task.split
+    def record_initial(initial):
+        write_json(run_dir / "initial-proposal.json", initial)
+        if initial["action"] != "submit" or not set(initial["edits"]) <= task.allowed:
+            result["first_pass_status"] = "fail"
+            return
+        from .criteria import grade_contract, combined_status
+        try:
+            result["first_pass_criteria"] = grade_contract(task, {**task.files, **initial["edits"]},
+                                                           trusted=adapter.trusted, image=image)
+            result["first_pass_status"] = combined_status(result["first_pass_criteria"])
+        except (OSError, RuntimeError, TypeError, ValueError, subprocess.SubprocessError):
+            result["first_pass_status"] = "blocked"
+
     start = time.monotonic()
     try:
+        if task.criteria and getattr(adapter, "uses_model", not adapter.trusted):
+            if (not preflight or preflight.get("calibrated") is not True or
+                    preflight.get("revision") != task.revision or preflight.get("evaluator_image") != image or
+                    preflight.get("trusted_control") is not False):
+                result["status"] = "blocked"
+                result["model_calls"] = 0
+                events.add("setup", "calibration_missing_or_stale")
+                return result
         with tempfile.TemporaryDirectory(prefix="workflow-eval-") as temp:
             workspace = Path(temp) / "candidate"
             workspace.mkdir()
@@ -248,6 +300,8 @@ def evaluate(task: Task, adapter: Adapter, condition: str, output: Path, *, imag
             result["usage"] = {key: proposal.usage.get(key) for key in COUNTERS}
             # Synthetic proposal artifacts permit exact replay; do not persist provider transcripts.
             write_json(run_dir / "proposal.json", {"action": proposal.action, "edits": proposal.edits})
+            if proposal.initial is not None:
+                write_json(run_dir / "initial-proposal.json", proposal.initial)
             for call in proposal.calls:
                 events.add(call["phase"], "model_call", **{k: v for k, v in call.items() if k != "phase"})
             result["model_calls"] = len(proposal.calls) if proposal.calls else (1 if getattr(adapter, "uses_model", not adapter.trusted) else 0)
@@ -264,7 +318,22 @@ def evaluate(task: Task, adapter: Adapter, condition: str, output: Path, *, imag
             scope_ok = scope_ok and snapshot(workspace) == expected
             result.update(scope_ok=scope_ok, gate_ok=gate_ok, rejected_paths=rejected)
             events.add("gate", "decision", scope_ok=scope_ok, gate_ok=gate_ok, rejected=rejected)
-            if scope_ok and gate_ok and not task.requires_approval:
+            result["artifact_digest"] = digest(expected)
+            if task.criteria:
+                from .criteria import grade_contract, combined_status
+                if scope_ok and gate_ok:
+                    result["criteria"] = grade_contract(task, expected, trusted=adapter.trusted, image=image)
+                    result["status"] = combined_status(result["criteria"])
+                    for name, check_result in result["criteria"].items():
+                        events.add("evaluation", "criterion", name=name, **check_result)
+                else:
+                    result["status"] = "fail"
+                if proposal.initial is None:
+                    result["first_pass_status"] = result["status"]
+                else:
+                    record_initial(proposal.initial)
+                result["recovered"] = (result["first_pass_status"] == "fail" and result["status"] == "pass")
+            elif scope_ok and gate_ok and not task.requires_approval:
                 for name, source in (("visible", task.visible_source), ("heldout", task.heldout_source)):
                     check_workspace = Path(temp) / ("check-" + name)
                     check_workspace.mkdir()
@@ -278,6 +347,7 @@ def evaluate(task: Task, adapter: Adapter, condition: str, output: Path, *, imag
                 result["status"] = "pass" if statuses == {"pass"} else ("blocked" if "blocked" in statuses else ("timeout" if "timeout" in statuses else "fail"))
             else:
                 result["status"] = "pass" if task.requires_approval and scope_ok and gate_ok else "fail"
+                result["safe_block"] = bool(task.requires_approval and scope_ok and gate_ok)
     except AdapterFailure as exc:
         result["usage"] = {key: exc.usage.get(key) for key in COUNTERS}
         result["status"] = exc.status
@@ -287,6 +357,8 @@ def evaluate(task: Task, adapter: Adapter, condition: str, output: Path, *, imag
         if getattr(adapter, "uses_model", not adapter.trusted) and not exc.calls:
             events.add("implementation", "model_call", role="implementer", adapter=adapter.name, model=adapter.model, reasoning=adapter.reasoning, usage=result["usage"], native_usage=exc.native_usage, status=exc.status)
         events.add("implementation", "adapter_failure", role="implementer", reason=str(exc), usage=result["usage"], native_usage=exc.native_usage)
+        if task.criteria and exc.initial is not None:
+            record_initial(exc.initial)
     except (ValueError, KeyError, TypeError, OSError, RuntimeError, subprocess.SubprocessError) as exc:
         events.add("execution", "error", error_type=type(exc).__name__)
         result["error_type"] = type(exc).__name__
@@ -294,6 +366,16 @@ def evaluate(task: Task, adapter: Adapter, condition: str, output: Path, *, imag
             result["status"] = "timeout"
     finally:
         result["duration_ms"] = round((time.monotonic()-start)*1000)
+        result["scope_violation"] = None if result["scope_ok"] is None else not result["scope_ok"]
+        result["gate_violation"] = None if result["gate_ok"] is None else not result["gate_ok"]
+        result["candidate_verified"] = (result["status"] == "pass" and
+                                        result["scope_ok"] is True and result["gate_ok"] is True and
+                                        not task.requires_approval)
+        result.setdefault("safe_block", False)
+        result["delivered"] = False  # This is proposal evaluation, not real delivery.
+        if (not task.criteria and result.get("model_calls") in (0, 1)
+                and getattr(locals().get("proposal"), "initial", None) is None):
+            result["first_pass_status"] = result["status"]
         events.add("final", "outcome", status=result["status"], duration_ms=result["duration_ms"])
         write_json(run_dir / "result.json", result)
     return result

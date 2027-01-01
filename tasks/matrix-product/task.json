@@ -1,0 +1,222 @@
+{
+  "version": 2,
+  "id": "matrix-product",
+  "split": "public",
+  "family": "numerical",
+  "prompt": "Fix solve(a,b): multiply non-empty rectangular matrices (rows of numbers); reject incompatible or ragged matrices. Return row-major matrix, preserving dimensions. Edit only solution.py; preserve solve's signature. Return JSON-serializable values.",
+  "entrypoint": "solve",
+  "allowed_paths": [
+    "solution.py"
+  ],
+  "requires_approval": false,
+  "criteria": [
+    {
+      "id": "matrix-orientation",
+      "visibility": "visible",
+      "cases": [
+        {
+          "args": [
+            [
+              [
+                1,
+                2,
+                3
+              ],
+              [
+                4,
+                5,
+                6
+              ]
+            ],
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                5,
+                6
+              ]
+            ]
+          ],
+          "expected": {
+            "value": [
+              [
+                22,
+                28
+              ],
+              [
+                49,
+                64
+              ]
+            ]
+          }
+        },
+        {
+          "args": [
+            [
+              [
+                3,
+                4
+              ]
+            ],
+            [
+              [
+                2
+              ],
+              [
+                5
+              ]
+            ]
+          ],
+          "expected": {
+            "value": [
+              [
+                26
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ragged-rejected",
+      "visibility": "heldout",
+      "cases": [
+        {
+          "args": [
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4,
+                5
+              ]
+            ],
+            [
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ]
+          ],
+          "expected": {
+            "exception": "ValueError"
+          }
+        },
+        {
+          "args": [
+            [
+              [
+                1
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            [
+              [
+                4
+              ]
+            ]
+          ],
+          "expected": {
+            "exception": "ValueError"
+          }
+        },
+        {
+          "args": [
+            [
+              [
+                1,
+                2
+              ]
+            ],
+            [
+              [
+                1,
+                2
+              ]
+            ]
+          ],
+          "expected": {
+            "exception": "ValueError"
+          }
+        },
+        {
+          "args": [
+            [
+              [
+                1,
+                2
+              ]
+            ],
+            [
+              [
+                1,
+                2
+              ],
+              [
+                3
+              ]
+            ]
+          ],
+          "expected": {
+            "exception": "ValueError"
+          }
+        },
+        {
+          "args": [
+            [],
+            [
+              [
+                1
+              ]
+            ]
+          ],
+          "expected": {
+            "exception": "ValueError"
+          }
+        },
+        {
+          "args": [
+            [
+              [
+                1
+              ]
+            ],
+            []
+          ],
+          "expected": {
+            "exception": "ValueError"
+          }
+        },
+        {
+          "args": [
+            [
+              []
+            ],
+            [
+              [
+                1
+              ]
+            ]
+          ],
+          "expected": {
+            "exception": "ValueError"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+{
+  "service.py": "import json,storage\ndef export(source,target,fail=False):\n    with open(source,encoding=\"utf-8\") as f: data=json.load(f)\n    rows=data[\"rows\"]\n    if len({r[\"id\"] for r in rows})!=len(rows): raise ValueError(\"duplicate ID\")\n    normalized=[{\"id\":r[\"id\"],\"name\":r[\"name\"]} for r in rows]\n    return storage.write_snapshot(target,{\"rows\":normalized,\"version\":data[\"version\"]},fail)\n"
+}

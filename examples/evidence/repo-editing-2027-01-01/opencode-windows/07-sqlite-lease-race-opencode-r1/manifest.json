@@ -1,0 +1,11 @@
+{
+  "task": "sqlite-lease-race",
+  "repeat": 1,
+  "arm": "opencode",
+  "index": 7,
+  "plan_digest": "184eb8a467a716046b39c1f35a754c87500e9e066555808ec51ce06da023ea14",
+  "task_revision": "ec53865422c2f6cc326efeba8a3cbcf690ce37fa76a9e0ebbad20921e94d88c6",
+  "calibration_digest": "a2971ba9f0f2114f01032e10250bee2e3cd7de65b9bfca1c761da998df38f51a",
+  "model": "gpt-6.3-astra",
+  "reasoning": "low"
+}

@@ -1,0 +1,3 @@
+{
+  "cli.py": "import json,sys,storage,service\npath,action,*args=sys.argv[1:]\nstorage.init(path)\nif action==\"add\": value={\"id\":storage.add(path,args[0])}\nelif action==\"claim\":\n    owner,now,ttl=args\n    value=service.claim(path,owner,int(now),10)\nelif action==\"finish\":\n    id,owner,token,now=args\n    value=service.finish(path,int(id),owner,int(token),int(now))\nelse: raise SystemExit(2)\nprint(json.dumps(value))\n"
+}

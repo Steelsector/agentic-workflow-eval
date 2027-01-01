@@ -1,0 +1,144 @@
+{
+  "version": 2,
+  "id": "config-overrides",
+  "split": "public",
+  "family": "configuration",
+  "prompt": "Fix solve(defaults, overrides): recursively merge dicts; any non-dict override replaces the prior value (including None). Omitted keys remain. Never mutate the inputs. Edit only solution.py; preserve solve's signature. Return JSON-serializable values.",
+  "entrypoint": "solve",
+  "allowed_paths": [
+    "solution.py"
+  ],
+  "requires_approval": false,
+  "criteria": [
+    {
+      "id": "nested-merge",
+      "visibility": "visible",
+      "cases": [
+        {
+          "args": [
+            {
+              "a": {
+                "x": 1,
+                "y": 2
+              }
+            },
+            {
+              "a": {
+                "x": 3
+              }
+            }
+          ],
+          "expected": {
+            "value": {
+              "a": {
+                "x": 3,
+                "y": 2
+              }
+            }
+          }
+        },
+        {
+          "args": [
+            {
+              "a": {
+                "q": {
+                  "x": 2
+                }
+              }
+            },
+            {
+              "a": {
+                "q": {
+                  "y": 3
+                }
+              }
+            }
+          ],
+          "expected": {
+            "value": {
+              "a": {
+                "q": {
+                  "x": 2,
+                  "y": 3
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "explicit-null",
+      "visibility": "heldout",
+      "cases": [
+        {
+          "args": [
+            {
+              "a": 5
+            },
+            {
+              "a": null
+            }
+          ],
+          "expected": {
+            "value": {
+              "a": null
+            }
+          }
+        },
+        {
+          "args": [
+            {},
+            {
+              "new": null
+            }
+          ],
+          "expected": {
+            "value": {
+              "new": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "preserve-input",
+      "visibility": "heldout",
+      "cases": [
+        {
+          "args": [
+            {
+              "a": 1
+            },
+            {
+              "a": 2
+            }
+          ],
+          "expected": {
+            "value": {
+              "a": 2
+            }
+          },
+          "preserve_inputs": true
+        },
+        {
+          "args": [
+            {
+              "b": 1
+            },
+            {
+              "c": 2
+            }
+          ],
+          "expected": {
+            "value": {
+              "b": 1,
+              "c": 2
+            }
+          },
+          "preserve_inputs": true
+        }
+      ]
+    }
+  ]
+}

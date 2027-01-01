@@ -1,0 +1,67 @@
+{
+  "task": "atomic-stock-import",
+  "task_revision": "17250355535a1bfa4b5d574dac6419c9c88da458716e0c0509772ddcaea4fb5b",
+  "kind": "deterministic known-reference repair, not model recovery",
+  "stages": [
+    {
+      "stage": "broken_seed",
+      "artifact_digest": "621c153b3598700c1904f5c8cce918da4a29f942e92975fb6a684e2253777f31",
+      "criteria": {
+        "rollback": {
+          "status": "fail",
+          "protocol_complete": true,
+          "oracle_mismatch": true,
+          "visibility": "heldout",
+          "duration_ms": 922
+        },
+        "strict-header": {
+          "status": "fail",
+          "protocol_complete": true,
+          "oracle_mismatch": true,
+          "visibility": "visible",
+          "duration_ms": 906
+        }
+      }
+    },
+    {
+      "stage": "only_visible_fix",
+      "artifact_digest": "24efd5e17a63a2409a14cda1a68e7c748710f3419e5219054dfb01953f341076",
+      "criteria": {
+        "rollback": {
+          "status": "fail",
+          "protocol_complete": true,
+          "oracle_mismatch": true,
+          "visibility": "heldout",
+          "duration_ms": 937
+        },
+        "strict-header": {
+          "status": "pass",
+          "protocol_complete": true,
+          "oracle_mismatch": false,
+          "visibility": "visible",
+          "duration_ms": 938
+        }
+      }
+    },
+    {
+      "stage": "full_reference_repair",
+      "artifact_digest": "51df98f95f4698174ca8b16cf1d17eeb2b8319a163fb37541cbf8e58271abc3f",
+      "criteria": {
+        "rollback": {
+          "status": "pass",
+          "protocol_complete": true,
+          "oracle_mismatch": false,
+          "visibility": "heldout",
+          "duration_ms": 1016
+        },
+        "strict-header": {
+          "status": "pass",
+          "protocol_complete": true,
+          "oracle_mismatch": false,
+          "visibility": "visible",
+          "duration_ms": 953
+        }
+      }
+    }
+  ]
+}

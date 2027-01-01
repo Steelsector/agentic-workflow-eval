@@ -1,0 +1,20 @@
+[
+  {
+    "arm": "gpt",
+    "task": "fenced-expiring-leases",
+    "matches_claimed_result": true,
+    "independently_regraded_candidate": true,
+    "model_usage_or_authorship_verified": false,
+    "status": "pass",
+    "candidate_digest": "c97ad380220a1b8ae8a6fc3ac6e8cee3cca677f6ddc9068f91a826425e6ecb84"
+  },
+  {
+    "arm": "local",
+    "task": "fenced-expiring-leases",
+    "matches_claimed_result": true,
+    "independently_regraded_candidate": true,
+    "model_usage_or_authorship_verified": false,
+    "status": "fail",
+    "candidate_digest": "8868373b31e1a14700315308b2dd2e4c877430922d950fe1f5038457123b34d1"
+  }
+]

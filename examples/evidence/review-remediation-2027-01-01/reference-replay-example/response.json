@@ -1,0 +1,39 @@
+{
+  "schema": "agentic-workflow-adapter-response/v2",
+  "request_digest": "e858e46ec58f65c2f5b557fa3723995fba8054a6d1d58304006cbd60dd6bd581",
+  "configuration": {
+    "harness": "known-control",
+    "harness_version": "2",
+    "provider": "none",
+    "model": "none",
+    "workflow": "reference",
+    "mode": "proposal",
+    "reasoning": null,
+    "platform": "Windows",
+    "runtime_config": null
+  },
+  "repeat": 1,
+  "status": "returned",
+  "block_reason": null,
+  "edits": [
+    {
+      "path": "cli.py",
+      "content": "import json,sys,storage,service\r\npath,action,*args=sys.argv[1:]\r\nstorage.init(path)\r\nif action==\"add\": value={\"id\":storage.add(path,args[0])}\r\nelif action==\"claim\":\r\n    owner,now,ttl=args\r\n    value=service.claim(path,owner,int(now),int(ttl))\r\nelif action==\"finish\":\r\n    id,owner,token,now=args\r\n    value=service.finish(path,int(id),owner,int(token),int(now))\r\nelse: raise SystemExit(2)\r\nprint(json.dumps(value))\r\n"
+    },
+    {
+      "path": "storage.py",
+      "content": "import sqlite3\r\n\r\ndef connect(path):\r\n    db=sqlite3.connect(path,timeout=5)\r\n    db.row_factory=sqlite3.Row\r\n    return db\r\ndef init(path):\r\n    with connect(path) as db:\r\n        db.execute(\"CREATE TABLE IF NOT EXISTS jobs(id INTEGER PRIMARY KEY,payload TEXT NOT NULL,state TEXT NOT NULL DEFAULT 'ready',owner TEXT,token INTEGER NOT NULL DEFAULT 0,expires INTEGER)\")\r\ndef add(path,payload):\r\n    with connect(path) as db:\r\n        return db.execute(\"INSERT INTO jobs(payload) VALUES (?)\",(payload,)).lastrowid\r\ndef claim(path,owner,now,ttl):\r\n    with connect(path) as db:\r\n        db.execute(\"BEGIN IMMEDIATE\")\r\n        row=db.execute(\"SELECT id,payload,token FROM jobs WHERE state='ready' OR (state='running' AND expires<=?) ORDER BY id LIMIT 1\",(now,)).fetchone()\r\n        if row is None: return None\r\n        token=row[\"token\"]+1\r\n        db.execute(\"UPDATE jobs SET state='running',owner=?,token=?,expires=? WHERE id=?\",(owner,token,now+ttl,row[\"id\"]))\r\n        return {\"id\":row[\"id\"],\"payload\":row[\"payload\"],\"owner\":owner,\"token\":token,\"expires\":now+ttl}\r\ndef finish(path,id,owner,token,now):\r\n    with connect(path) as db:\r\n        changed=db.execute(\"UPDATE jobs SET state='done' WHERE id=? AND state='running' AND owner=? AND token=? AND expires>?\",(id,owner,token,now)).rowcount\r\n        return changed==1\r\n"
+    }
+  ],
+  "deletions": [],
+  "unexpected_paths": [],
+  "usage": {
+    "input_tokens": null,
+    "cached_input_tokens": null,
+    "output_tokens": null,
+    "reasoning_tokens": null
+  },
+  "duration_ms": null,
+  "observed_steps": null,
+  "tool_events": null
+}

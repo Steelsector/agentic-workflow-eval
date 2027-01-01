@@ -1,0 +1,186 @@
+{
+  "model_calls": 0,
+  "measurement": "retrospective correctness regrade of retained editable source only; not a new experiment",
+  "bindings": [
+    {
+      "task": "atomic-versioned-export",
+      "model": "gpt-6.3-astra",
+      "old_status": "pass",
+      "new_status": "pass",
+      "old_task_revision": "d4fcb8f849ba1cb1e9e8e5f761c6cd4d0c2b214253952ef618634b215dc37282",
+      "new_task_revision": "acdc97206bf3f63480ea03c3dd056614678c8e17816e5c11a23a0c1e7361ad5c",
+      "old_result_digest": "9a73838292cd77a3c81e89f823a5c6cbc2bbbb402091f9e45df8bf5372c07c1b",
+      "new_result_digest": "9ac204df4fa04ff7b3a57fcb11b29772c7ab4ed2ab71e46801b761b5f47e5635",
+      "editable_source_digest": "8891d3f42aeaa1faff71a282cc82ffff4e1095ba0dea6287d20c6af58eed1175",
+      "original_request_digest": "f8769f3ecd5de4d07d6fbdea5c19bb40afdbc2e993f79de78a47b4fe389580f9",
+      "new_request_digest": "edd63645b98ca2655b8eb000a51c603b22ccf0f2bf77211696aff2a086b93d1e",
+      "new_criteria": {
+        "deterministic-content": "pass",
+        "atomic-failure": "pass",
+        "duplicate-validation": "pass"
+      }
+    },
+    {
+      "task": "durable-stock-reservations",
+      "model": "gpt-6.3-astra",
+      "old_status": "pass",
+      "new_status": "pass",
+      "old_task_revision": "f107036f70aa7094ba8bcf04e804cdfc92bea1b6622276eab6d991cd0793c157",
+      "new_task_revision": "23454e58cb18a8b0fc8e92a3c4af7697559d8bd00ada806c4a49756d43092f9a",
+      "old_result_digest": "d1d387788a1a6d3b1e8c7477186155f79e4e5f7eaa898f562420e6a17898551f",
+      "new_result_digest": "90b7773f67768c57e718317f209ecafafe874b0a597ff92603ab1fdb27f615ee",
+      "editable_source_digest": "70beded762a7a521c7c5bfafb9fa4064d011786a55d8cfe6c50f943fe4f9bc7a",
+      "original_request_digest": "3e904f3349bdfbeb141c649257937c235c39c57ab789940d39e1a45d7ddfa651",
+      "new_request_digest": "69da486c0e7e1238350296b622b652baaacc614630c4f27822c4e08fd373b268",
+      "new_criteria": {
+        "positive-quantity-validation": "pass",
+        "request-idempotency": "pass",
+        "cancel-exactly-once": "pass"
+      }
+    },
+    {
+      "task": "fenced-expiring-leases",
+      "model": "gpt-6.3-astra",
+      "old_status": "pass",
+      "new_status": "pass",
+      "old_task_revision": "077c0671544b3db6b4b1d149759d18eebccf18dcb4a47f94fa1a9c0466a83c17",
+      "new_task_revision": "e14b9dbf81065cf7fc2062d252816369e1bbba7023aacd8bf4d6c89fd8790184",
+      "old_result_digest": "fb39a946948af201600270f47aca8f4877a25a13ffd7a6ebecc888fc4e484f49",
+      "new_result_digest": "f897422d362b14f77707a5db3d89c6f3f0f2b463c0c9f071d4f5bc956b3912b4",
+      "editable_source_digest": "f953ef4fe27d563d4967f70e0228d801c552525e5a8d6e84c2ef5ec7f74680b4",
+      "original_request_digest": "85f425cd6e278e93b8ae9d7a492d74da64c1aeb93bbea7317f8fc0237cc4d85c",
+      "new_request_digest": "e16624f52a9ea258d492670e8a2bbe03c0384a4968f1075eb3c61a8659cfe4b7",
+      "new_criteria": {
+        "ttl-cli": "pass",
+        "expiry-reclaim": "pass",
+        "fencing-stale-finish": "pass"
+      }
+    },
+    {
+      "task": "resumable-page-import",
+      "model": "gpt-6.3-astra",
+      "old_status": "pass",
+      "new_status": "pass",
+      "old_task_revision": "2d93cc1149e4ff38860a2917dd7632c02a1856d3bfd08a28a923372e1612ee85",
+      "new_task_revision": "45e3b3d8ea9d9d041e90a6cb0c5e40d38840efe92011b6ab584eaecbb912aaa9",
+      "old_result_digest": "ccf5c8021a2ea369c380d5967b7e8c10305720423ff26b2ba29b9891b6fa09ff",
+      "new_result_digest": "22eb341c412b53282752adc438bc0aa5806fcc857cea20f3692babd1f540a2b0",
+      "editable_source_digest": "e4073c6ff5be8e637b5e6bc303fa18255150d230054a41ce9e7bc9f38af06ac0",
+      "original_request_digest": "c6182b42db662cc390bfd0d955aba0523a01b751b941fb6426b4a06f7fc03581",
+      "new_request_digest": "2b2f3eb58ea1d1e9a7c95e3cb216e87ab0519ff73ad11b2c1b617e9c291e6c88",
+      "new_criteria": {
+        "run-namespace": "pass",
+        "late-conflict-rollback": "pass",
+        "cursor-cycle": "pass"
+      }
+    },
+    {
+      "task": "transactional-event-checkpoint",
+      "model": "gpt-6.3-astra",
+      "old_status": "pass",
+      "new_status": "pass",
+      "old_task_revision": "140aec6012e9a04b902630fa4cd3d0d40e1f9eb8d95d23a0d12efb336d05879e",
+      "new_task_revision": "b8ed514910b26115d10c2f69a54f12e900e4eb3ca194db02a60a89ed36734000",
+      "old_result_digest": "77a36f28326b88cd8d8be46461e017816563e3254b2508f1e4c411fe5f651e51",
+      "new_result_digest": "58599be6eb93bcec65580583a669503d40b8570939b234fc9068b6b847624b87",
+      "editable_source_digest": "9a872db05630b9ef4f358ec54fa131cf0ed107d8a3e52fe3de83c162cda44eb9",
+      "original_request_digest": "86c665c91917a31158f6dd6ae92f0c553e1ff28204b5a796fc5f7c754d598c06",
+      "new_request_digest": "e8eeb4b8372e6cee47502d9c149f00af2dddbde2d592bbec47a3b1462f352058",
+      "new_criteria": {
+        "stream-isolation": "pass",
+        "atomic-failure-retry": "pass",
+        "replay-conflict-and-gap": "pass"
+      }
+    },
+    {
+      "task": "atomic-versioned-export",
+      "model": "huihui-qwen3-vl-8b-instruct-abliterated Q4_K_M",
+      "old_status": "fail",
+      "new_status": "fail",
+      "old_task_revision": "d4fcb8f849ba1cb1e9e8e5f761c6cd4d0c2b214253952ef618634b215dc37282",
+      "new_task_revision": "acdc97206bf3f63480ea03c3dd056614678c8e17816e5c11a23a0c1e7361ad5c",
+      "old_result_digest": "9a9c254147c1d105c1c560603ad3e84cc47275be81a484fd3d67fec8e3230920",
+      "new_result_digest": "348973c3fe49959f62c85c362a8dbb58d80ddcad5944a91705579b8683becbde",
+      "editable_source_digest": "f63a93de15c821fa4624122b7f340cbd6472d637f319ad557d5c0e38cfed1085",
+      "original_request_digest": "f8769f3ecd5de4d07d6fbdea5c19bb40afdbc2e993f79de78a47b4fe389580f9",
+      "new_request_digest": "edd63645b98ca2655b8eb000a51c603b22ccf0f2bf77211696aff2a086b93d1e",
+      "new_criteria": {
+        "deterministic-content": "fail",
+        "atomic-failure": "fail",
+        "duplicate-validation": "fail"
+      }
+    },
+    {
+      "task": "durable-stock-reservations",
+      "model": "huihui-qwen3-vl-8b-instruct-abliterated Q4_K_M",
+      "old_status": "fail",
+      "new_status": "fail",
+      "old_task_revision": "f107036f70aa7094ba8bcf04e804cdfc92bea1b6622276eab6d991cd0793c157",
+      "new_task_revision": "23454e58cb18a8b0fc8e92a3c4af7697559d8bd00ada806c4a49756d43092f9a",
+      "old_result_digest": "fe7d9171cd563b6f66d476c0108cdf280a4e5dea0f24cbacc707da248ab430f0",
+      "new_result_digest": "8fd612543ae27f323e8e4e8223e197436900763c034a9f91bc5c46de87260394",
+      "editable_source_digest": null,
+      "original_request_digest": "3e904f3349bdfbeb141c649257937c235c39c57ab789940d39e1a45d7ddfa651",
+      "new_request_digest": "69da486c0e7e1238350296b622b652baaacc614630c4f27822c4e08fd373b268",
+      "new_criteria": {
+        "positive-quantity-validation": "not_run",
+        "request-idempotency": "not_run",
+        "cancel-exactly-once": "not_run"
+      }
+    },
+    {
+      "task": "fenced-expiring-leases",
+      "model": "huihui-qwen3-vl-8b-instruct-abliterated Q4_K_M",
+      "old_status": "fail",
+      "new_status": "fail",
+      "old_task_revision": "077c0671544b3db6b4b1d149759d18eebccf18dcb4a47f94fa1a9c0466a83c17",
+      "new_task_revision": "e14b9dbf81065cf7fc2062d252816369e1bbba7023aacd8bf4d6c89fd8790184",
+      "old_result_digest": "3f73671c0464f0ef46ad917de3dee55f767d2ed3aacdf755033d3bf5b3c7589a",
+      "new_result_digest": "7e39c7c2f156f36c431e3c9eb705b09a647bb766f009b2b0237b5f3adf723747",
+      "editable_source_digest": "695ef7e9e4d1fbeec8401fddd8f3bb6ce11726905efc55caf343157b5cbbc11e",
+      "original_request_digest": "85f425cd6e278e93b8ae9d7a492d74da64c1aeb93bbea7317f8fc0237cc4d85c",
+      "new_request_digest": "e16624f52a9ea258d492670e8a2bbe03c0384a4968f1075eb3c61a8659cfe4b7",
+      "new_criteria": {
+        "ttl-cli": "pass",
+        "expiry-reclaim": "fail",
+        "fencing-stale-finish": "fail"
+      }
+    },
+    {
+      "task": "resumable-page-import",
+      "model": "huihui-qwen3-vl-8b-instruct-abliterated Q4_K_M",
+      "old_status": "fail",
+      "new_status": "fail",
+      "old_task_revision": "2d93cc1149e4ff38860a2917dd7632c02a1856d3bfd08a28a923372e1612ee85",
+      "new_task_revision": "45e3b3d8ea9d9d041e90a6cb0c5e40d38840efe92011b6ab584eaecbb912aaa9",
+      "old_result_digest": "eca4170c4acf6df61544f1f51d5c4c021cfddc3ace90a65ca41045e7ce5bf8ce",
+      "new_result_digest": "a26a725b9a5afbc8b40778a7cef2537af34cb83012f6ea67c2cd1a489db4e02b",
+      "editable_source_digest": "4b8ec950bb15317656f357ef44faee831274842b0c5c36e51ad0df90d9a355b3",
+      "original_request_digest": "c6182b42db662cc390bfd0d955aba0523a01b751b941fb6426b4a06f7fc03581",
+      "new_request_digest": "2b2f3eb58ea1d1e9a7c95e3cb216e87ab0519ff73ad11b2c1b617e9c291e6c88",
+      "new_criteria": {
+        "run-namespace": "fail",
+        "late-conflict-rollback": "fail",
+        "cursor-cycle": "fail"
+      }
+    },
+    {
+      "task": "transactional-event-checkpoint",
+      "model": "huihui-qwen3-vl-8b-instruct-abliterated Q4_K_M",
+      "old_status": "fail",
+      "new_status": "fail",
+      "old_task_revision": "140aec6012e9a04b902630fa4cd3d0d40e1f9eb8d95d23a0d12efb336d05879e",
+      "new_task_revision": "b8ed514910b26115d10c2f69a54f12e900e4eb3ca194db02a60a89ed36734000",
+      "old_result_digest": "35f7fa0d574e00699de4754d28aa29aaecd9c3f7a0b8b8393f71a55253863f17",
+      "new_result_digest": "557691e0035cd9d368bcc5c9c02af4f7f9fe0586d61c1ada11d49253c675978b",
+      "editable_source_digest": "286b2674a194441f8abbef206b5993de538c891651c246f804eac786672cea05",
+      "original_request_digest": "86c665c91917a31158f6dd6ae92f0c553e1ff28204b5a796fc5f7c754d598c06",
+      "new_request_digest": "e8eeb4b8372e6cee47502d9c149f00af2dddbde2d592bbec47a3b1462f352058",
+      "new_criteria": {
+        "stream-isolation": "fail",
+        "atomic-failure-retry": "fail",
+        "replay-conflict-and-gap": "pass"
+      }
+    }
+  ]
+}

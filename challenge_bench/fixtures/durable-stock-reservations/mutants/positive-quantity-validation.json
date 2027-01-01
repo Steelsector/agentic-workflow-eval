@@ -1,0 +1,3 @@
+{
+  "service.py": "import storage\ndef reserve(path,req,sku,qty):\n    if not req or not sku or qty<0: raise ValueError(\"invalid reservation\")\n    return storage.reserve(path,req,sku,qty)\ndef cancel(path,req):\n    return storage.cancel(path,req)\n"
+}

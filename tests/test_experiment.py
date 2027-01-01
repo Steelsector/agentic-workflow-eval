@@ -52,3 +52,31 @@ class ExperimentTests(unittest.TestCase):
         for backend, reviewer, reasoning in (("codex", None, None), ("codex-review", "other", "low"), ("codex-review", "r", "high")):
             with self.subTest(backend=backend, reviewer=reviewer, reasoning=reasoning), self.assertRaises(ValueError):
                 validate_frozen_case(frozen, case, task, "baseline", "", backend, "m", "low", IMAGE, reviewer, reasoning)
+
+
+    def test_runtime_config_frozen_and_metadata_boundary(self):
+        record={"schema":"workflow-eval-runtime/v1","model_revision":"model-build","harness_version":"1",
+                "provider_runtime":"local-runtime","execution_platform":"Linux","context_window":8192,
+                "inference_settings":{"temperature":0,"max_output_tokens":2048},"reviewer_revision":None}
+        frozen=freeze_plan("runtime",1,1,"local","m",None,IMAGE,tasks=("retry-budget",),conditions=("baseline",),runtime_config=record)
+        case={"id":"runtime","case_index":0,"repeat":1}
+        validate_frozen_case(frozen,case,load_task("retry-budget"),"baseline","","local","m",None,IMAGE,runtime_config=record)
+        with self.assertRaises(ValueError):
+            validate_frozen_case(frozen,case,load_task("retry-budget"),"baseline","","local","m",None,IMAGE,runtime_config=dict(record,context_window=4096))
+        with self.assertRaises(ValueError):
+            freeze_plan("invalid",1,1,"local","m",None,IMAGE,tasks=("retry-budget",),conditions=("baseline",),runtime_config=dict(record,inference_settings={"unrecognized":"private-value"}))
+
+
+    def test_local_request_fields_cannot_be_falsely_declared(self):
+        record={"schema":"workflow-eval-runtime/v1","model_revision":"model-build","harness_version":"1",
+                "provider_runtime":"local-runtime","execution_platform":"Linux","context_window":8192,
+                "inference_settings":None,"reviewer_revision":None}
+        frozen=freeze_plan("local-request",1,1,"local","m",None,IMAGE,tasks=("retry-budget",),conditions=("baseline",),runtime_config=record)
+        self.assertEqual(frozen["runtime_config"]["inference_settings"],{"temperature":0,"max_output_tokens":2048,"stream":False})
+        case={"id":"local-request","case_index":0,"repeat":1}
+        for fields in ({"temperature":0.5},{"max_output_tokens":1024},{"stream":True}):
+            wrong=dict(record,inference_settings=fields)
+            with self.subTest(fields=fields),self.assertRaises(ValueError):
+                freeze_plan("wrong",1,1,"local","m",None,IMAGE,tasks=("retry-budget",),conditions=("baseline",),runtime_config=wrong)
+            with self.assertRaises(ValueError):
+                validate_frozen_case(frozen,case,load_task("retry-budget"),"baseline","","local","m",None,IMAGE,runtime_config=wrong)

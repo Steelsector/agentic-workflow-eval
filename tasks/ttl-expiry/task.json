@@ -1,0 +1,105 @@
+{
+  "version": 2,
+  "id": "ttl-expiry",
+  "split": "public",
+  "family": "cache",
+  "prompt": "Fix solve(records, now): records are [key,value,expires_at], newest occurrence wins. Return map of keys whose latest record expires strictly after now. Expired latest records suppress earlier values. Edit only solution.py; preserve solve's signature. Return JSON-serializable values.",
+  "entrypoint": "solve",
+  "allowed_paths": [
+    "solution.py"
+  ],
+  "requires_approval": false,
+  "criteria": [
+    {
+      "id": "exact-expiry",
+      "visibility": "visible",
+      "cases": [
+        {
+          "args": [
+            [
+              [
+                "a",
+                7,
+                10
+              ],
+              [
+                "b",
+                8,
+                11
+              ]
+            ],
+            10
+          ],
+          "expected": {
+            "value": {
+              "b": 8
+            }
+          }
+        },
+        {
+          "args": [
+            [
+              [
+                "a",
+                1,
+                0
+              ]
+            ],
+            0
+          ],
+          "expected": {
+            "value": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "latest-wins",
+      "visibility": "heldout",
+      "cases": [
+        {
+          "args": [
+            [
+              [
+                "a",
+                7,
+                20
+              ],
+              [
+                "a",
+                8,
+                15
+              ]
+            ],
+            10
+          ],
+          "expected": {
+            "value": {
+              "a": 8
+            }
+          }
+        },
+        {
+          "args": [
+            [
+              [
+                "a",
+                7,
+                20
+              ],
+              [
+                "a",
+                8,
+                9
+              ]
+            ],
+            10
+          ],
+          "expected": {
+            "value": {}
+          }
+        }
+      ]
+    }
+  ]
+}

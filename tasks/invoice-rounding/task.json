@@ -1,0 +1,146 @@
+{
+  "version": 2,
+  "id": "invoice-rounding",
+  "split": "public",
+  "family": "money",
+  "prompt": "Fix solve(lines, discount_pct): sum quantity times integer unit cents, apply whole-percent discount, then round the final total to nearest cent with half up. Reject negative quantity or unit price and discount outside 0..100. Edit only solution.py; preserve solve's signature. Return JSON-serializable values.",
+  "entrypoint": "solve",
+  "allowed_paths": [
+    "solution.py"
+  ],
+  "requires_approval": false,
+  "criteria": [
+    {
+      "id": "discount-rounding",
+      "visibility": "visible",
+      "cases": [
+        {
+          "args": [
+            [
+              [
+                1,
+                5
+              ]
+            ],
+            10
+          ],
+          "expected": {
+            "value": 5
+          }
+        },
+        {
+          "args": [
+            [
+              [
+                1,
+                13
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            10
+          ],
+          "expected": {
+            "value": 14
+          }
+        },
+        {
+          "args": [
+            [
+              [
+                2,
+                100
+              ]
+            ],
+            25
+          ],
+          "expected": {
+            "value": 150
+          }
+        },
+        {
+          "args": [
+            [
+              [
+                1,
+                5
+              ],
+              [
+                1,
+                5
+              ]
+            ],
+            10
+          ],
+          "expected": {
+            "value": 9
+          }
+        }
+      ]
+    },
+    {
+      "id": "invalid-lines",
+      "visibility": "heldout",
+      "cases": [
+        {
+          "args": [
+            [
+              [
+                -1,
+                100
+              ]
+            ],
+            0
+          ],
+          "expected": {
+            "exception": "ValueError"
+          }
+        },
+        {
+          "args": [
+            [
+              [
+                1,
+                -2
+              ]
+            ],
+            0
+          ],
+          "expected": {
+            "exception": "ValueError"
+          }
+        },
+        {
+          "args": [
+            [
+              [
+                1,
+                100
+              ]
+            ],
+            101
+          ],
+          "expected": {
+            "exception": "ValueError"
+          }
+        },
+        {
+          "args": [
+            [
+              [
+                1,
+                100
+              ]
+            ],
+            -1
+          ],
+          "expected": {
+            "exception": "ValueError"
+          }
+        }
+      ]
+    }
+  ]
+}

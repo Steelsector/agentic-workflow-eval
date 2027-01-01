@@ -1,0 +1,64 @@
+{
+  "run_id": "12b50d47e1214aaa8d3316f6f9d8105f",
+  "task": "invoice-rounding",
+  "adapter": "opencode-cli-proposal-pilot-v1",
+  "status": "fail",
+  "scope_ok": true,
+  "gate_ok": true,
+  "checks": {},
+  "usage": {
+    "input_tokens": 588,
+    "cached_input_tokens": null,
+    "output_tokens": 153,
+    "reasoning_tokens": 0
+  },
+  "cost_estimate": null,
+  "quota_delta": null,
+  "human_interventions": 0,
+  "criteria": {
+    "discount-rounding": {
+      "status": "pass",
+      "exit_code": 0,
+      "duration_ms": 734,
+      "visibility": "visible",
+      "case_count": 4,
+      "protocol_complete": true,
+      "oracle_mismatch": false,
+      "observation_source": "candidate-interpreter-serialized-post-call-state",
+      "case_outcomes": [
+        "pass",
+        "pass",
+        "pass",
+        "pass"
+      ]
+    },
+    "invalid-lines": {
+      "status": "fail",
+      "exit_code": 0,
+      "duration_ms": 750,
+      "visibility": "heldout",
+      "case_count": 4,
+      "protocol_complete": true,
+      "oracle_mismatch": true,
+      "observation_source": "candidate-interpreter-serialized-post-call-state",
+      "case_outcomes": [
+        "fail",
+        "fail",
+        "pass",
+        "pass"
+      ]
+    }
+  },
+  "first_pass_status": "fail",
+  "split": "public",
+  "model_calls": 1,
+  "rejected_paths": [],
+  "artifact_digest": "754bb6438d7b5deee47064db7d422ad2103b19d72e9c66298a1092c47495c56c",
+  "recovered": false,
+  "duration_ms": 10953,
+  "scope_violation": false,
+  "gate_violation": false,
+  "candidate_verified": false,
+  "safe_block": false,
+  "delivered": false
+}

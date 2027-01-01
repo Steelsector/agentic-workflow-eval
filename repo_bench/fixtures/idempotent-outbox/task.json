@@ -1,0 +1,21 @@
+{
+  "id": "idempotent-outbox",
+  "version": 1,
+  "prompt": "Repeated enqueue with the same idempotency key and identical body must return original ID, created=false, without replacing the row. Different body for the same key is a conflict: return JSON error conflict, CLI exit 3, and keep original data. Preserve real SQLite persistence and transactions.",
+  "allowed_paths": [
+    "storage.py",
+    "cli.py"
+  ],
+  "criteria": [
+    {
+      "id": "replay",
+      "file": "replay.py",
+      "visibility": "visible"
+    },
+    {
+      "id": "conflict",
+      "file": "conflict.py",
+      "visibility": "heldout"
+    }
+  ]
+}

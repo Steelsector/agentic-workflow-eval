@@ -1,0 +1,11 @@
+{
+  "task": "durable-retry-budget",
+  "repeat": 3,
+  "arm": "codex",
+  "index": 11,
+  "plan_digest": "04caf79148e416ada49d7a8a1bf1eb808bef00cff554fc13ccb5b8e66a26953f",
+  "task_revision": "3bd90fc3a1c842e5cbf3366786c0d1c06bb82c2ea2e3a00508d1085dcde230f5",
+  "calibration_digest": "b4474763aaa31cbd4c82e640bfc0da69da4bbddea779f89b3fa13189be94289c",
+  "model": "gpt-6.3-astra",
+  "reasoning": "low"
+}

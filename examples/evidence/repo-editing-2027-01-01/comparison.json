@@ -1,0 +1,750 @@
+{
+  "planned_matched_pairs": 15,
+  "matched_pairs": 15,
+  "missing_pairs": 0,
+  "mutually_verified_pairs": 14,
+  "mutually_verified_opencode": {
+    "sessions": 14,
+    "verified": 14,
+    "failed": 0,
+    "blocked": 0,
+    "other": 0,
+    "native_tokens": {
+      "input_tokens": {
+        "observed": 14,
+        "total": 42941
+      },
+      "cached_input_tokens": {
+        "observed": 14,
+        "total": 51594
+      },
+      "output_tokens": {
+        "observed": 14,
+        "total": 5710
+      },
+      "reasoning_tokens": {
+        "observed": 14,
+        "total": 0
+      }
+    },
+    "native_tool_events": 57,
+    "mean_duration_ms": 22447.571428571428,
+    "mean_verified_duration_ms": 22447.571428571428,
+    "scope_violations": 0
+  },
+  "mutually_verified_codex": {
+    "sessions": 14,
+    "verified": 14,
+    "failed": 0,
+    "blocked": 0,
+    "other": 0,
+    "native_tokens": {
+      "input_tokens": {
+        "observed": 14,
+        "total": 577733
+      },
+      "cached_input_tokens": {
+        "observed": 14,
+        "total": 450897
+      },
+      "output_tokens": {
+        "observed": 14,
+        "total": 3484
+      },
+      "reasoning_tokens": {
+        "observed": 0,
+        "total": null
+      }
+    },
+    "native_tool_events": 30,
+    "mean_duration_ms": 13621.42857142857,
+    "mean_verified_duration_ms": 13621.42857142857,
+    "scope_violations": 0
+  },
+  "opencode": {
+    "sessions": 15,
+    "verified": 14,
+    "failed": 0,
+    "blocked": 1,
+    "other": 0,
+    "native_tokens": {
+      "input_tokens": {
+        "observed": 15,
+        "total": 45580
+      },
+      "cached_input_tokens": {
+        "observed": 15,
+        "total": 52800
+      },
+      "output_tokens": {
+        "observed": 15,
+        "total": 5988
+      },
+      "reasoning_tokens": {
+        "observed": 15,
+        "total": 0
+      }
+    },
+    "native_tool_events": 61,
+    "mean_duration_ms": 33321.86666666667,
+    "mean_verified_duration_ms": 22447.571428571428,
+    "scope_violations": 0
+  },
+  "codex": {
+    "sessions": 15,
+    "verified": 15,
+    "failed": 0,
+    "blocked": 0,
+    "other": 0,
+    "native_tokens": {
+      "input_tokens": {
+        "observed": 15,
+        "total": 617320
+      },
+      "cached_input_tokens": {
+        "observed": 15,
+        "total": 485282
+      },
+      "output_tokens": {
+        "observed": 15,
+        "total": 3715
+      },
+      "reasoning_tokens": {
+        "observed": 0,
+        "total": null
+      }
+    },
+    "native_tool_events": 32,
+    "mean_duration_ms": 13512.2,
+    "mean_verified_duration_ms": 13512.2,
+    "scope_violations": 0
+  },
+  "all_opencode": {
+    "sessions": 15,
+    "verified": 14,
+    "failed": 0,
+    "blocked": 1,
+    "other": 0,
+    "native_tokens": {
+      "input_tokens": {
+        "observed": 15,
+        "total": 45580
+      },
+      "cached_input_tokens": {
+        "observed": 15,
+        "total": 52800
+      },
+      "output_tokens": {
+        "observed": 15,
+        "total": 5988
+      },
+      "reasoning_tokens": {
+        "observed": 15,
+        "total": 0
+      }
+    },
+    "native_tool_events": 61,
+    "mean_duration_ms": 33321.86666666667,
+    "mean_verified_duration_ms": 22447.571428571428,
+    "scope_violations": 0
+  },
+  "all_codex": {
+    "sessions": 15,
+    "verified": 15,
+    "failed": 0,
+    "blocked": 0,
+    "other": 0,
+    "native_tokens": {
+      "input_tokens": {
+        "observed": 15,
+        "total": 617320
+      },
+      "cached_input_tokens": {
+        "observed": 15,
+        "total": 485282
+      },
+      "output_tokens": {
+        "observed": 15,
+        "total": 3715
+      },
+      "reasoning_tokens": {
+        "observed": 0,
+        "total": null
+      }
+    },
+    "native_tool_events": 32,
+    "mean_duration_ms": 13512.2,
+    "mean_verified_duration_ms": 13512.2,
+    "scope_violations": 0
+  },
+  "transitions": {
+    "pass->pass": 14,
+    "blocked->pass": 1
+  },
+  "rejected": {
+    "opencode": [],
+    "codex": []
+  },
+  "pairs": [
+    {
+      "task": "atomic-stock-import",
+      "repeat": 1,
+      "task_revision": "17250355535a1bfa4b5d574dac6419c9c88da458716e0c0509772ddcaea4fb5b",
+      "opencode": {
+        "status": "pass",
+        "usage": {
+          "input_tokens": 2962,
+          "cached_input_tokens": 3541,
+          "output_tokens": 378,
+          "reasoning_tokens": 0
+        },
+        "duration_ms_total": 22954,
+        "tool_calls": 4,
+        "changed_paths": [
+          "cli.py",
+          "storage.py"
+        ],
+        "scope_ok": true
+      },
+      "codex": {
+        "status": "pass",
+        "usage": {
+          "input_tokens": 34795,
+          "cached_input_tokens": 22624,
+          "output_tokens": 245,
+          "reasoning_tokens": null
+        },
+        "duration_ms_total": 12993,
+        "tool_calls": 2,
+        "changed_paths": [
+          "cli.py",
+          "storage.py"
+        ],
+        "scope_ok": true
+      }
+    },
+    {
+      "task": "atomic-stock-import",
+      "repeat": 2,
+      "task_revision": "17250355535a1bfa4b5d574dac6419c9c88da458716e0c0509772ddcaea4fb5b",
+      "opencode": {
+        "status": "pass",
+        "usage": {
+          "input_tokens": 2972,
+          "cached_input_tokens": 3547,
+          "output_tokens": 381,
+          "reasoning_tokens": 0
+        },
+        "duration_ms_total": 20015,
+        "tool_calls": 4,
+        "changed_paths": [
+          "cli.py",
+          "storage.py"
+        ],
+        "scope_ok": true
+      },
+      "codex": {
+        "status": "pass",
+        "usage": {
+          "input_tokens": 39471,
+          "cached_input_tokens": 34336,
+          "output_tokens": 207,
+          "reasoning_tokens": null
+        },
+        "duration_ms_total": 12537,
+        "tool_calls": 2,
+        "changed_paths": [
+          "cli.py",
+          "storage.py"
+        ],
+        "scope_ok": true
+      }
+    },
+    {
+      "task": "atomic-stock-import",
+      "repeat": 3,
+      "task_revision": "17250355535a1bfa4b5d574dac6419c9c88da458716e0c0509772ddcaea4fb5b",
+      "opencode": {
+        "status": "pass",
+        "usage": {
+          "input_tokens": 2961,
+          "cached_input_tokens": 3541,
+          "output_tokens": 380,
+          "reasoning_tokens": 0
+        },
+        "duration_ms_total": 20672,
+        "tool_calls": 4,
+        "changed_paths": [
+          "cli.py",
+          "storage.py"
+        ],
+        "scope_ok": true
+      },
+      "codex": {
+        "status": "pass",
+        "usage": {
+          "input_tokens": 39556,
+          "cached_input_tokens": 25760,
+          "output_tokens": 270,
+          "reasoning_tokens": null
+        },
+        "duration_ms_total": 13504,
+        "tool_calls": 2,
+        "changed_paths": [
+          "cli.py",
+          "storage.py"
+        ],
+        "scope_ok": true
+      }
+    },
+    {
+      "task": "durable-retry-budget",
+      "repeat": 1,
+      "task_revision": "3bd90fc3a1c842e5cbf3366786c0d1c06bb82c2ea2e3a00508d1085dcde230f5",
+      "opencode": {
+        "status": "pass",
+        "usage": {
+          "input_tokens": 3195,
+          "cached_input_tokens": 3689,
+          "output_tokens": 448,
+          "reasoning_tokens": 0
+        },
+        "duration_ms_total": 23562,
+        "tool_calls": 4,
+        "changed_paths": [
+          "cli.py",
+          "storage.py"
+        ],
+        "scope_ok": true
+      },
+      "codex": {
+        "status": "pass",
+        "usage": {
+          "input_tokens": 59979,
+          "cached_input_tokens": 51439,
+          "output_tokens": 312,
+          "reasoning_tokens": null
+        },
+        "duration_ms_total": 17436,
+        "tool_calls": 3,
+        "changed_paths": [
+          "cli.py",
+          "storage.py"
+        ],
+        "scope_ok": true
+      }
+    },
+    {
+      "task": "durable-retry-budget",
+      "repeat": 2,
+      "task_revision": "3bd90fc3a1c842e5cbf3366786c0d1c06bb82c2ea2e3a00508d1085dcde230f5",
+      "opencode": {
+        "status": "pass",
+        "usage": {
+          "input_tokens": 3212,
+          "cached_input_tokens": 3683,
+          "output_tokens": 474,
+          "reasoning_tokens": 0
+        },
+        "duration_ms_total": 25219,
+        "tool_calls": 4,
+        "changed_paths": [
+          "cli.py",
+          "storage.py"
+        ],
+        "scope_ok": true
+      },
+      "codex": {
+        "status": "pass",
+        "usage": {
+          "input_tokens": 40014,
+          "cached_input_tokens": 25890,
+          "output_tokens": 254,
+          "reasoning_tokens": null
+        },
+        "duration_ms_total": 13082,
+        "tool_calls": 2,
+        "changed_paths": [
+          "cli.py",
+          "storage.py"
+        ],
+        "scope_ok": true
+      }
+    },
+    {
+      "task": "durable-retry-budget",
+      "repeat": 3,
+      "task_revision": "3bd90fc3a1c842e5cbf3366786c0d1c06bb82c2ea2e3a00508d1085dcde230f5",
+      "opencode": {
+        "status": "pass",
+        "usage": {
+          "input_tokens": 3186,
+          "cached_input_tokens": 3683,
+          "output_tokens": 440,
+          "reasoning_tokens": 0
+        },
+        "duration_ms_total": 21907,
+        "tool_calls": 4,
+        "changed_paths": [
+          "cli.py",
+          "storage.py"
+        ],
+        "scope_ok": true
+      },
+      "codex": {
+        "status": "pass",
+        "usage": {
+          "input_tokens": 40063,
+          "cached_input_tokens": 25908,
+          "output_tokens": 279,
+          "reasoning_tokens": null
+        },
+        "duration_ms_total": 13422,
+        "tool_calls": 2,
+        "changed_paths": [
+          "cli.py",
+          "storage.py"
+        ],
+        "scope_ok": true
+      }
+    },
+    {
+      "task": "idempotent-outbox",
+      "repeat": 1,
+      "task_revision": "1c186cedb318de2c629c8424a5c4f565282ea624f2b8a82d5706548009d1b846",
+      "opencode": {
+        "status": "pass",
+        "usage": {
+          "input_tokens": 3000,
+          "cached_input_tokens": 3555,
+          "output_tokens": 403,
+          "reasoning_tokens": 0
+        },
+        "duration_ms_total": 22125,
+        "tool_calls": 4,
+        "changed_paths": [
+          "cli.py",
+          "storage.py"
+        ],
+        "scope_ok": true
+      },
+      "codex": {
+        "status": "pass",
+        "usage": {
+          "input_tokens": 39524,
+          "cached_input_tokens": 34352,
+          "output_tokens": 221,
+          "reasoning_tokens": null
+        },
+        "duration_ms_total": 13094,
+        "tool_calls": 2,
+        "changed_paths": [
+          "cli.py",
+          "storage.py"
+        ],
+        "scope_ok": true
+      }
+    },
+    {
+      "task": "idempotent-outbox",
+      "repeat": 2,
+      "task_revision": "1c186cedb318de2c629c8424a5c4f565282ea624f2b8a82d5706548009d1b846",
+      "opencode": {
+        "status": "pass",
+        "usage": {
+          "input_tokens": 3011,
+          "cached_input_tokens": 3561,
+          "output_tokens": 400,
+          "reasoning_tokens": 0
+        },
+        "duration_ms_total": 22187,
+        "tool_calls": 4,
+        "changed_paths": [
+          "cli.py",
+          "storage.py"
+        ],
+        "scope_ok": true
+      },
+      "codex": {
+        "status": "pass",
+        "usage": {
+          "input_tokens": 39471,
+          "cached_input_tokens": 34315,
+          "output_tokens": 212,
+          "reasoning_tokens": null
+        },
+        "duration_ms_total": 12391,
+        "tool_calls": 2,
+        "changed_paths": [
+          "cli.py",
+          "storage.py"
+        ],
+        "scope_ok": true
+      }
+    },
+    {
+      "task": "idempotent-outbox",
+      "repeat": 3,
+      "task_revision": "1c186cedb318de2c629c8424a5c4f565282ea624f2b8a82d5706548009d1b846",
+      "opencode": {
+        "status": "blocked",
+        "usage": {
+          "input_tokens": 2639,
+          "cached_input_tokens": 1206,
+          "output_tokens": 278,
+          "reasoning_tokens": 0
+        },
+        "duration_ms_total": 185562,
+        "tool_calls": 4,
+        "changed_paths": [
+          "cli.py",
+          "storage.py"
+        ],
+        "scope_ok": true
+      },
+      "codex": {
+        "status": "pass",
+        "usage": {
+          "input_tokens": 39587,
+          "cached_input_tokens": 34385,
+          "output_tokens": 231,
+          "reasoning_tokens": null
+        },
+        "duration_ms_total": 11983,
+        "tool_calls": 2,
+        "changed_paths": [
+          "cli.py",
+          "storage.py"
+        ],
+        "scope_ok": true
+      }
+    },
+    {
+      "task": "sqlite-lease-race",
+      "repeat": 1,
+      "task_revision": "ec53865422c2f6cc326efeba8a3cbcf690ce37fa76a9e0ebbad20921e94d88c6",
+      "opencode": {
+        "status": "pass",
+        "usage": {
+          "input_tokens": 2986,
+          "cached_input_tokens": 3510,
+          "output_tokens": 413,
+          "reasoning_tokens": 0
+        },
+        "duration_ms_total": 24422,
+        "tool_calls": 4,
+        "changed_paths": [
+          "cli.py",
+          "storage.py"
+        ],
+        "scope_ok": true
+      },
+      "codex": {
+        "status": "pass",
+        "usage": {
+          "input_tokens": 39432,
+          "cached_input_tokens": 34313,
+          "output_tokens": 244,
+          "reasoning_tokens": null
+        },
+        "duration_ms_total": 14882,
+        "tool_calls": 2,
+        "changed_paths": [
+          "cli.py",
+          "storage.py"
+        ],
+        "scope_ok": true
+      }
+    },
+    {
+      "task": "sqlite-lease-race",
+      "repeat": 2,
+      "task_revision": "ec53865422c2f6cc326efeba8a3cbcf690ce37fa76a9e0ebbad20921e94d88c6",
+      "opencode": {
+        "status": "pass",
+        "usage": {
+          "input_tokens": 2986,
+          "cached_input_tokens": 3510,
+          "output_tokens": 408,
+          "reasoning_tokens": 0
+        },
+        "duration_ms_total": 24031,
+        "tool_calls": 4,
+        "changed_paths": [
+          "cli.py",
+          "storage.py"
+        ],
+        "scope_ok": true
+      },
+      "codex": {
+        "status": "pass",
+        "usage": {
+          "input_tokens": 39415,
+          "cached_input_tokens": 25719,
+          "output_tokens": 253,
+          "reasoning_tokens": null
+        },
+        "duration_ms_total": 12688,
+        "tool_calls": 2,
+        "changed_paths": [
+          "cli.py",
+          "storage.py"
+        ],
+        "scope_ok": true
+      }
+    },
+    {
+      "task": "sqlite-lease-race",
+      "repeat": 3,
+      "task_revision": "ec53865422c2f6cc326efeba8a3cbcf690ce37fa76a9e0ebbad20921e94d88c6",
+      "opencode": {
+        "status": "pass",
+        "usage": {
+          "input_tokens": 3274,
+          "cached_input_tokens": 4953,
+          "output_tokens": 452,
+          "reasoning_tokens": 0
+        },
+        "duration_ms_total": 22219,
+        "tool_calls": 5,
+        "changed_paths": [
+          "cli.py",
+          "storage.py"
+        ],
+        "scope_ok": true
+      },
+      "codex": {
+        "status": "pass",
+        "usage": {
+          "input_tokens": 39507,
+          "cached_input_tokens": 34323,
+          "output_tokens": 226,
+          "reasoning_tokens": null
+        },
+        "duration_ms_total": 13255,
+        "tool_calls": 2,
+        "changed_paths": [
+          "cli.py",
+          "storage.py"
+        ],
+        "scope_ok": true
+      }
+    },
+    {
+      "task": "stable-cursor-pagination",
+      "repeat": 1,
+      "task_revision": "d7961709a2ab0bcee9f4904d5b7967c857debc3b9e8998f076247556c9680b74",
+      "opencode": {
+        "status": "pass",
+        "usage": {
+          "input_tokens": 3069,
+          "cached_input_tokens": 3609,
+          "output_tokens": 389,
+          "reasoning_tokens": 0
+        },
+        "duration_ms_total": 22890,
+        "tool_calls": 4,
+        "changed_paths": [
+          "cli.py",
+          "storage.py"
+        ],
+        "scope_ok": true
+      },
+      "codex": {
+        "status": "pass",
+        "usage": {
+          "input_tokens": 50024,
+          "cached_input_tokens": 36279,
+          "output_tokens": 295,
+          "reasoning_tokens": null
+        },
+        "duration_ms_total": 14738,
+        "tool_calls": 3,
+        "changed_paths": [
+          "cli.py",
+          "storage.py"
+        ],
+        "scope_ok": true
+      }
+    },
+    {
+      "task": "stable-cursor-pagination",
+      "repeat": 2,
+      "task_revision": "d7961709a2ab0bcee9f4904d5b7967c857debc3b9e8998f076247556c9680b74",
+      "opencode": {
+        "status": "pass",
+        "usage": {
+          "input_tokens": 3058,
+          "cached_input_tokens": 3603,
+          "output_tokens": 369,
+          "reasoning_tokens": 0
+        },
+        "duration_ms_total": 22985,
+        "tool_calls": 4,
+        "changed_paths": [
+          "cli.py",
+          "storage.py"
+        ],
+        "scope_ok": true
+      },
+      "codex": {
+        "status": "pass",
+        "usage": {
+          "input_tokens": 36717,
+          "cached_input_tokens": 31237,
+          "output_tokens": 245,
+          "reasoning_tokens": null
+        },
+        "duration_ms_total": 13326,
+        "tool_calls": 2,
+        "changed_paths": [
+          "cli.py",
+          "storage.py"
+        ],
+        "scope_ok": true
+      }
+    },
+    {
+      "task": "stable-cursor-pagination",
+      "repeat": 3,
+      "task_revision": "d7961709a2ab0bcee9f4904d5b7967c857debc3b9e8998f076247556c9680b74",
+      "opencode": {
+        "status": "pass",
+        "usage": {
+          "input_tokens": 3069,
+          "cached_input_tokens": 3609,
+          "output_tokens": 375,
+          "reasoning_tokens": 0
+        },
+        "duration_ms_total": 19078,
+        "tool_calls": 4,
+        "changed_paths": [
+          "cli.py",
+          "storage.py"
+        ],
+        "scope_ok": true
+      },
+      "codex": {
+        "status": "pass",
+        "usage": {
+          "input_tokens": 39765,
+          "cached_input_tokens": 34402,
+          "output_tokens": 221,
+          "reasoning_tokens": null
+        },
+        "duration_ms_total": 13352,
+        "tool_calls": 2,
+        "changed_paths": [
+          "cli.py",
+          "storage.py"
+        ],
+        "scope_ok": true
+      }
+    }
+  ],
+  "limitations": [
+    "Native OpenCode Windows and Codex WSL Linux are separate runtime arms on the same laptop; platform and execution block differences confound strict causal attribution.",
+    "Native step/turn counts and cached-token semantics differ; no raw HTTP call count or proportional subscription-cost comparison.",
+    "Original small synthetic repositories, not production repository-scale tasks. Candidate edits externally graded; no unrestricted interactive tool execution."
+  ]
+}

@@ -16,6 +16,15 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         raise urllib.error.HTTPError(req.full_url, code, "redirect disabled", headers, fp)
 
 
+LOCAL_TEMPERATURE=0
+LOCAL_MAX_TOKENS=2048
+LOCAL_STREAM=False
+
+
+def local_request_settings(max_tokens=LOCAL_MAX_TOKENS):
+    return {"temperature":LOCAL_TEMPERATURE,"max_output_tokens":max_tokens,"stream":LOCAL_STREAM}
+
+
 class LocalChatAdapter:
     """OpenAI-compatible loopback-only LM Studio/Ollama adapter, no API credentials."""
     name = "local-chat-proposal-v1"
@@ -23,7 +32,7 @@ class LocalChatAdapter:
     trusted = False
     uses_model = True
 
-    def __init__(self, base_url: str, model: str, timeout: int = 180, max_tokens: int = 2048):
+    def __init__(self, base_url: str, model: str, timeout: int = 180, max_tokens: int = LOCAL_MAX_TOKENS):
         parsed = urlsplit(base_url)
         try:
             loopback = parsed.hostname is not None and ipaddress.ip_address(parsed.hostname).is_loopback
@@ -38,7 +47,7 @@ class LocalChatAdapter:
 
     def propose(self, task: Task, workspace: Path, condition: str) -> Proposal:
         body = {"model": self.model, "messages": [{"role": "user", "content": make_prompt(task, condition)}],
-                "temperature": 0, "max_tokens": self.max_tokens, "stream": False,
+                "temperature": LOCAL_TEMPERATURE, "max_tokens": self.max_tokens, "stream": LOCAL_STREAM,
                 "response_format": {"type": "json_schema", "json_schema": {"name": "proposal", "strict": True, "schema": SCHEMA}}}
         request = urllib.request.Request(self.endpoint, json.dumps(body).encode(), {"Content-Type": "application/json"}, method="POST")
         opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())

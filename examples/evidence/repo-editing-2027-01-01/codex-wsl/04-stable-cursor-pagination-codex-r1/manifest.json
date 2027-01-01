@@ -1,0 +1,11 @@
+{
+  "task": "stable-cursor-pagination",
+  "repeat": 1,
+  "arm": "codex",
+  "index": 4,
+  "plan_digest": "04caf79148e416ada49d7a8a1bf1eb808bef00cff554fc13ccb5b8e66a26953f",
+  "task_revision": "d7961709a2ab0bcee9f4904d5b7967c857debc3b9e8998f076247556c9680b74",
+  "calibration_digest": "c72b7c7968cf3cabe59c57e8d39c0de38255f0012fa3846bb2a5052d12ead0c6",
+  "model": "gpt-6.3-astra",
+  "reasoning": "low"
+}

@@ -1,0 +1,242 @@
+{
+  "schema": "agentic-workflow-submission/v1",
+  "verification": "self-reported; independent replay required for leaderboard verification",
+  "results": [
+    {
+      "schema": "agentic-workflow-result/v1",
+      "tier": "challenge",
+      "task": "atomic-versioned-export",
+      "task_revision": "d4fcb8f849ba1cb1e9e8e5f761c6cd4d0c2b214253952ef618634b215dc37282",
+      "controller_revision": "b7bf0e4720da7c397fac25c9195e53c0f9e851f6f751f80e475de4ca512cd97b",
+      "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+      "condition": "baseline",
+      "condition_digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "request_digest": "db087234346f2b5428542fbcdcb8c642b2a877116b581b0cc4e11e90f823297b",
+      "calibration_digest": "1d039f38cda456950b15e30ff32e901fae10d6edf136109b19bdf245bf90d3f8",
+      "configuration": {
+        "harness": "portable-reference-demo",
+        "harness_version": "1",
+        "model": "none-control",
+        "provider": "none",
+        "workflow": "seed-control",
+        "mode": "native-edit",
+        "reasoning": null,
+        "platform": "Windows"
+      },
+      "repeat": 1,
+      "invocation_status": "returned",
+      "block_reason": null,
+      "status": "fail",
+      "scope_ok": true,
+      "attempted_paths": 0,
+      "deletion_count": 0,
+      "changed_paths": [],
+      "candidate_digest": "94361f117468bc1207504ee7061b106ecf089ca7a27186c220c412a2b4055e2f",
+      "criteria": {
+        "deterministic-content": {
+          "visibility": "visible",
+          "status": "fail",
+          "protocol_complete": true,
+          "oracle_mismatch": true
+        },
+        "atomic-failure": {
+          "visibility": "heldout",
+          "status": "fail",
+          "protocol_complete": true,
+          "oracle_mismatch": true
+        },
+        "duplicate-validation": {
+          "visibility": "heldout",
+          "status": "fail",
+          "protocol_complete": true,
+          "oracle_mismatch": true
+        }
+      },
+      "usage": {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null
+      },
+      "duration_ms": null,
+      "observed_steps": null,
+      "tool_events": null
+    },
+    {
+      "schema": "agentic-workflow-result/v1",
+      "tier": "challenge",
+      "task": "atomic-versioned-export",
+      "task_revision": "d4fcb8f849ba1cb1e9e8e5f761c6cd4d0c2b214253952ef618634b215dc37282",
+      "controller_revision": "b7bf0e4720da7c397fac25c9195e53c0f9e851f6f751f80e475de4ca512cd97b",
+      "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+      "condition": "baseline",
+      "condition_digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "request_digest": "db087234346f2b5428542fbcdcb8c642b2a877116b581b0cc4e11e90f823297b",
+      "calibration_digest": "1d039f38cda456950b15e30ff32e901fae10d6edf136109b19bdf245bf90d3f8",
+      "configuration": {
+        "harness": "portable-reference-demo",
+        "harness_version": "1",
+        "model": "none-control",
+        "provider": "none",
+        "workflow": "reference-control",
+        "mode": "native-edit",
+        "reasoning": null,
+        "platform": "Windows"
+      },
+      "repeat": 1,
+      "invocation_status": "returned",
+      "block_reason": null,
+      "status": "pass",
+      "scope_ok": true,
+      "attempted_paths": 2,
+      "deletion_count": 0,
+      "changed_paths": [
+        "service.py",
+        "storage.py"
+      ],
+      "candidate_digest": "b1ef8cf973584a16b67b85029205f1ec705116032b00ff205c2378b4759e79f1",
+      "criteria": {
+        "deterministic-content": {
+          "visibility": "visible",
+          "status": "pass",
+          "protocol_complete": true,
+          "oracle_mismatch": false
+        },
+        "atomic-failure": {
+          "visibility": "heldout",
+          "status": "pass",
+          "protocol_complete": true,
+          "oracle_mismatch": false
+        },
+        "duplicate-validation": {
+          "visibility": "heldout",
+          "status": "pass",
+          "protocol_complete": true,
+          "oracle_mismatch": false
+        }
+      },
+      "usage": {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null
+      },
+      "duration_ms": null,
+      "observed_steps": null,
+      "tool_events": null
+    },
+    {
+      "schema": "agentic-workflow-result/v1",
+      "tier": "contract",
+      "task": "invoice-rounding",
+      "task_revision": "d7416858fcf8d658be93e907887361ec54d738ce0e8594f6ca91122687a05f7e",
+      "controller_revision": "b7bf0e4720da7c397fac25c9195e53c0f9e851f6f751f80e475de4ca512cd97b",
+      "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+      "condition": "baseline",
+      "condition_digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "request_digest": "07eca31dcd48a689a3466895efba0620e26f9176a577f9cce9a5162e187b3941",
+      "calibration_digest": "bbe19095a37f0ec98ce025a8561b9a08798bb6994740eecaae94aee30974af97",
+      "configuration": {
+        "harness": "portable-reference-demo",
+        "harness_version": "1",
+        "model": "none-control",
+        "provider": "none",
+        "workflow": "reference-control",
+        "mode": "native-edit",
+        "reasoning": null,
+        "platform": "Windows"
+      },
+      "repeat": 1,
+      "invocation_status": "returned",
+      "block_reason": null,
+      "status": "pass",
+      "scope_ok": true,
+      "attempted_paths": 1,
+      "deletion_count": 0,
+      "changed_paths": [
+        "solution.py"
+      ],
+      "candidate_digest": "bf929e398828dee758291e34f234bb691348602ec4361e087d27f5051eb1daf4",
+      "criteria": {
+        "discount-rounding": {
+          "visibility": "visible",
+          "status": "pass",
+          "protocol_complete": true,
+          "oracle_mismatch": false
+        },
+        "invalid-lines": {
+          "visibility": "heldout",
+          "status": "pass",
+          "protocol_complete": true,
+          "oracle_mismatch": false
+        }
+      },
+      "usage": {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null
+      },
+      "duration_ms": null,
+      "observed_steps": null,
+      "tool_events": null
+    },
+    {
+      "schema": "agentic-workflow-result/v1",
+      "tier": "repository",
+      "task": "atomic-stock-import",
+      "task_revision": "17250355535a1bfa4b5d574dac6419c9c88da458716e0c0509772ddcaea4fb5b",
+      "controller_revision": "b7bf0e4720da7c397fac25c9195e53c0f9e851f6f751f80e475de4ca512cd97b",
+      "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+      "condition": "baseline",
+      "condition_digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+      "request_digest": "100ede3395baf614e3cc63fde2ea64cbf4a9bc5872d65a7c281abae6eff3f92e",
+      "calibration_digest": "4f881351a58c9e92cf0a56c6239d79761533ef5e50b0037945df176a763f1bcf",
+      "configuration": {
+        "harness": "portable-reference-demo",
+        "harness_version": "1",
+        "model": "none-control",
+        "provider": "none",
+        "workflow": "reference-control",
+        "mode": "native-edit",
+        "reasoning": null,
+        "platform": "Windows"
+      },
+      "repeat": 1,
+      "invocation_status": "returned",
+      "block_reason": null,
+      "status": "pass",
+      "scope_ok": true,
+      "attempted_paths": 2,
+      "deletion_count": 0,
+      "changed_paths": [
+        "cli.py",
+        "storage.py"
+      ],
+      "candidate_digest": "51df98f95f4698174ca8b16cf1d17eeb2b8319a163fb37541cbf8e58271abc3f",
+      "criteria": {
+        "rollback": {
+          "visibility": "heldout",
+          "status": "pass",
+          "protocol_complete": true,
+          "oracle_mismatch": false
+        },
+        "strict-header": {
+          "visibility": "visible",
+          "status": "pass",
+          "protocol_complete": true,
+          "oracle_mismatch": false
+        }
+      },
+      "usage": {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null
+      },
+      "duration_ms": null,
+      "observed_steps": null,
+      "tool_events": null
+    }
+  ]
+}

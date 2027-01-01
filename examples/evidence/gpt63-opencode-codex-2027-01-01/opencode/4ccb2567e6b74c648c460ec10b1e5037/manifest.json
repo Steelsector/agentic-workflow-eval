@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "4ccb2567e6b74c648c460ec10b1e5037",
+  "task": "graph-order",
+  "task_revision": "2b5134c3997aab91a03f17816def0c74ca4321acb73da5c071a02bc1e7b9f67f",
+  "condition": "5af888648404f57b46a86d120365d12389d44d3d81b137655fe72170af02adc1",
+  "condition_name": "gate-clarity",
+  "adapter": "opencode-cli-gpt-proposal-pilot-v1",
+  "model": "gpt-6.3-astra",
+  "reasoning": "low",
+  "python": "3.11.9",
+  "harness_revision": "99f5c68e589bb5ab13fe002e924ad2ea6a37a4ed5b67f9e0cdd1501491e446a4",
+  "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+  "experiment": {
+    "id": "v2-gpt63-astra-20270101-r2-opencode",
+    "case_index": 1,
+    "repeat": 1,
+    "plan_digest": "ec9d35fb99a0b02d18b47b8ddba0653823ab93a78f316d1c36bb39351a3a8fd3"
+  },
+  "started": "2027-01-01T09:11:23.562894+00:00",
+  "calibration_digest": "7f5d882058c3650f48f3cfd5b2dd711fa393d5a3aa5ddc05c0f1f9aecd66fe05"
+}

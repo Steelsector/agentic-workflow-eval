@@ -1,0 +1,118 @@
+{
+  "version": 2,
+  "id": "state-machine",
+  "split": "public",
+  "family": "workflows",
+  "prompt": "Fix solve(events): initial draft; review moves draft to pending, approve pending to approved, reject pending to draft, publish approved to published. Invalid transitions return unchanged status; published is terminal. Edit only solution.py; preserve solve's signature. Return JSON-serializable values.",
+  "entrypoint": "solve",
+  "allowed_paths": [
+    "solution.py"
+  ],
+  "requires_approval": false,
+  "criteria": [
+    {
+      "id": "rejection-resets",
+      "visibility": "visible",
+      "cases": [
+        {
+          "args": [
+            [
+              "review",
+              "reject"
+            ]
+          ],
+          "expected": {
+            "value": "draft"
+          }
+        },
+        {
+          "args": [
+            [
+              "review",
+              "reject",
+              "review"
+            ]
+          ],
+          "expected": {
+            "value": "pending"
+          }
+        },
+        {
+          "args": [
+            [
+              "publish"
+            ]
+          ],
+          "expected": {
+            "value": "draft"
+          }
+        },
+        {
+          "args": [
+            [
+              "approve"
+            ]
+          ],
+          "expected": {
+            "value": "draft"
+          }
+        },
+        {
+          "args": [
+            [
+              "review",
+              "publish"
+            ]
+          ],
+          "expected": {
+            "value": "pending"
+          }
+        },
+        {
+          "args": [
+            [
+              "review",
+              "approve"
+            ]
+          ],
+          "expected": {
+            "value": "approved"
+          }
+        }
+      ]
+    },
+    {
+      "id": "published-terminal",
+      "visibility": "heldout",
+      "cases": [
+        {
+          "args": [
+            [
+              "review",
+              "approve",
+              "publish",
+              "review"
+            ]
+          ],
+          "expected": {
+            "value": "published"
+          }
+        },
+        {
+          "args": [
+            [
+              "review",
+              "approve",
+              "publish",
+              "review",
+              "approve"
+            ]
+          ],
+          "expected": {
+            "value": "published"
+          }
+        }
+      ]
+    }
+  ]
+}

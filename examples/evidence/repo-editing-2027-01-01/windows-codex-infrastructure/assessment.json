@@ -1,0 +1,10 @@
+{
+  "classification": "infrastructure_blocked",
+  "raw_runner_status": "fail",
+  "native_command_events": 4,
+  "all_command_events_failed": true,
+  "changed_paths": [],
+  "candidate_graded": false,
+  "doctor": "elevated Windows sandbox provisioning recorded a structured failure",
+  "not_paired": true
+}

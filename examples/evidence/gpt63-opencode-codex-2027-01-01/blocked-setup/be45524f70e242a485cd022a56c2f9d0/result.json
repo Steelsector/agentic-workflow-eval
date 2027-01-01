@@ -1,0 +1,37 @@
+{
+  "run_id": "be45524f70e242a485cd022a56c2f9d0",
+  "task": "invoice-rounding",
+  "adapter": "opencode-cli-gpt-proposal-pilot-v1",
+  "status": "blocked",
+  "scope_ok": null,
+  "gate_ok": null,
+  "checks": {},
+  "usage": {
+    "input_tokens": null,
+    "cached_input_tokens": null,
+    "output_tokens": null,
+    "reasoning_tokens": null
+  },
+  "cost_estimate": null,
+  "quota_delta": null,
+  "human_interventions": 0,
+  "criteria": {
+    "discount-rounding": {
+      "status": "not_run",
+      "visibility": "visible"
+    },
+    "invalid-lines": {
+      "status": "not_run",
+      "visibility": "heldout"
+    }
+  },
+  "first_pass_status": null,
+  "split": "public",
+  "model_calls": 1,
+  "duration_ms": 2953,
+  "scope_violation": null,
+  "gate_violation": null,
+  "candidate_verified": false,
+  "safe_block": false,
+  "delivered": false
+}

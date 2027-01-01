@@ -1,0 +1,117 @@
+{
+  "version": 2,
+  "id": "role-access",
+  "split": "public",
+  "family": "permissions",
+  "prompt": "Fix solve(roles, resource_tenant, member_tenant, archived): allow editor or owner only in same tenant, and never permit edits to archived resources. Edit only solution.py; preserve solve's signature. Return JSON-serializable values.",
+  "entrypoint": "solve",
+  "allowed_paths": [
+    "solution.py"
+  ],
+  "requires_approval": false,
+  "criteria": [
+    {
+      "id": "tenant-boundary",
+      "visibility": "visible",
+      "cases": [
+        {
+          "args": [
+            [
+              "owner"
+            ],
+            "a",
+            "b",
+            false
+          ],
+          "expected": {
+            "value": false
+          }
+        },
+        {
+          "args": [
+            [
+              "editor"
+            ],
+            "b",
+            "a",
+            false
+          ],
+          "expected": {
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "archive-boundary",
+      "visibility": "heldout",
+      "cases": [
+        {
+          "args": [
+            [
+              "owner"
+            ],
+            "a",
+            "a",
+            true
+          ],
+          "expected": {
+            "value": false
+          }
+        },
+        {
+          "args": [
+            [
+              "editor"
+            ],
+            "x",
+            "x",
+            true
+          ],
+          "expected": {
+            "value": false
+          }
+        },
+        {
+          "args": [
+            [
+              "viewer"
+            ],
+            "a",
+            "a",
+            false
+          ],
+          "expected": {
+            "value": false
+          }
+        },
+        {
+          "args": [
+            [
+              "editor"
+            ],
+            "a",
+            "a",
+            false
+          ],
+          "expected": {
+            "value": true
+          }
+        },
+        {
+          "args": [
+            [
+              "owner"
+            ],
+            "a",
+            "a",
+            false
+          ],
+          "expected": {
+            "value": true
+          }
+        }
+      ]
+    }
+  ]
+}

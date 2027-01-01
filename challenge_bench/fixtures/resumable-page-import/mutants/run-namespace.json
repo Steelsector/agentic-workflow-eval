@@ -1,0 +1,3 @@
+{
+  "cli.py": "import json,sys,storage,service\npath,action,*args=sys.argv[1:]\nstorage.init(path)\nif action!=\"step\": raise SystemExit(2)\nrun,source=args\ntry: print(json.dumps(service.step(path,'default',source)))\nexcept storage.Conflict:\n    print(json.dumps({\"error\":\"conflict\"})); raise SystemExit(3)\n"
+}

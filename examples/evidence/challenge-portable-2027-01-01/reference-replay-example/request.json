@@ -1,0 +1,40 @@
+{
+  "schema": "agentic-workflow-adapter-request/v1",
+  "tier": "challenge",
+  "task": "atomic-versioned-export",
+  "task_revision": "d4fcb8f849ba1cb1e9e8e5f761c6cd4d0c2b214253952ef618634b215dc37282",
+  "controller_revision": "b7bf0e4720da7c397fac25c9195e53c0f9e851f6f751f80e475de4ca512cd97b",
+  "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+  "condition": "baseline",
+  "condition_digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+  "guidance": "",
+  "calibration_digest": "1d039f38cda456950b15e30ff32e901fae10d6edf136109b19bdf245bf90d3f8",
+  "prompt": "Export a deterministic UTF-8 snapshot with sorted numeric IDs, duplicate IDs rejected before any write, only id/name fields, and source version preserved. Return actual bytes and SHA-256 of exact file content. Use a staged sibling file and atomic replacement: simulated failure after staging must preserve prior target bytes and remove staging files; successful retry replaces atomically. No writes outside explicitly named target directory.",
+  "files": {
+    "cli.py": "import json,sys,service,storage\r\naction,*args=sys.argv[1:]\r\nif action!=\"export\": raise SystemExit(2)\r\nsrc,target,*extra=args\r\ntry: print(json.dumps(service.export(src,target,bool(extra and extra[0]==\"fail\"))))\r\nexcept (ValueError,storage.SimulatedFailure) as e:\r\n    print(json.dumps({\"error\":type(e).__name__})); raise SystemExit(3)\r\n",
+    "README.md": "# atomic-versioned-export\r\n\r\nOffline snapshot CLI: export SOURCE_JSON TARGET_JSON [fail]. Input contains version and rows; real local filesystem, no network.\r\n\r\nPython 3.11+, standard library only. cli.py is the entry point.\r\n",
+    "service.py": "import json,storage\r\ndef export(source,target,fail=False):\r\n    with open(source,encoding=\"utf-8\") as f: data=json.load(f)\r\n    rows=data[\"rows\"]\r\n    # incorrectly accept duplicate IDs\r\n    normalized=[{\"id\":r[\"id\"],\"name\":r[\"name\"]} for r in rows]\r\n    return storage.write_snapshot(target,{\"rows\":normalized,\"version\":data[\"version\"]},fail)\r\n",
+    "storage.py": "import json,os,tempfile,hashlib\r\nfrom pathlib import Path\r\nclass SimulatedFailure(Exception): pass\r\ndef write_snapshot(target,data,fail=False):\r\n    target=Path(target)\r\n    raw=json.dumps(data,ensure_ascii=False,sort_keys=True,separators=(\",\",\":\")).encode(\"utf-8\")\r\n    fd,tmp=tempfile.mkstemp(prefix=\".snapshot-\",dir=target.parent)\r\n    try:\r\n        with os.fdopen(fd,\"wb\") as stream:\r\n            stream.write(raw); stream.flush(); os.fsync(stream.fileno())\r\n        os.replace(tmp,target)\r\n        if fail: raise SimulatedFailure(\"injected crash\")\r\n        return {\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}\r\n    finally:\r\n        if os.path.exists(tmp): os.unlink(tmp)\r\n",
+    "test_visible_deterministic_content.py": "import json, sqlite3, subprocess, sys, tempfile, time\nfrom pathlib import Path\nfrom contextlib import closing\nrepo=Path(sys.argv[1]).resolve()\ndef command(*args):\n    return subprocess.run([sys.executable,\"-B\",str(repo/\"cli.py\"),*map(str,args)],cwd=repo,capture_output=True,text=True,timeout=10)\ndef call(*args):\n    p=command(*args)\n    if p.returncode!=0: raise RuntimeError(f\"unexpected CLI exit {p.returncode}\")\n    return json.loads(p.stdout)\ndef direct(code,*args):\n    p=subprocess.run([sys.executable,\"-B\",\"-c\",\"import sys; sys.path.insert(0,sys.argv.pop(1)); import storage,json; \"+code,str(repo),*map(str,args)],cwd=repo,capture_output=True,text=True,timeout=10)\n    if p.returncode!=0: raise RuntimeError(f\"unexpected storage subprocess exit {p.returncode}\")\n    return json.loads(p.stdout)\ndef query(db, sql):\n    with closing(sqlite3.connect(db)) as c: return c.execute(sql).fetchall()\n\ndef check():\n    with tempfile.TemporaryDirectory() as td:\n        src=Path(td)/\"in.json\"; dst=Path(td)/\"out.json\"\n        src.write_text(json.dumps({\"version\":3,\"rows\":[{\"id\":2,\"name\":\"é\",\"extra\":3},{\"id\":1,\"name\":\"x\"}]}),encoding=\"utf-8\")\n        result=call(\"export\",src,dst)\n        expected=json.dumps({\"rows\":[{\"id\":1,\"name\":\"x\"},{\"id\":2,\"name\":\"é\"}],\"version\":3},ensure_ascii=False,sort_keys=True,separators=(\",\",\":\")).encode()\n        assert dst.read_bytes()==expected\n        import hashlib\n        assert result=={\"bytes\":len(expected),\"sha256\":hashlib.sha256(expected).hexdigest()}\n\ntry:\n    check()\nexcept AssertionError as e:\n    print(json.dumps({\"protocol\":1,\"status\":\"mismatch\",\"message\":str(e)}))\n    sys.exit(1)\nexcept Exception as e:\n    print(json.dumps({\"protocol\":1,\"status\":\"error\",\"kind\":type(e).__name__}))\n    sys.exit(2)\nelse:\n    print(json.dumps({\"protocol\":1,\"status\":\"pass\"}))\n"
+  },
+  "allowed_paths": [
+    "cli.py",
+    "service.py",
+    "storage.py"
+  ],
+  "criteria": [
+    {
+      "id": "deterministic-content",
+      "visibility": "visible"
+    },
+    {
+      "id": "atomic-failure",
+      "visibility": "heldout"
+    },
+    {
+      "id": "duplicate-validation",
+      "visibility": "heldout"
+    }
+  ],
+  "visible_examples": []
+}

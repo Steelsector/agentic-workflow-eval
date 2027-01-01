@@ -1,0 +1,31 @@
+{
+  "id": "atomic-versioned-export",
+  "version": 1,
+  "tier": "challenge",
+  "prompt": "Export a deterministic UTF-8 snapshot with sorted numeric IDs, duplicate IDs rejected before any write, only id/name fields, and source version preserved. Return actual bytes and SHA-256 of exact file content. Use a staged sibling file and atomic replacement: simulated failure after staging must preserve prior target bytes and remove staging files; successful retry replaces atomically. No writes outside explicitly named target directory.",
+  "allowed_paths": [
+    "cli.py",
+    "service.py",
+    "storage.py"
+  ],
+  "criteria": [
+    {
+      "id": "deterministic-content",
+      "file": "deterministic-content.py",
+      "visibility": "visible",
+      "mutant": "deterministic-content.json"
+    },
+    {
+      "id": "atomic-failure",
+      "file": "atomic-failure.py",
+      "visibility": "heldout",
+      "mutant": "atomic-failure.json"
+    },
+    {
+      "id": "duplicate-validation",
+      "file": "duplicate-validation.py",
+      "visibility": "heldout",
+      "mutant": "duplicate-validation.json"
+    }
+  ]
+}

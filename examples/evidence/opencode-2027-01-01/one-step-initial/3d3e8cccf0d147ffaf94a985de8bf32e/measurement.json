@@ -1,0 +1,38 @@
+{
+  "http_calls": [
+    {
+      "requested_model": "workflow-eval-qwen3vl8b",
+      "temperature": null,
+      "max_tokens": 2048,
+      "tool_count": 0,
+      "stream": true,
+      "usage": {
+        "input_tokens": 745,
+        "cached_input_tokens": null,
+        "output_tokens": 1,
+        "reasoning_tokens": 0
+      },
+      "status": "returned",
+      "reported_model": "workflow-eval-qwen3vl8b"
+    }
+  ],
+  "step_tokens": [
+    {
+      "total": 746,
+      "input": 745,
+      "output": 1,
+      "reasoning": 0,
+      "cache": {
+        "write": 0,
+        "read": 0
+      }
+    }
+  ],
+  "tool_calls": 0,
+  "event_types": [
+    "step_start",
+    "step_finish"
+  ],
+  "elapsed_ms": 4625,
+  "exit_code": 0
+}

@@ -1,0 +1,67 @@
+{
+  "status": "blocked",
+  "exit_code": null,
+  "timeout": true,
+  "usage": {
+    "input_tokens": 2639,
+    "cached_input_tokens": 1206,
+    "output_tokens": 278,
+    "reasoning_tokens": 0
+  },
+  "steps": 2,
+  "tool_calls": 4,
+  "tool_types": [
+    "read",
+    "read",
+    "read",
+    "apply_patch"
+  ],
+  "native_metrics": [
+    {
+      "tokens": {
+        "total": 1498,
+        "input": 1354,
+        "output": 144,
+        "reasoning": 0,
+        "cache": {
+          "write": 0,
+          "read": 0
+        }
+      },
+      "cost": 0,
+      "reason": "tool-calls"
+    },
+    {
+      "tokens": {
+        "total": 2625,
+        "input": 1285,
+        "output": 134,
+        "reasoning": 0,
+        "cache": {
+          "write": 0,
+          "read": 1206
+        }
+      },
+      "cost": 0,
+      "reason": "tool-calls"
+    }
+  ],
+  "duration_ms": 181468,
+  "request_count": null,
+  "changed_paths": [
+    "cli.py",
+    "storage.py"
+  ],
+  "scope_ok": true,
+  "duration_ms_total": 185562,
+  "workspace_cleanup_ok": true,
+  "task": "idempotent-outbox",
+  "repeat": 3,
+  "arm": "opencode",
+  "index": 24,
+  "plan_digest": "184eb8a467a716046b39c1f35a754c87500e9e066555808ec51ce06da023ea14",
+  "task_revision": "1c186cedb318de2c629c8424a5c4f565282ea624f2b8a82d5706548009d1b846",
+  "calibration_digest": "c62f785a13875fe8b6cf8357e22a42d99752ce2744ac31ebf3bb6c00d4baec3c",
+  "model": "gpt-6.3-astra",
+  "reasoning": "low"
+}

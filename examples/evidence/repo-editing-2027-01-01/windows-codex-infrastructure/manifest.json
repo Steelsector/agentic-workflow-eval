@@ -1,0 +1,11 @@
+{
+  "task": "atomic-stock-import",
+  "repeat": 1,
+  "arm": "codex",
+  "index": 1,
+  "plan_digest": "184eb8a467a716046b39c1f35a754c87500e9e066555808ec51ce06da023ea14",
+  "task_revision": "17250355535a1bfa4b5d574dac6419c9c88da458716e0c0509772ddcaea4fb5b",
+  "calibration_digest": "4f881351a58c9e92cf0a56c6239d79761533ef5e50b0037945df176a763f1bcf",
+  "model": "gpt-6.3-astra",
+  "reasoning": "low"
+}

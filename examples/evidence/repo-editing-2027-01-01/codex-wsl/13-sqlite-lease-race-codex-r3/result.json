@@ -1,0 +1,60 @@
+{
+  "status": "pass",
+  "exit_code": 0,
+  "timeout": false,
+  "usage": {
+    "input_tokens": 39507,
+    "cached_input_tokens": 34323,
+    "output_tokens": 226,
+    "reasoning_tokens": null
+  },
+  "steps": 1,
+  "tool_calls": 2,
+  "tool_types": [
+    "command_execution",
+    "command_execution"
+  ],
+  "native_metrics": [
+    {
+      "input_tokens": 39507,
+      "cached_input_tokens": 34323,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 226,
+      "reasoning_output_tokens": 0
+    }
+  ],
+  "duration_ms": 11501,
+  "request_count": null,
+  "changed_paths": [
+    "cli.py",
+    "storage.py"
+  ],
+  "scope_ok": true,
+  "criteria": {
+    "atomic-claim": {
+      "status": "pass",
+      "protocol_complete": true,
+      "oracle_mismatch": false,
+      "visibility": "heldout",
+      "duration_ms": 868
+    },
+    "owner-cli": {
+      "status": "pass",
+      "protocol_complete": true,
+      "oracle_mismatch": false,
+      "visibility": "visible",
+      "duration_ms": 868
+    }
+  },
+  "duration_ms_total": 13255,
+  "workspace_cleanup_ok": true,
+  "task": "sqlite-lease-race",
+  "repeat": 3,
+  "arm": "codex",
+  "index": 13,
+  "plan_digest": "04caf79148e416ada49d7a8a1bf1eb808bef00cff554fc13ccb5b8e66a26953f",
+  "task_revision": "ec53865422c2f6cc326efeba8a3cbcf690ce37fa76a9e0ebbad20921e94d88c6",
+  "calibration_digest": "b1267243216de26da47a314f04ffb7367340eee3256ca6fc3de14759a2c921cc",
+  "model": "gpt-6.3-astra",
+  "reasoning": "low"
+}

@@ -1,0 +1,76 @@
+{
+  "version": 2,
+  "id": "utf8-byte-limit",
+  "split": "public",
+  "family": "validation",
+  "prompt": "Fix solve(messages, limit): return accepted message strings with UTF-8 encoded length <= limit, preserving ordering. Reject negative byte limit. Edit only solution.py; preserve solve's signature. Return JSON-serializable values.",
+  "entrypoint": "solve",
+  "allowed_paths": [
+    "solution.py"
+  ],
+  "requires_approval": false,
+  "criteria": [
+    {
+      "id": "utf8-bytes",
+      "visibility": "visible",
+      "cases": [
+        {
+          "args": [
+            [
+              "a",
+              "é",
+              "€"
+            ],
+            2
+          ],
+          "expected": {
+            "value": [
+              "a",
+              "é"
+            ]
+          }
+        },
+        {
+          "args": [
+            [
+              "😀",
+              "ab"
+            ],
+            3
+          ],
+          "expected": {
+            "value": [
+              "ab"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "negative-limit",
+      "visibility": "heldout",
+      "cases": [
+        {
+          "args": [
+            [
+              "x"
+            ],
+            -1
+          ],
+          "expected": {
+            "exception": "ValueError"
+          }
+        },
+        {
+          "args": [
+            [],
+            -4
+          ],
+          "expected": {
+            "exception": "ValueError"
+          }
+        }
+      ]
+    }
+  ]
+}

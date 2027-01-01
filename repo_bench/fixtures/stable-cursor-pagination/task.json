@@ -1,0 +1,21 @@
+{
+  "id": "stable-cursor-pagination",
+  "version": 1,
+  "prompt": "Paginate cards by priority descending then ID ascending. The cursor is [priority,id] of the last returned item only when more results exist. Continue across equal priorities without skips or duplicates. CLI must parse the optional JSON cursor and expose the storage result unchanged.",
+  "allowed_paths": [
+    "storage.py",
+    "cli.py"
+  ],
+  "criteria": [
+    {
+      "id": "tie-continuation",
+      "file": "tie-continuation.py",
+      "visibility": "heldout"
+    },
+    {
+      "id": "cursor-cli",
+      "file": "cursor-cli.py",
+      "visibility": "visible"
+    }
+  ]
+}

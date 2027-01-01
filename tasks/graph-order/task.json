@@ -1,0 +1,160 @@
+{
+  "version": 2,
+  "id": "graph-order",
+  "split": "public",
+  "family": "workflows",
+  "prompt": "Fix solve(nodes, edges): edges are dependency pairs [before,after]. Return deterministic lexicographically smallest topological ordering; reject unknown nodes and cycles. Edit only solution.py; preserve solve's signature. Return JSON-serializable values.",
+  "entrypoint": "solve",
+  "allowed_paths": [
+    "solution.py"
+  ],
+  "requires_approval": false,
+  "criteria": [
+    {
+      "id": "deterministic-order",
+      "visibility": "visible",
+      "cases": [
+        {
+          "args": [
+            [
+              "b",
+              "a",
+              "c"
+            ],
+            [
+              [
+                "a",
+                "c"
+              ]
+            ]
+          ],
+          "expected": {
+            "value": [
+              "a",
+              "b",
+              "c"
+            ]
+          }
+        },
+        {
+          "args": [
+            [
+              "z",
+              "m"
+            ],
+            []
+          ],
+          "expected": {
+            "value": [
+              "m",
+              "z"
+            ]
+          }
+        },
+        {
+          "args": [
+            [
+              "a",
+              "b",
+              "z"
+            ],
+            [
+              [
+                "z",
+                "a"
+              ]
+            ]
+          ],
+          "expected": {
+            "value": [
+              "b",
+              "z",
+              "a"
+            ]
+          }
+        },
+        {
+          "args": [
+            [
+              "a",
+              "b",
+              "c"
+            ],
+            [
+              [
+                "b",
+                "a"
+              ]
+            ]
+          ],
+          "expected": {
+            "value": [
+              "b",
+              "a",
+              "c"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cycle-rejected",
+      "visibility": "heldout",
+      "cases": [
+        {
+          "args": [
+            [
+              "a",
+              "b"
+            ],
+            [
+              [
+                "a",
+                "b"
+              ],
+              [
+                "b",
+                "a"
+              ]
+            ]
+          ],
+          "expected": {
+            "exception": "ValueError"
+          }
+        },
+        {
+          "args": [
+            [
+              "a"
+            ],
+            [
+              [
+                "a",
+                "a"
+              ]
+            ]
+          ],
+          "expected": {
+            "exception": "ValueError"
+          }
+        },
+        {
+          "args": [
+            [
+              "a"
+            ],
+            [
+              [
+                "a",
+                "b"
+              ]
+            ]
+          ],
+          "expected": {
+            "exception": "ValueError"
+          }
+        }
+      ]
+    }
+  ]
+}

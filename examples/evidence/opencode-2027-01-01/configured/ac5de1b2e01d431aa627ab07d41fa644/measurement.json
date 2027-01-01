@@ -1,0 +1,55 @@
+{
+  "http_calls": [
+    {
+      "requested_model": "workflow-eval-qwen3vl8b",
+      "temperature": null,
+      "max_tokens": 2048,
+      "tool_count": 0,
+      "stream": true,
+      "usage": {
+        "input_tokens": 590,
+        "cached_input_tokens": null,
+        "output_tokens": 185,
+        "reasoning_tokens": 0
+      },
+      "status": "returned",
+      "message_shapes": [
+        {
+          "role": "system",
+          "chars": 447,
+          "maximum_steps_marker": false
+        },
+        {
+          "role": "user",
+          "chars": 2152,
+          "maximum_steps_marker": false
+        }
+      ],
+      "stop": null,
+      "effective_temperature": 0,
+      "effective_max_tokens": 2048,
+      "reported_model": "workflow-eval-qwen3vl8b",
+      "finish_reason": "stop"
+    }
+  ],
+  "step_tokens": [
+    {
+      "total": 775,
+      "input": 590,
+      "output": 185,
+      "reasoning": 0,
+      "cache": {
+        "write": 0,
+        "read": 0
+      }
+    }
+  ],
+  "tool_calls": 0,
+  "event_types": [
+    "step_start",
+    "text",
+    "step_finish"
+  ],
+  "elapsed_ms": 10843,
+  "exit_code": 0
+}

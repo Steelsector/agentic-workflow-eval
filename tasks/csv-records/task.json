@@ -1,0 +1,82 @@
+{
+  "version": 2,
+  "id": "csv-records",
+  "split": "public",
+  "family": "parsing",
+  "prompt": "Fix solve(text): parse RFC-style comma-separated records with standard Python CSV handling, quoted commas and escaped quotes. Ignore entirely empty lines, preserve explicit empty fields. Edit only solution.py; preserve solve's signature. Return JSON-serializable values.",
+  "entrypoint": "solve",
+  "allowed_paths": [
+    "solution.py"
+  ],
+  "requires_approval": false,
+  "criteria": [
+    {
+      "id": "quoted-fields",
+      "visibility": "visible",
+      "cases": [
+        {
+          "args": [
+            "\"last, first\",x\n"
+          ],
+          "expected": {
+            "value": [
+              [
+                "last, first",
+                "x"
+              ]
+            ]
+          }
+        },
+        {
+          "args": [
+            "\"a\"\"b\",c\n"
+          ],
+          "expected": {
+            "value": [
+              [
+                "a\"b",
+                "c"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "empty-lines",
+      "visibility": "heldout",
+      "cases": [
+        {
+          "args": [
+            "a,b\n\nc,d\n"
+          ],
+          "expected": {
+            "value": [
+              [
+                "a",
+                "b"
+              ],
+              [
+                "c",
+                "d"
+              ]
+            ]
+          }
+        },
+        {
+          "args": [
+            "\n,\n"
+          ],
+          "expected": {
+            "value": [
+              [
+                "",
+                ""
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

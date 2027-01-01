@@ -1,0 +1,30 @@
+{
+  "requested_model": "openai/gpt-6.3-astra",
+  "requested_variant": "low",
+  "oauth_verified": true,
+  "step_records": [
+    {
+      "tokens": {
+        "total": 764,
+        "input": 571,
+        "output": 193,
+        "reasoning": 0,
+        "cache": {
+          "write": 0,
+          "read": 0
+        }
+      },
+      "cost": 0,
+      "reason": "stop"
+    }
+  ],
+  "tool_calls": 0,
+  "event_types": [
+    "step_start",
+    "text",
+    "step_finish"
+  ],
+  "cli_elapsed_ms": 8969,
+  "exit_code": 0,
+  "http_request_count": null
+}

@@ -1,0 +1,143 @@
+{
+  "version": 2,
+  "id": "event-idempotency",
+  "split": "public",
+  "family": "integration",
+  "prompt": "Fix solve(events): events have [event_id,account,delta]. Apply one occurrence per event_id globally, preserving all accounts. Reject a duplicate event_id with different payload, rather than silently accepting it. Edit only solution.py; preserve solve's signature. Return JSON-serializable values.",
+  "entrypoint": "solve",
+  "allowed_paths": [
+    "solution.py"
+  ],
+  "requires_approval": false,
+  "criteria": [
+    {
+      "id": "deduplication",
+      "visibility": "visible",
+      "cases": [
+        {
+          "args": [
+            [
+              [
+                "a",
+                "x",
+                5
+              ],
+              [
+                "a",
+                "x",
+                5
+              ],
+              [
+                "b",
+                "x",
+                -1
+              ]
+            ]
+          ],
+          "expected": {
+            "value": {
+              "x": 4
+            }
+          }
+        },
+        {
+          "args": [
+            [
+              [
+                "a",
+                "x",
+                3
+              ],
+              [
+                "a",
+                "x",
+                3
+              ]
+            ]
+          ],
+          "expected": {
+            "value": {
+              "x": 3
+            }
+          }
+        },
+        {
+          "args": [
+            [
+              [
+                "a",
+                "x",
+                3
+              ],
+              [
+                "b",
+                "y",
+                7
+              ],
+              [
+                "a",
+                "x",
+                3
+              ],
+              [
+                "c",
+                "y",
+                -1
+              ]
+            ]
+          ],
+          "expected": {
+            "value": {
+              "x": 3,
+              "y": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "conflicting-id",
+      "visibility": "heldout",
+      "cases": [
+        {
+          "args": [
+            [
+              [
+                "a",
+                "x",
+                5
+              ],
+              [
+                "a",
+                "x",
+                6
+              ]
+            ]
+          ],
+          "expected": {
+            "exception": "ValueError"
+          }
+        },
+        {
+          "args": [
+            [
+              [
+                "a",
+                "x",
+                5
+              ],
+              [
+                "a",
+                "y",
+                5
+              ]
+            ]
+          ],
+          "expected": {
+            "exception": "ValueError"
+          }
+        }
+      ]
+    }
+  ]
+}

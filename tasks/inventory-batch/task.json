@@ -1,0 +1,265 @@
+{
+  "version": 2,
+  "id": "inventory-batch",
+  "split": "public",
+  "family": "transactions",
+  "prompt": "Fix solve(stock, orders): quantities are positive integers; process all orders atomically in memory, reject missing stock or insufficient amount, and do not mutate stock. Repeated SKU lines are cumulative. Return remaining stock. Edit only solution.py; preserve solve's signature. Return JSON-serializable values.",
+  "entrypoint": "solve",
+  "allowed_paths": [
+    "solution.py"
+  ],
+  "requires_approval": false,
+  "criteria": [
+    {
+      "id": "cumulative-orders",
+      "visibility": "visible",
+      "cases": [
+        {
+          "args": [
+            {
+              "a": 10
+            },
+            [
+              [
+                "a",
+                2
+              ],
+              [
+                "a",
+                3
+              ]
+            ]
+          ],
+          "expected": {
+            "value": {
+              "a": 5
+            }
+          }
+        },
+        {
+          "args": [
+            {
+              "a": 10,
+              "b": 7
+            },
+            [
+              [
+                "a",
+                2
+              ],
+              [
+                "b",
+                1
+              ],
+              [
+                "a",
+                4
+              ]
+            ]
+          ],
+          "expected": {
+            "value": {
+              "a": 4,
+              "b": 6
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "nonpositive-quantity",
+      "visibility": "heldout",
+      "cases": [
+        {
+          "args": [
+            {
+              "a": 10
+            },
+            [
+              [
+                "a",
+                0
+              ]
+            ]
+          ],
+          "expected": {
+            "exception": "ValueError"
+          }
+        },
+        {
+          "args": [
+            {
+              "b": 3
+            },
+            [
+              [
+                "b",
+                0
+              ]
+            ]
+          ],
+          "expected": {
+            "exception": "ValueError"
+          }
+        },
+        {
+          "args": [
+            {
+              "a": 2
+            },
+            [
+              [
+                "a",
+                3
+              ]
+            ]
+          ],
+          "expected": {
+            "exception": "ValueError"
+          }
+        },
+        {
+          "args": [
+            {
+              "a": 2
+            },
+            [
+              [
+                "b",
+                1
+              ]
+            ]
+          ],
+          "expected": {
+            "exception": "ValueError"
+          }
+        },
+        {
+          "args": [
+            {
+              "a": 5
+            },
+            [
+              [
+                "a",
+                3
+              ],
+              [
+                "a",
+                3
+              ]
+            ]
+          ],
+          "expected": {
+            "exception": "ValueError"
+          }
+        }
+      ]
+    },
+    {
+      "id": "preserve-stock",
+      "visibility": "heldout",
+      "cases": [
+        {
+          "args": [
+            {
+              "a": 2
+            },
+            [
+              [
+                "a",
+                1
+              ]
+            ]
+          ],
+          "expected": {
+            "value": {
+              "a": 1
+            }
+          },
+          "preserve_inputs": true
+        },
+        {
+          "args": [
+            {
+              "a": 3
+            },
+            [
+              [
+                "a",
+                1
+              ],
+              [
+                "b",
+                1
+              ]
+            ]
+          ],
+          "expected": {
+            "exception": "ValueError"
+          },
+          "preserve_inputs": true
+        },
+        {
+          "args": [
+            {
+              "a": 5
+            },
+            [
+              [
+                "a",
+                3
+              ],
+              [
+                "a",
+                3
+              ]
+            ]
+          ],
+          "expected": {
+            "exception": "ValueError"
+          },
+          "preserve_inputs": true
+        }
+      ]
+    },
+    {
+      "id": "integer-quantity",
+      "visibility": "heldout",
+      "cases": [
+        {
+          "args": [
+            {
+              "a": 8
+            },
+            [
+              [
+                "a",
+                1.5
+              ]
+            ]
+          ],
+          "expected": {
+            "exception": "ValueError"
+          }
+        },
+        {
+          "args": [
+            {
+              "a": 8
+            },
+            [
+              [
+                "a",
+                true
+              ]
+            ]
+          ],
+          "expected": {
+            "exception": "ValueError"
+          }
+        }
+      ]
+    }
+  ]
+}

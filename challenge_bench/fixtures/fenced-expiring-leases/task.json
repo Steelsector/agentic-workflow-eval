@@ -1,0 +1,31 @@
+{
+  "id": "fenced-expiring-leases",
+  "version": 1,
+  "tier": "challenge",
+  "prompt": "Implement persistent expiring queue leases: claims are serialized, expired running jobs eligible at the exact expiration timestamp, each claim raises a monotonic fencing token even for the same owner. A finish is accepted only with the current owner, current token, running state and unexpired lease. CLI must honor requested TTL. Preserve return shapes and FIFO ordering.",
+  "allowed_paths": [
+    "cli.py",
+    "service.py",
+    "storage.py"
+  ],
+  "criteria": [
+    {
+      "id": "ttl-cli",
+      "file": "ttl-cli.py",
+      "visibility": "visible",
+      "mutant": "ttl-cli.json"
+    },
+    {
+      "id": "expiry-reclaim",
+      "file": "expiry-reclaim.py",
+      "visibility": "heldout",
+      "mutant": "expiry-reclaim.json"
+    },
+    {
+      "id": "fencing-stale-finish",
+      "file": "fencing-stale-finish.py",
+      "visibility": "heldout",
+      "mutant": "fencing-stale-finish.json"
+    }
+  ]
+}

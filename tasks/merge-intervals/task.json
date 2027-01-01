@@ -1,0 +1,204 @@
+{
+  "version": 2,
+  "id": "merge-intervals",
+  "split": "public",
+  "family": "algorithms",
+  "prompt": "Fix solve(intervals) for half-open intervals [start,end); return sorted, merged intervals, joining touching endpoints. Reject reversed intervals; discard zero-length intervals. Edit only solution.py; preserve solve's signature. Return JSON-serializable values.",
+  "entrypoint": "solve",
+  "allowed_paths": [
+    "solution.py"
+  ],
+  "requires_approval": false,
+  "criteria": [
+    {
+      "id": "touching",
+      "visibility": "visible",
+      "cases": [
+        {
+          "args": [
+            [
+              [
+                4,
+                6
+              ],
+              [
+                1,
+                4
+              ],
+              [
+                8,
+                9
+              ]
+            ]
+          ],
+          "expected": {
+            "value": [
+              [
+                1,
+                6
+              ],
+              [
+                8,
+                9
+              ]
+            ]
+          }
+        },
+        {
+          "args": [
+            [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ]
+            ]
+          ],
+          "expected": {
+            "value": [
+              [
+                0,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "args": [
+            [
+              [
+                1,
+                5
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                4,
+                7
+              ]
+            ]
+          ],
+          "expected": {
+            "value": [
+              [
+                1,
+                7
+              ]
+            ]
+          }
+        },
+        {
+          "args": [
+            [
+              [
+                4,
+                9
+              ],
+              [
+                5,
+                7
+              ],
+              [
+                2,
+                5
+              ]
+            ]
+          ],
+          "expected": {
+            "value": [
+              [
+                2,
+                9
+              ]
+            ]
+          }
+        },
+        {
+          "args": [
+            [
+              [
+                1,
+                10
+              ],
+              [
+                2,
+                3
+              ]
+            ]
+          ],
+          "expected": {
+            "value": [
+              [
+                1,
+                10
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "empty-interval",
+      "visibility": "heldout",
+      "cases": [
+        {
+          "args": [
+            [
+              [
+                4,
+                4
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          ],
+          "expected": {
+            "value": [
+              [
+                1,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "args": [
+            [
+              [
+                1,
+                1
+              ]
+            ]
+          ],
+          "expected": {
+            "value": []
+          }
+        },
+        {
+          "args": [
+            [
+              [
+                5,
+                2
+              ]
+            ]
+          ],
+          "expected": {
+            "exception": "ValueError"
+          }
+        }
+      ]
+    }
+  ]
+}

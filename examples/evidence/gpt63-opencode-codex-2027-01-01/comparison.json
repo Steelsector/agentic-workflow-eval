@@ -1,0 +1,93 @@
+{
+  "matched_pairs": 3,
+  "codex": {
+    "verified": 3,
+    "failed": 0,
+    "blocked": 0,
+    "proposal_attempts": 3,
+    "observed_model_steps": 3,
+    "native_input_tokens": 44673,
+    "native_output_tokens": 634,
+    "native_cached_input_tokens": 0,
+    "mean_duration_ms": 9682.333333333334
+  },
+  "opencode": {
+    "verified": 3,
+    "failed": 0,
+    "blocked": 0,
+    "proposal_attempts": 3,
+    "observed_model_steps": 3,
+    "native_input_tokens": 1732,
+    "native_output_tokens": 637,
+    "native_cached_input_tokens": 0,
+    "mean_duration_ms": 12708.333333333334
+  },
+  "opencode_native_input_reduction_pct": 96.12293779240258,
+  "opencode_mean_duration_overhead_pct": 31.252797190759797,
+  "pairs": [
+    {
+      "task": "graph-order",
+      "task_revision": "2b5134c3997aab91a03f17816def0c74ca4321acb73da5c071a02bc1e7b9f67f",
+      "repeat": 1,
+      "codex": {
+        "status": "pass",
+        "input_tokens": 14900,
+        "output_tokens": 290,
+        "duration_ms": 10828
+      },
+      "opencode": {
+        "status": "pass",
+        "input_tokens": 586,
+        "output_tokens": 283,
+        "duration_ms": 13984
+      }
+    },
+    {
+      "task": "invoice-rounding",
+      "task_revision": "d7416858fcf8d658be93e907887361ec54d738ce0e8594f6ca91122687a05f7e",
+      "repeat": 1,
+      "codex": {
+        "status": "pass",
+        "input_tokens": 14887,
+        "output_tokens": 153,
+        "duration_ms": 9641
+      },
+      "opencode": {
+        "status": "pass",
+        "input_tokens": 575,
+        "output_tokens": 161,
+        "duration_ms": 12594
+      }
+    },
+    {
+      "task": "matrix-product",
+      "task_revision": "eb7ba297b470a90fcc235adb54a6a19663413b47f9bd2195a9476e0820b0357c",
+      "repeat": 1,
+      "codex": {
+        "status": "pass",
+        "input_tokens": 14886,
+        "output_tokens": 191,
+        "duration_ms": 8578
+      },
+      "opencode": {
+        "status": "pass",
+        "input_tokens": 571,
+        "output_tokens": 193,
+        "duration_ms": 11547
+      }
+    }
+  ],
+  "initial_setup_attempt": {
+    "status": "blocked",
+    "observed_model_steps": 0,
+    "native_usage": null,
+    "reason": "built-in OAuth provider disabled; model listing unavailable in isolated config"
+  },
+  "limits": [
+    "Both CLIs requested identical GPT-6.3 Astra Low using ChatGPT subscription OAuth; model deployment not independently attested.",
+    "Proposal-only coding benchmark, with tools denied/no tool events, not native repository editing.",
+    "Codex uses native schema constraints; OpenCode receives schema text and a custom proposal-only agent prompt.",
+    "Native token counters are not evidence of proportional subscription quota/cost. No raw HTTP request counters were collected.",
+    "One repetition per arm, alternating task order. Both passed all tasks; ceiling effect prevents ranking correctness."
+  ]
+}

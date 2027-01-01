@@ -1,0 +1,96 @@
+{
+  "version": 2,
+  "id": "nullable-schema",
+  "split": "public",
+  "family": "validation",
+  "prompt": "Fix solve(record): return name and note. name must be a non-empty string, note is optional with default empty string; explicit null is legal and remains null. Edit only solution.py; preserve solve's signature. Return JSON-serializable values.",
+  "entrypoint": "solve",
+  "allowed_paths": [
+    "solution.py"
+  ],
+  "requires_approval": false,
+  "criteria": [
+    {
+      "id": "null-preserved",
+      "visibility": "visible",
+      "cases": [
+        {
+          "args": [
+            {
+              "name": "a",
+              "note": null
+            }
+          ],
+          "expected": {
+            "value": {
+              "name": "a",
+              "note": null
+            }
+          }
+        },
+        {
+          "args": [
+            {
+              "name": "b",
+              "note": null
+            }
+          ],
+          "expected": {
+            "value": {
+              "name": "b",
+              "note": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "blank-name",
+      "visibility": "heldout",
+      "cases": [
+        {
+          "args": [
+            {
+              "name": ""
+            }
+          ],
+          "expected": {
+            "exception": "ValueError"
+          }
+        },
+        {
+          "args": [
+            {
+              "name": "",
+              "note": "x"
+            }
+          ],
+          "expected": {
+            "exception": "ValueError"
+          }
+        },
+        {
+          "args": [
+            {}
+          ],
+          "expected": {
+            "exception": "ValueError"
+          }
+        },
+        {
+          "args": [
+            {
+              "name": "a"
+            }
+          ],
+          "expected": {
+            "value": {
+              "name": "a",
+              "note": ""
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

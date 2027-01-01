@@ -1,0 +1,9 @@
+{
+  "candidate_digest": "ccb3add843fd5a37ae798ac703e4a1434c476fe45cc662a53b038fc968be9819",
+  "seed_digest": "eb4bd833f0b7f12260d2cd7142e776dc82de839a06727f57e70e11ea15ebc813",
+  "changed_paths": [
+    "cli.py",
+    "storage.py"
+  ],
+  "recorded_after_run": true
+}

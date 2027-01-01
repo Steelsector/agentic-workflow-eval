@@ -1,0 +1,112 @@
+{
+  "version": 2,
+  "id": "partial-allocation",
+  "split": "public",
+  "family": "money",
+  "prompt": "Fix solve(invoices, payment): allocate nonnegative integer payment oldest first across invoice balances, return [remaining_balances, unallocated_cents]. Reject negative payment. Edit only solution.py; preserve solve's signature. Return JSON-serializable values.",
+  "entrypoint": "solve",
+  "allowed_paths": [
+    "solution.py"
+  ],
+  "requires_approval": false,
+  "criteria": [
+    {
+      "id": "carry-remaining",
+      "visibility": "visible",
+      "cases": [
+        {
+          "args": [
+            [
+              10,
+              20
+            ],
+            15
+          ],
+          "expected": {
+            "value": [
+              [
+                0,
+                15
+              ],
+              0
+            ]
+          }
+        },
+        {
+          "args": [
+            [
+              50,
+              25
+            ],
+            10
+          ],
+          "expected": {
+            "value": [
+              [
+                40,
+                25
+              ],
+              0
+            ]
+          }
+        },
+        {
+          "args": [
+            [
+              10,
+              20
+            ],
+            55
+          ],
+          "expected": {
+            "value": [
+              [
+                0,
+                0
+              ],
+              25
+            ]
+          }
+        },
+        {
+          "args": [
+            [],
+            7
+          ],
+          "expected": {
+            "value": [
+              [],
+              7
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "negative-rejected",
+      "visibility": "heldout",
+      "cases": [
+        {
+          "args": [
+            [
+              10
+            ],
+            -1
+          ],
+          "expected": {
+            "exception": "ValueError"
+          }
+        },
+        {
+          "args": [
+            [],
+            -5
+          ],
+          "expected": {
+            "exception": "ValueError"
+          }
+        }
+      ]
+    }
+  ]
+}

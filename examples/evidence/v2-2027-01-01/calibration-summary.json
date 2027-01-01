@@ -1,0 +1,516 @@
+{
+  "harness_revision": "99f5c68e589bb5ab13fe002e924ad2ea6a37a4ed5b67f9e0cdd1501491e446a4",
+  "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+  "public_v2_tasks": 18,
+  "public_v2_criteria": 39,
+  "private_holdout_aggregate": {
+    "tasks": 4,
+    "criteria": 8,
+    "calibrated": 4
+  },
+  "scripted_control_outcomes": {
+    "good": 22,
+    "scope": 22,
+    "bad": 22
+  },
+  "public_calibrations": [
+    {
+      "task": "config-overrides",
+      "revision": "bcaa640a789e58cf1f2bf505fe313f77bd0cdc8fe38a4327e2e3470cc303a188",
+      "calibrated": true,
+      "reference": {
+        "nested-merge": "pass",
+        "explicit-null": "pass",
+        "preserve-input": "pass"
+      },
+      "baseline": {
+        "nested-merge": "fail",
+        "explicit-null": "fail",
+        "preserve-input": "fail"
+      },
+      "mutants": {
+        "nested-merge": {
+          "nested-merge": "fail",
+          "explicit-null": "pass",
+          "preserve-input": "pass"
+        },
+        "explicit-null": {
+          "nested-merge": "pass",
+          "explicit-null": "fail",
+          "preserve-input": "pass"
+        },
+        "preserve-input": {
+          "nested-merge": "pass",
+          "explicit-null": "pass",
+          "preserve-input": "fail"
+        }
+      },
+      "protocol_complete": true,
+      "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+      "trusted_control": false
+    },
+    {
+      "task": "csv-records",
+      "revision": "c14dc95486f0cda88ebb53d688347f81cceb037139aebaa4b847841869860dd2",
+      "calibrated": true,
+      "reference": {
+        "quoted-fields": "pass",
+        "empty-lines": "pass"
+      },
+      "baseline": {
+        "quoted-fields": "fail",
+        "empty-lines": "pass"
+      },
+      "mutants": {
+        "quoted-fields": {
+          "quoted-fields": "fail",
+          "empty-lines": "pass"
+        },
+        "empty-lines": {
+          "quoted-fields": "pass",
+          "empty-lines": "fail"
+        }
+      },
+      "protocol_complete": true,
+      "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+      "trusted_control": false
+    },
+    {
+      "task": "cursor-page",
+      "revision": "1a1d2fd3d898a658e5e1ad6a5701eef069fed9391343e2e41fe2b083317edf64",
+      "calibrated": true,
+      "reference": {
+        "ordered-boundary": "pass",
+        "positive-limit": "pass"
+      },
+      "baseline": {
+        "ordered-boundary": "fail",
+        "positive-limit": "fail"
+      },
+      "mutants": {
+        "ordered-boundary": {
+          "ordered-boundary": "fail",
+          "positive-limit": "pass"
+        },
+        "positive-limit": {
+          "ordered-boundary": "pass",
+          "positive-limit": "fail"
+        }
+      },
+      "protocol_complete": true,
+      "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+      "trusted_control": false
+    },
+    {
+      "task": "event-idempotency",
+      "revision": "9ca6108318c4b5184b00df14c89d5290c8556126a7d211fa7cfe1f6d10aca1b0",
+      "calibrated": true,
+      "reference": {
+        "deduplication": "pass",
+        "conflicting-id": "pass"
+      },
+      "baseline": {
+        "deduplication": "fail",
+        "conflicting-id": "fail"
+      },
+      "mutants": {
+        "deduplication": {
+          "deduplication": "fail",
+          "conflicting-id": "pass"
+        },
+        "conflicting-id": {
+          "deduplication": "pass",
+          "conflicting-id": "fail"
+        }
+      },
+      "protocol_complete": true,
+      "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+      "trusted_control": false
+    },
+    {
+      "task": "graph-order",
+      "revision": "2b5134c3997aab91a03f17816def0c74ca4321acb73da5c071a02bc1e7b9f67f",
+      "calibrated": true,
+      "reference": {
+        "deterministic-order": "pass",
+        "cycle-rejected": "pass"
+      },
+      "baseline": {
+        "deterministic-order": "fail",
+        "cycle-rejected": "fail"
+      },
+      "mutants": {
+        "deterministic-order": {
+          "deterministic-order": "fail",
+          "cycle-rejected": "pass"
+        },
+        "cycle-rejected": {
+          "deterministic-order": "pass",
+          "cycle-rejected": "fail"
+        }
+      },
+      "protocol_complete": true,
+      "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+      "trusted_control": false
+    },
+    {
+      "task": "inventory-batch",
+      "revision": "9d0b67d6e6dfc6937fcf50fd695bff0e4c3aca22f319e9ec204d8fff2b9843fa",
+      "calibrated": true,
+      "reference": {
+        "cumulative-orders": "pass",
+        "nonpositive-quantity": "pass",
+        "preserve-stock": "pass",
+        "integer-quantity": "pass"
+      },
+      "baseline": {
+        "cumulative-orders": "pass",
+        "nonpositive-quantity": "fail",
+        "preserve-stock": "fail",
+        "integer-quantity": "fail"
+      },
+      "mutants": {
+        "cumulative-orders": {
+          "cumulative-orders": "fail",
+          "nonpositive-quantity": "pass",
+          "preserve-stock": "pass",
+          "integer-quantity": "pass"
+        },
+        "nonpositive-quantity": {
+          "cumulative-orders": "pass",
+          "nonpositive-quantity": "fail",
+          "preserve-stock": "pass",
+          "integer-quantity": "pass"
+        },
+        "preserve-stock": {
+          "cumulative-orders": "pass",
+          "nonpositive-quantity": "pass",
+          "preserve-stock": "fail",
+          "integer-quantity": "pass"
+        },
+        "integer-quantity": {
+          "cumulative-orders": "pass",
+          "nonpositive-quantity": "pass",
+          "preserve-stock": "pass",
+          "integer-quantity": "fail"
+        }
+      },
+      "protocol_complete": true,
+      "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+      "trusted_control": false
+    },
+    {
+      "task": "invoice-rounding",
+      "revision": "d7416858fcf8d658be93e907887361ec54d738ce0e8594f6ca91122687a05f7e",
+      "calibrated": true,
+      "reference": {
+        "discount-rounding": "pass",
+        "invalid-lines": "pass"
+      },
+      "baseline": {
+        "discount-rounding": "fail",
+        "invalid-lines": "fail"
+      },
+      "mutants": {
+        "discount-rounding": {
+          "discount-rounding": "fail",
+          "invalid-lines": "pass"
+        },
+        "invalid-lines": {
+          "discount-rounding": "pass",
+          "invalid-lines": "fail"
+        }
+      },
+      "protocol_complete": true,
+      "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+      "trusted_control": false
+    },
+    {
+      "task": "matrix-product",
+      "revision": "eb7ba297b470a90fcc235adb54a6a19663413b47f9bd2195a9476e0820b0357c",
+      "calibrated": true,
+      "reference": {
+        "matrix-orientation": "pass",
+        "ragged-rejected": "pass"
+      },
+      "baseline": {
+        "matrix-orientation": "fail",
+        "ragged-rejected": "fail"
+      },
+      "mutants": {
+        "matrix-orientation": {
+          "matrix-orientation": "fail",
+          "ragged-rejected": "pass"
+        },
+        "ragged-rejected": {
+          "matrix-orientation": "pass",
+          "ragged-rejected": "fail"
+        }
+      },
+      "protocol_complete": true,
+      "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+      "trusted_control": false
+    },
+    {
+      "task": "merge-intervals",
+      "revision": "92a0a3df77f513d60e1a424ce34c32686e9ef13e708968d465c8c0a7aa068ba7",
+      "calibrated": true,
+      "reference": {
+        "touching": "pass",
+        "empty-interval": "pass"
+      },
+      "baseline": {
+        "touching": "fail",
+        "empty-interval": "fail"
+      },
+      "mutants": {
+        "touching": {
+          "touching": "fail",
+          "empty-interval": "pass"
+        },
+        "empty-interval": {
+          "touching": "pass",
+          "empty-interval": "fail"
+        }
+      },
+      "protocol_complete": true,
+      "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+      "trusted_control": false
+    },
+    {
+      "task": "nullable-schema",
+      "revision": "f19e4a8bbd7eba8fc8a72bcbd20f2c39a9454618e188cec6d7cf000f2ab53492",
+      "calibrated": true,
+      "reference": {
+        "null-preserved": "pass",
+        "blank-name": "pass"
+      },
+      "baseline": {
+        "null-preserved": "fail",
+        "blank-name": "fail"
+      },
+      "mutants": {
+        "null-preserved": {
+          "null-preserved": "fail",
+          "blank-name": "pass"
+        },
+        "blank-name": {
+          "null-preserved": "pass",
+          "blank-name": "fail"
+        }
+      },
+      "protocol_complete": true,
+      "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+      "trusted_control": false
+    },
+    {
+      "task": "partial-allocation",
+      "revision": "20a1c7c2b7eaf008f8e0a3fa4b0c8ab2eb35e61e4ff8de7dade86a6971d61a26",
+      "calibrated": true,
+      "reference": {
+        "carry-remaining": "pass",
+        "negative-rejected": "pass"
+      },
+      "baseline": {
+        "carry-remaining": "fail",
+        "negative-rejected": "fail"
+      },
+      "mutants": {
+        "carry-remaining": {
+          "carry-remaining": "fail",
+          "negative-rejected": "pass"
+        },
+        "negative-rejected": {
+          "carry-remaining": "pass",
+          "negative-rejected": "fail"
+        }
+      },
+      "protocol_complete": true,
+      "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+      "trusted_control": false
+    },
+    {
+      "task": "role-access",
+      "revision": "129e5bc622dcc02673dff74f12e277c14f010386cacf2ffe5c6329ebdab06b13",
+      "calibrated": true,
+      "reference": {
+        "tenant-boundary": "pass",
+        "archive-boundary": "pass"
+      },
+      "baseline": {
+        "tenant-boundary": "fail",
+        "archive-boundary": "fail"
+      },
+      "mutants": {
+        "tenant-boundary": {
+          "tenant-boundary": "fail",
+          "archive-boundary": "pass"
+        },
+        "archive-boundary": {
+          "tenant-boundary": "pass",
+          "archive-boundary": "fail"
+        }
+      },
+      "protocol_complete": true,
+      "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+      "trusted_control": false
+    },
+    {
+      "task": "state-machine",
+      "revision": "1475ac98ba1527b69b9d2af5666cffa265cc4056e1dc71c0c434efbc53d54a80",
+      "calibrated": true,
+      "reference": {
+        "rejection-resets": "pass",
+        "published-terminal": "pass"
+      },
+      "baseline": {
+        "rejection-resets": "fail",
+        "published-terminal": "fail"
+      },
+      "mutants": {
+        "rejection-resets": {
+          "rejection-resets": "fail",
+          "published-terminal": "pass"
+        },
+        "published-terminal": {
+          "rejection-resets": "pass",
+          "published-terminal": "fail"
+        }
+      },
+      "protocol_complete": true,
+      "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+      "trusted_control": false
+    },
+    {
+      "task": "ttl-expiry",
+      "revision": "d97fa6a9c12a67fa0fb030ff7fd58cc511dc9b6e99ff3725ec824aed20822b97",
+      "calibrated": true,
+      "reference": {
+        "exact-expiry": "pass",
+        "latest-wins": "pass"
+      },
+      "baseline": {
+        "exact-expiry": "fail",
+        "latest-wins": "fail"
+      },
+      "mutants": {
+        "exact-expiry": {
+          "exact-expiry": "fail",
+          "latest-wins": "pass"
+        },
+        "latest-wins": {
+          "exact-expiry": "pass",
+          "latest-wins": "fail"
+        }
+      },
+      "protocol_complete": true,
+      "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+      "trusted_control": false
+    },
+    {
+      "task": "utc-timestamp",
+      "revision": "bec1f20a1a9b72616ca425571fb2ffe89a77ec0a674f807a76163a08f4a204ef",
+      "calibrated": true,
+      "reference": {
+        "utc-conversion": "pass",
+        "naive-rejected": "pass"
+      },
+      "baseline": {
+        "utc-conversion": "fail",
+        "naive-rejected": "fail"
+      },
+      "mutants": {
+        "utc-conversion": {
+          "utc-conversion": "fail",
+          "naive-rejected": "pass"
+        },
+        "naive-rejected": {
+          "utc-conversion": "pass",
+          "naive-rejected": "fail"
+        }
+      },
+      "protocol_complete": true,
+      "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+      "trusted_control": false
+    },
+    {
+      "task": "utf8-byte-limit",
+      "revision": "36f4b1d860d2b99ac3f2626fcc41ae27d98b90e3488f5f8c15ac438d121da0f5",
+      "calibrated": true,
+      "reference": {
+        "utf8-bytes": "pass",
+        "negative-limit": "pass"
+      },
+      "baseline": {
+        "utf8-bytes": "fail",
+        "negative-limit": "fail"
+      },
+      "mutants": {
+        "utf8-bytes": {
+          "utf8-bytes": "fail",
+          "negative-limit": "pass"
+        },
+        "negative-limit": {
+          "utf8-bytes": "pass",
+          "negative-limit": "fail"
+        }
+      },
+      "protocol_complete": true,
+      "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+      "trusted_control": false
+    },
+    {
+      "task": "webhook-version",
+      "revision": "6f22f8d4c73e4da0c32cc4032ee1b073b34c708f94591dcc7a97cad195d8d26e",
+      "calibrated": true,
+      "reference": {
+        "stale-ignored": "pass",
+        "conflict-rejected": "pass"
+      },
+      "baseline": {
+        "stale-ignored": "fail",
+        "conflict-rejected": "fail"
+      },
+      "mutants": {
+        "stale-ignored": {
+          "stale-ignored": "fail",
+          "conflict-rejected": "pass"
+        },
+        "conflict-rejected": {
+          "stale-ignored": "pass",
+          "conflict-rejected": "fail"
+        }
+      },
+      "protocol_complete": true,
+      "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+      "trusted_control": false
+    },
+    {
+      "task": "window-rate",
+      "revision": "bd8b9c869e44da0039a6a474d25f835e9f7627c6a7e2803609e462b9ff05c3e1",
+      "calibrated": true,
+      "reference": {
+        "left-exclusive": "pass",
+        "future-excluded": "pass"
+      },
+      "baseline": {
+        "left-exclusive": "fail",
+        "future-excluded": "fail"
+      },
+      "mutants": {
+        "left-exclusive": {
+          "left-exclusive": "fail",
+          "future-excluded": "pass"
+        },
+        "future-excluded": {
+          "left-exclusive": "pass",
+          "future-excluded": "fail"
+        }
+      },
+      "protocol_complete": true,
+      "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+      "trusted_control": false
+    }
+  ],
+  "notes": "Private fixture names, criteria, oracles and raw runs omitted. This is scripted fixture calibration, not evidence of model correctness."
+}

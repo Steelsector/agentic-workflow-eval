@@ -1,0 +1,11 @@
+{
+  "task": "idempotent-outbox",
+  "repeat": 3,
+  "arm": "codex",
+  "index": 12,
+  "plan_digest": "04caf79148e416ada49d7a8a1bf1eb808bef00cff554fc13ccb5b8e66a26953f",
+  "task_revision": "1c186cedb318de2c629c8424a5c4f565282ea624f2b8a82d5706548009d1b846",
+  "calibration_digest": "107a6271d6233bb67665ddd594c03e42b7caa6fa4296e916f3cbd59dc151ac07",
+  "model": "gpt-6.3-astra",
+  "reasoning": "low"
+}

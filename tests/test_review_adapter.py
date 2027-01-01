@@ -49,3 +49,19 @@ class ReviewPairTests(unittest.TestCase):
             result = ReviewPairAdapter(a, b).propose(load_task("retry-budget"), Path(tmp), "")
         self.assertEqual(result.edits, {"protected.txt": "bad"})
         self.assertEqual(b.calls, 0)
+
+
+    def test_review_failure_retains_first_pass_and_usage(self):
+        from workflow_eval.core import AdapterFailure, evaluate
+        task=load_task("invoice-rounding")
+        class Blocked(Fake):
+            def propose(self,*args):
+                raise AdapterFailure("review timeout",dict.fromkeys(COUNTERS),{},"blocked")
+        a=Fake(proposal(edits={"solution.py":task.reference_source}),"first")
+        pair=ReviewPairAdapter(a,Blocked(proposal(),"second"))
+        pair.trusted=True;pair.uses_model=False
+        with tempfile.TemporaryDirectory() as td:
+            result=evaluate(task,pair,"",Path(td))
+        self.assertEqual(result["status"],"blocked")
+        self.assertEqual(result["first_pass_status"],"pass")
+        self.assertEqual(result["model_calls"],2)

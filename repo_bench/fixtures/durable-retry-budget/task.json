@@ -1,0 +1,21 @@
+{
+  "id": "durable-retry-budget",
+  "version": 1,
+  "prompt": "Implement exponential retry scheduling (10 seconds, then 20 seconds). The third failure becomes dead and must never be claimable. Only running jobs may fail; attempts and retry_at remain persisted across commands. CLI claim must use the provided integer timestamp (not a hardcoded clock).",
+  "allowed_paths": [
+    "storage.py",
+    "cli.py"
+  ],
+  "criteria": [
+    {
+      "id": "dead-letter",
+      "file": "dead-letter.py",
+      "visibility": "heldout"
+    },
+    {
+      "id": "claim-clock",
+      "file": "claim-clock.py",
+      "visibility": "visible"
+    }
+  ]
+}

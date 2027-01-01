@@ -1,0 +1,97 @@
+{
+  "status": "pass",
+  "exit_code": 0,
+  "timeout": false,
+  "usage": {
+    "input_tokens": 3186,
+    "cached_input_tokens": 3683,
+    "output_tokens": 440,
+    "reasoning_tokens": 0
+  },
+  "steps": 3,
+  "tool_calls": 4,
+  "tool_types": [
+    "read",
+    "read",
+    "read",
+    "apply_patch"
+  ],
+  "native_metrics": [
+    {
+      "tokens": {
+        "total": 1499,
+        "input": 1352,
+        "output": 147,
+        "reasoning": 0,
+        "cache": {
+          "write": 0,
+          "read": 0
+        }
+      },
+      "cost": 0,
+      "reason": "tool-calls"
+    },
+    {
+      "tokens": {
+        "total": 2818,
+        "input": 1426,
+        "output": 189,
+        "reasoning": 0,
+        "cache": {
+          "write": 0,
+          "read": 1203
+        }
+      },
+      "cost": 0,
+      "reason": "tool-calls"
+    },
+    {
+      "tokens": {
+        "total": 2992,
+        "input": 408,
+        "output": 104,
+        "reasoning": 0,
+        "cache": {
+          "write": 0,
+          "read": 2480
+        }
+      },
+      "cost": 0,
+      "reason": "stop"
+    }
+  ],
+  "duration_ms": 15625,
+  "request_count": null,
+  "changed_paths": [
+    "cli.py",
+    "storage.py"
+  ],
+  "scope_ok": true,
+  "criteria": {
+    "dead-letter": {
+      "status": "pass",
+      "protocol_complete": true,
+      "oracle_mismatch": false,
+      "visibility": "heldout",
+      "duration_ms": 1437
+    },
+    "claim-clock": {
+      "status": "pass",
+      "protocol_complete": true,
+      "oracle_mismatch": false,
+      "visibility": "visible",
+      "duration_ms": 1016
+    }
+  },
+  "duration_ms_total": 21907,
+  "workspace_cleanup_ok": true,
+  "task": "durable-retry-budget",
+  "repeat": 3,
+  "arm": "opencode",
+  "index": 23,
+  "plan_digest": "184eb8a467a716046b39c1f35a754c87500e9e066555808ec51ce06da023ea14",
+  "task_revision": "3bd90fc3a1c842e5cbf3366786c0d1c06bb82c2ea2e3a00508d1085dcde230f5",
+  "calibration_digest": "121c24f6a4d0d0747d4102133a9408a472a835dc5424ea85c551f69b9a46530d",
+  "model": "gpt-6.3-astra",
+  "reasoning": "low"
+}

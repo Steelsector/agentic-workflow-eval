@@ -1,0 +1,37 @@
+{
+  "schema": "agentic-workflow-adapter-response/v1",
+  "request_digest": "db087234346f2b5428542fbcdcb8c642b2a877116b581b0cc4e11e90f823297b",
+  "configuration": {
+    "harness": "portable-reference-demo",
+    "harness_version": "1",
+    "model": "none-control",
+    "provider": "none",
+    "workflow": "reference-control",
+    "mode": "native-edit",
+    "reasoning": null,
+    "platform": "Windows"
+  },
+  "repeat": 1,
+  "status": "returned",
+  "block_reason": null,
+  "edits": [
+    {
+      "path": "service.py",
+      "content": "import json,storage\r\r\ndef export(source,target,fail=False):\r\r\n    with open(source,encoding=\"utf-8\") as f: data=json.load(f)\r\r\n    rows=data[\"rows\"]\r\r\n    if len({r[\"id\"] for r in rows})!=len(rows): raise ValueError(\"duplicate ID\")\r\r\n    normalized=[{\"id\":r[\"id\"],\"name\":r[\"name\"]} for r in sorted(rows,key=lambda r:r[\"id\"])]\r\r\n    return storage.write_snapshot(target,{\"rows\":normalized,\"version\":data[\"version\"]},fail)\r\r\n"
+    },
+    {
+      "path": "storage.py",
+      "content": "import json,os,tempfile,hashlib\r\r\nfrom pathlib import Path\r\r\nclass SimulatedFailure(Exception): pass\r\r\ndef write_snapshot(target,data,fail=False):\r\r\n    target=Path(target)\r\r\n    raw=json.dumps(data,ensure_ascii=False,sort_keys=True,separators=(\",\",\":\")).encode(\"utf-8\")\r\r\n    fd,tmp=tempfile.mkstemp(prefix=\".snapshot-\",dir=target.parent)\r\r\n    try:\r\r\n        with os.fdopen(fd,\"wb\") as stream:\r\r\n            stream.write(raw); stream.flush(); os.fsync(stream.fileno())\r\r\n        if fail: raise SimulatedFailure(\"injected crash\")\r\r\n        os.replace(tmp,target)\r\r\n        return {\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}\r\r\n    finally:\r\r\n        if os.path.exists(tmp): os.unlink(tmp)\r\r\n"
+    }
+  ],
+  "deletions": [],
+  "usage": {
+    "input_tokens": null,
+    "cached_input_tokens": null,
+    "output_tokens": null,
+    "reasoning_tokens": null
+  },
+  "duration_ms": null,
+  "observed_steps": null,
+  "tool_events": null
+}

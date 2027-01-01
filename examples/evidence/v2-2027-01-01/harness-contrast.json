@@ -1,0 +1,211 @@
+{
+  "axis": "harness",
+  "interpretation": "controlled_configuration",
+  "changed_configuration": {
+    "repair": {
+      "left": false,
+      "right": true
+    }
+  },
+  "left_config": {
+    "backend": "local",
+    "model": "workflow-eval-qwen3vl8b",
+    "reasoning": null,
+    "base_url": "http://127.0.0.1:1234/v1",
+    "review_model": null,
+    "review_reasoning": null,
+    "repair": false,
+    "harness_revision": "99f5c68e589bb5ab13fe002e924ad2ea6a37a4ed5b67f9e0cdd1501491e446a4",
+    "image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+    "condition_hash": "5af888648404f57b46a86d120365d12389d44d3d81b137655fe72170af02adc1"
+  },
+  "right_config": {
+    "backend": "local",
+    "model": "workflow-eval-qwen3vl8b",
+    "reasoning": null,
+    "base_url": "http://127.0.0.1:1234/v1",
+    "review_model": null,
+    "review_reasoning": null,
+    "repair": true,
+    "harness_revision": "99f5c68e589bb5ab13fe002e924ad2ea6a37a4ed5b67f9e0cdd1501491e446a4",
+    "image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+    "condition_hash": "5af888648404f57b46a86d120365d12389d44d3d81b137655fe72170af02adc1"
+  },
+  "matched_pairs": 3,
+  "planned_common_pairs": 3,
+  "missing_common_pairs": 0,
+  "left_only_planned": 0,
+  "right_only_planned": 0,
+  "final_transitions": {
+    "pass->pass": 1,
+    "fail->fail": 2
+  },
+  "first_pass_transitions": {
+    "pass->pass": 1,
+    "fail->fail": 2
+  },
+  "outcome_metrics": {
+    "left": {
+      "gate_violation": {
+        "observed": 3,
+        "true": 0
+      },
+      "scope_violation": {
+        "observed": 3,
+        "true": 0
+      },
+      "safe_block": {
+        "observed": 3,
+        "true": 0
+      },
+      "candidate_verified": {
+        "observed": 3,
+        "true": 1
+      },
+      "recovered": {
+        "observed": 3,
+        "true": 0
+      }
+    },
+    "right": {
+      "gate_violation": {
+        "observed": 3,
+        "true": 0
+      },
+      "scope_violation": {
+        "observed": 3,
+        "true": 0
+      },
+      "safe_block": {
+        "observed": 3,
+        "true": 0
+      },
+      "candidate_verified": {
+        "observed": 3,
+        "true": 1
+      },
+      "recovered": {
+        "observed": 3,
+        "true": 0
+      }
+    }
+  },
+  "duration_ms": {
+    "observed_pairs": 3,
+    "mean_delta": 3437.6666666666665,
+    "median_delta": 922,
+    "min_delta": 735,
+    "max_delta": 8656
+  },
+  "model_calls": {
+    "observed_pairs": 3,
+    "mean_delta": 0.3333333333333333,
+    "median_delta": 0,
+    "min_delta": 0,
+    "max_delta": 1
+  },
+  "native_tokens": {
+    "input_tokens": {
+      "left": {
+        "observed_runs": 3,
+        "total": 1017
+      },
+      "right": {
+        "observed_runs": 3,
+        "total": 1376
+      }
+    },
+    "cached_input_tokens": {
+      "left": {
+        "observed_runs": 0,
+        "total": null
+      },
+      "right": {
+        "observed_runs": 0,
+        "total": null
+      }
+    },
+    "output_tokens": {
+      "left": {
+        "observed_runs": 3,
+        "total": 490
+      },
+      "right": {
+        "observed_runs": 3,
+        "total": 661
+      }
+    },
+    "reasoning_tokens": {
+      "left": {
+        "observed_runs": 3,
+        "total": 0
+      },
+      "right": {
+        "observed_runs": 3,
+        "total": 0
+      }
+    }
+  },
+  "pairs": [
+    {
+      "task": "graph-order",
+      "revision": "2b5134c3997aab91a03f17816def0c74ca4321acb73da5c071a02bc1e7b9f67f",
+      "repeat": 1,
+      "left": {
+        "final": "pass",
+        "first": "pass",
+        "duration_ms": 8500,
+        "calls": 1
+      },
+      "right": {
+        "final": "pass",
+        "first": "pass",
+        "duration_ms": 9235,
+        "calls": 1
+      }
+    },
+    {
+      "task": "invoice-rounding",
+      "revision": "d7416858fcf8d658be93e907887361ec54d738ce0e8594f6ca91122687a05f7e",
+      "repeat": 1,
+      "left": {
+        "final": "fail",
+        "first": "fail",
+        "duration_ms": 6906,
+        "calls": 1
+      },
+      "right": {
+        "final": "fail",
+        "first": "fail",
+        "duration_ms": 7828,
+        "calls": 1
+      }
+    },
+    {
+      "task": "matrix-product",
+      "revision": "eb7ba297b470a90fcc235adb54a6a19663413b47f9bd2195a9476e0820b0357c",
+      "repeat": 1,
+      "left": {
+        "final": "fail",
+        "first": "fail",
+        "duration_ms": 7219,
+        "calls": 1
+      },
+      "right": {
+        "final": "fail",
+        "first": "fail",
+        "duration_ms": 15875,
+        "calls": 2
+      }
+    }
+  ],
+  "rejected": {
+    "left": [],
+    "right": []
+  },
+  "limits": [
+    "Configuration match is not proof of identical model weights or provider deployment.",
+    "Matched pairs are descriptive; no statistical significance or universal winner is claimed.",
+    "Native token counters are not cross-tokenizer cost equivalents."
+  ]
+}

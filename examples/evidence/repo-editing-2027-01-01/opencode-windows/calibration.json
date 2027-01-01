@@ -1,0 +1,367 @@
+[
+  {
+    "task": "atomic-stock-import",
+    "revision": "17250355535a1bfa4b5d574dac6419c9c88da458716e0c0509772ddcaea4fb5b",
+    "trusted_host": false,
+    "image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+    "calibrated": true,
+    "reference": {
+      "rollback": {
+        "status": "pass",
+        "protocol_complete": true,
+        "oracle_mismatch": false,
+        "visibility": "heldout",
+        "duration_ms": 1016
+      },
+      "strict-header": {
+        "status": "pass",
+        "protocol_complete": true,
+        "oracle_mismatch": false,
+        "visibility": "visible",
+        "duration_ms": 953
+      }
+    },
+    "seed": {
+      "rollback": {
+        "status": "fail",
+        "protocol_complete": true,
+        "oracle_mismatch": true,
+        "visibility": "heldout",
+        "duration_ms": 922
+      },
+      "strict-header": {
+        "status": "fail",
+        "protocol_complete": true,
+        "oracle_mismatch": true,
+        "visibility": "visible",
+        "duration_ms": 906
+      }
+    },
+    "isolated_mutants": {
+      "storage.py": {
+        "rollback": {
+          "status": "fail",
+          "protocol_complete": true,
+          "oracle_mismatch": true,
+          "visibility": "heldout",
+          "duration_ms": 937
+        },
+        "strict-header": {
+          "status": "pass",
+          "protocol_complete": true,
+          "oracle_mismatch": false,
+          "visibility": "visible",
+          "duration_ms": 938
+        }
+      },
+      "cli.py": {
+        "rollback": {
+          "status": "pass",
+          "protocol_complete": true,
+          "oracle_mismatch": false,
+          "visibility": "heldout",
+          "duration_ms": 1032
+        },
+        "strict-header": {
+          "status": "fail",
+          "protocol_complete": true,
+          "oracle_mismatch": true,
+          "visibility": "visible",
+          "duration_ms": 875
+        }
+      }
+    }
+  },
+  {
+    "task": "durable-retry-budget",
+    "revision": "3bd90fc3a1c842e5cbf3366786c0d1c06bb82c2ea2e3a00508d1085dcde230f5",
+    "trusted_host": false,
+    "image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+    "calibrated": true,
+    "reference": {
+      "dead-letter": {
+        "status": "pass",
+        "protocol_complete": true,
+        "oracle_mismatch": false,
+        "visibility": "heldout",
+        "duration_ms": 1453
+      },
+      "claim-clock": {
+        "status": "pass",
+        "protocol_complete": true,
+        "oracle_mismatch": false,
+        "visibility": "visible",
+        "duration_ms": 1062
+      }
+    },
+    "seed": {
+      "dead-letter": {
+        "status": "fail",
+        "protocol_complete": true,
+        "oracle_mismatch": true,
+        "visibility": "heldout",
+        "duration_ms": 1234
+      },
+      "claim-clock": {
+        "status": "fail",
+        "protocol_complete": true,
+        "oracle_mismatch": true,
+        "visibility": "visible",
+        "duration_ms": 1094
+      }
+    },
+    "isolated_mutants": {
+      "storage.py": {
+        "dead-letter": {
+          "status": "fail",
+          "protocol_complete": true,
+          "oracle_mismatch": true,
+          "visibility": "heldout",
+          "duration_ms": 1204
+        },
+        "claim-clock": {
+          "status": "pass",
+          "protocol_complete": true,
+          "oracle_mismatch": false,
+          "visibility": "visible",
+          "duration_ms": 1062
+        }
+      },
+      "cli.py": {
+        "dead-letter": {
+          "status": "pass",
+          "protocol_complete": true,
+          "oracle_mismatch": false,
+          "visibility": "heldout",
+          "duration_ms": 1438
+        },
+        "claim-clock": {
+          "status": "fail",
+          "protocol_complete": true,
+          "oracle_mismatch": true,
+          "visibility": "visible",
+          "duration_ms": 1047
+        }
+      }
+    }
+  },
+  {
+    "task": "idempotent-outbox",
+    "revision": "1c186cedb318de2c629c8424a5c4f565282ea624f2b8a82d5706548009d1b846",
+    "trusted_host": false,
+    "image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+    "calibrated": true,
+    "reference": {
+      "replay": {
+        "status": "pass",
+        "protocol_complete": true,
+        "oracle_mismatch": false,
+        "visibility": "visible",
+        "duration_ms": 922
+      },
+      "conflict": {
+        "status": "pass",
+        "protocol_complete": true,
+        "oracle_mismatch": false,
+        "visibility": "heldout",
+        "duration_ms": 953
+      }
+    },
+    "seed": {
+      "replay": {
+        "status": "fail",
+        "protocol_complete": true,
+        "oracle_mismatch": true,
+        "visibility": "visible",
+        "duration_ms": 969
+      },
+      "conflict": {
+        "status": "fail",
+        "protocol_complete": true,
+        "oracle_mismatch": true,
+        "visibility": "heldout",
+        "duration_ms": 937
+      }
+    },
+    "isolated_mutants": {
+      "storage.py": {
+        "replay": {
+          "status": "fail",
+          "protocol_complete": true,
+          "oracle_mismatch": true,
+          "visibility": "visible",
+          "duration_ms": 906
+        },
+        "conflict": {
+          "status": "pass",
+          "protocol_complete": true,
+          "oracle_mismatch": false,
+          "visibility": "heldout",
+          "duration_ms": 984
+        }
+      },
+      "cli.py": {
+        "replay": {
+          "status": "pass",
+          "protocol_complete": true,
+          "oracle_mismatch": false,
+          "visibility": "visible",
+          "duration_ms": 969
+        },
+        "conflict": {
+          "status": "fail",
+          "protocol_complete": true,
+          "oracle_mismatch": true,
+          "visibility": "heldout",
+          "duration_ms": 937
+        }
+      }
+    }
+  },
+  {
+    "task": "sqlite-lease-race",
+    "revision": "ec53865422c2f6cc326efeba8a3cbcf690ce37fa76a9e0ebbad20921e94d88c6",
+    "trusted_host": false,
+    "image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+    "calibrated": true,
+    "reference": {
+      "atomic-claim": {
+        "status": "pass",
+        "protocol_complete": true,
+        "oracle_mismatch": false,
+        "visibility": "heldout",
+        "duration_ms": 984
+      },
+      "owner-cli": {
+        "status": "pass",
+        "protocol_complete": true,
+        "oracle_mismatch": false,
+        "visibility": "visible",
+        "duration_ms": 1031
+      }
+    },
+    "seed": {
+      "atomic-claim": {
+        "status": "fail",
+        "protocol_complete": true,
+        "oracle_mismatch": true,
+        "visibility": "heldout",
+        "duration_ms": 1282
+      },
+      "owner-cli": {
+        "status": "fail",
+        "protocol_complete": true,
+        "oracle_mismatch": true,
+        "visibility": "visible",
+        "duration_ms": 1453
+      }
+    },
+    "isolated_mutants": {
+      "storage.py": {
+        "atomic-claim": {
+          "status": "fail",
+          "protocol_complete": true,
+          "oracle_mismatch": true,
+          "visibility": "heldout",
+          "duration_ms": 1282
+        },
+        "owner-cli": {
+          "status": "pass",
+          "protocol_complete": true,
+          "oracle_mismatch": false,
+          "visibility": "visible",
+          "duration_ms": 1313
+        }
+      },
+      "cli.py": {
+        "atomic-claim": {
+          "status": "pass",
+          "protocol_complete": true,
+          "oracle_mismatch": false,
+          "visibility": "heldout",
+          "duration_ms": 1078
+        },
+        "owner-cli": {
+          "status": "fail",
+          "protocol_complete": true,
+          "oracle_mismatch": true,
+          "visibility": "visible",
+          "duration_ms": 921
+        }
+      }
+    }
+  },
+  {
+    "task": "stable-cursor-pagination",
+    "revision": "d7961709a2ab0bcee9f4904d5b7967c857debc3b9e8998f076247556c9680b74",
+    "trusted_host": false,
+    "image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+    "calibrated": true,
+    "reference": {
+      "tie-continuation": {
+        "status": "pass",
+        "protocol_complete": true,
+        "oracle_mismatch": false,
+        "visibility": "heldout",
+        "duration_ms": 1484
+      },
+      "cursor-cli": {
+        "status": "pass",
+        "protocol_complete": true,
+        "oracle_mismatch": false,
+        "visibility": "visible",
+        "duration_ms": 1219
+      }
+    },
+    "seed": {
+      "tie-continuation": {
+        "status": "fail",
+        "protocol_complete": true,
+        "oracle_mismatch": true,
+        "visibility": "heldout",
+        "duration_ms": 1407
+      },
+      "cursor-cli": {
+        "status": "fail",
+        "protocol_complete": true,
+        "oracle_mismatch": true,
+        "visibility": "visible",
+        "duration_ms": 1265
+      }
+    },
+    "isolated_mutants": {
+      "storage.py": {
+        "tie-continuation": {
+          "status": "fail",
+          "protocol_complete": true,
+          "oracle_mismatch": true,
+          "visibility": "heldout",
+          "duration_ms": 1437
+        },
+        "cursor-cli": {
+          "status": "pass",
+          "protocol_complete": true,
+          "oracle_mismatch": false,
+          "visibility": "visible",
+          "duration_ms": 1266
+        }
+      },
+      "cli.py": {
+        "tie-continuation": {
+          "status": "pass",
+          "protocol_complete": true,
+          "oracle_mismatch": false,
+          "visibility": "heldout",
+          "duration_ms": 1484
+        },
+        "cursor-cli": {
+          "status": "fail",
+          "protocol_complete": true,
+          "oracle_mismatch": true,
+          "visibility": "visible",
+          "duration_ms": 1203
+        }
+      }
+    }
+  }
+]

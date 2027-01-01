@@ -1,0 +1,21 @@
+{
+  "id": "sqlite-lease-race",
+  "version": 1,
+  "prompt": "Workers occasionally acquire the same queue job. Make claim atomic across separate processes using the real SQLite database. Return null if no unclaimed job exists. CLI claim must preserve the supplied worker owner exactly and persist it. Keep entries, CLI format and ordering unchanged.",
+  "allowed_paths": [
+    "storage.py",
+    "cli.py"
+  ],
+  "criteria": [
+    {
+      "id": "atomic-claim",
+      "file": "atomic-claim.py",
+      "visibility": "heldout"
+    },
+    {
+      "id": "owner-cli",
+      "file": "owner-cli.py",
+      "visibility": "visible"
+    }
+  ]
+}

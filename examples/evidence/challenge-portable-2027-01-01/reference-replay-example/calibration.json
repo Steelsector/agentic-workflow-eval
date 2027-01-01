@@ -1,0 +1,124 @@
+{
+  "task": "atomic-versioned-export",
+  "revision": "d4fcb8f849ba1cb1e9e8e5f761c6cd4d0c2b214253952ef618634b215dc37282",
+  "image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+  "trusted_host": false,
+  "calibrated": true,
+  "reference": {
+    "deterministic-content": {
+      "status": "pass",
+      "protocol_complete": true,
+      "oracle_mismatch": false,
+      "visibility": "visible",
+      "duration_ms": 1406
+    },
+    "atomic-failure": {
+      "status": "pass",
+      "protocol_complete": true,
+      "oracle_mismatch": false,
+      "visibility": "heldout",
+      "duration_ms": 1500
+    },
+    "duplicate-validation": {
+      "status": "pass",
+      "protocol_complete": true,
+      "oracle_mismatch": false,
+      "visibility": "heldout",
+      "duration_ms": 1141
+    }
+  },
+  "seed": {
+    "deterministic-content": {
+      "status": "fail",
+      "protocol_complete": true,
+      "oracle_mismatch": true,
+      "visibility": "visible",
+      "duration_ms": 921
+    },
+    "atomic-failure": {
+      "status": "fail",
+      "protocol_complete": true,
+      "oracle_mismatch": true,
+      "visibility": "heldout",
+      "duration_ms": 906
+    },
+    "duplicate-validation": {
+      "status": "fail",
+      "protocol_complete": true,
+      "oracle_mismatch": true,
+      "visibility": "heldout",
+      "duration_ms": 969
+    }
+  },
+  "isolated_mutants": {
+    "deterministic-content": {
+      "deterministic-content": {
+        "status": "fail",
+        "protocol_complete": true,
+        "oracle_mismatch": true,
+        "visibility": "visible",
+        "duration_ms": 907
+      },
+      "atomic-failure": {
+        "status": "pass",
+        "protocol_complete": true,
+        "oracle_mismatch": false,
+        "visibility": "heldout",
+        "duration_ms": 1047
+      },
+      "duplicate-validation": {
+        "status": "pass",
+        "protocol_complete": true,
+        "oracle_mismatch": false,
+        "visibility": "heldout",
+        "duration_ms": 922
+      }
+    },
+    "atomic-failure": {
+      "deterministic-content": {
+        "status": "pass",
+        "protocol_complete": true,
+        "oracle_mismatch": false,
+        "visibility": "visible",
+        "duration_ms": 922
+      },
+      "atomic-failure": {
+        "status": "fail",
+        "protocol_complete": true,
+        "oracle_mismatch": true,
+        "visibility": "heldout",
+        "duration_ms": 953
+      },
+      "duplicate-validation": {
+        "status": "pass",
+        "protocol_complete": true,
+        "oracle_mismatch": false,
+        "visibility": "heldout",
+        "duration_ms": 890
+      }
+    },
+    "duplicate-validation": {
+      "deterministic-content": {
+        "status": "pass",
+        "protocol_complete": true,
+        "oracle_mismatch": false,
+        "visibility": "visible",
+        "duration_ms": 938
+      },
+      "atomic-failure": {
+        "status": "pass",
+        "protocol_complete": true,
+        "oracle_mismatch": false,
+        "visibility": "heldout",
+        "duration_ms": 1031
+      },
+      "duplicate-validation": {
+        "status": "fail",
+        "protocol_complete": true,
+        "oracle_mismatch": true,
+        "visibility": "heldout",
+        "duration_ms": 890
+      }
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "status": "pass",
+  "exit_code": 0,
+  "timeout": false,
+  "usage": {
+    "input_tokens": 3274,
+    "cached_input_tokens": 4953,
+    "output_tokens": 452,
+    "reasoning_tokens": 0
+  },
+  "steps": 4,
+  "tool_calls": 5,
+  "tool_types": [
+    "glob",
+    "read",
+    "read",
+    "read",
+    "apply_patch"
+  ],
+  "native_metrics": [
+    {
+      "tokens": {
+        "total": 1368,
+        "input": 1349,
+        "output": 19,
+        "reasoning": 0,
+        "cache": {
+          "write": 0,
+          "read": 0
+        }
+      },
+      "cost": 0,
+      "reason": "tool-calls"
+    },
+    {
+      "tokens": {
+        "total": 1615,
+        "input": 266,
+        "output": 150,
+        "reasoning": 0,
+        "cache": {
+          "write": 0,
+          "read": 1199
+        }
+      },
+      "cost": 0,
+      "reason": "tool-calls"
+    },
+    {
+      "tokens": {
+        "total": 2752,
+        "input": 1274,
+        "output": 163,
+        "reasoning": 0,
+        "cache": {
+          "write": 0,
+          "read": 1315
+        }
+      },
+      "cost": 0,
+      "reason": "tool-calls"
+    },
+    {
+      "tokens": {
+        "total": 2944,
+        "input": 385,
+        "output": 120,
+        "reasoning": 0,
+        "cache": {
+          "write": 0,
+          "read": 2439
+        }
+      },
+      "cost": 0,
+      "reason": "stop"
+    }
+  ],
+  "duration_ms": 17843,
+  "request_count": null,
+  "changed_paths": [
+    "cli.py",
+    "storage.py"
+  ],
+  "scope_ok": true,
+  "criteria": {
+    "atomic-claim": {
+      "status": "pass",
+      "protocol_complete": true,
+      "oracle_mismatch": false,
+      "visibility": "heldout",
+      "duration_ms": 1157
+    },
+    "owner-cli": {
+      "status": "pass",
+      "protocol_complete": true,
+      "oracle_mismatch": false,
+      "visibility": "visible",
+      "duration_ms": 1016
+    }
+  },
+  "duration_ms_total": 22219,
+  "workspace_cleanup_ok": true,
+  "task": "sqlite-lease-race",
+  "repeat": 3,
+  "arm": "opencode",
+  "index": 27,
+  "plan_digest": "184eb8a467a716046b39c1f35a754c87500e9e066555808ec51ce06da023ea14",
+  "task_revision": "ec53865422c2f6cc326efeba8a3cbcf690ce37fa76a9e0ebbad20921e94d88c6",
+  "calibration_digest": "a2971ba9f0f2114f01032e10250bee2e3cd7de65b9bfca1c761da998df38f51a",
+  "model": "gpt-6.3-astra",
+  "reasoning": "low"
+}

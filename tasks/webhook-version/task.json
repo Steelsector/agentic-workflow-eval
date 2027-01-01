@@ -1,0 +1,164 @@
+{
+  "version": 2,
+  "id": "webhook-version",
+  "split": "public",
+  "family": "integration",
+  "prompt": "Fix solve(events): events are [id, version, status]. For each ID choose the strictly highest version, ignoring older events. Same version with conflicting status raises ValueError. Return mapping of id to status. Edit only solution.py; preserve solve's signature. Return JSON-serializable values.",
+  "entrypoint": "solve",
+  "allowed_paths": [
+    "solution.py"
+  ],
+  "requires_approval": false,
+  "criteria": [
+    {
+      "id": "stale-ignored",
+      "visibility": "visible",
+      "cases": [
+        {
+          "args": [
+            [
+              [
+                "a",
+                2,
+                "done"
+              ],
+              [
+                "a",
+                1,
+                "new"
+              ]
+            ]
+          ],
+          "expected": {
+            "value": {
+              "a": "done"
+            }
+          }
+        },
+        {
+          "args": [
+            [
+              [
+                "x",
+                10,
+                "new"
+              ],
+              [
+                "x",
+                8,
+                "old"
+              ],
+              [
+                "y",
+                1,
+                "ok"
+              ]
+            ]
+          ],
+          "expected": {
+            "value": {
+              "x": "new",
+              "y": "ok"
+            }
+          }
+        },
+        {
+          "args": [
+            [
+              [
+                "a",
+                1,
+                "new"
+              ],
+              [
+                "a",
+                2,
+                "done"
+              ]
+            ]
+          ],
+          "expected": {
+            "value": {
+              "a": "done"
+            }
+          }
+        },
+        {
+          "args": [
+            [
+              [
+                "a",
+                1,
+                "new"
+              ],
+              [
+                "a",
+                1,
+                "new"
+              ],
+              [
+                "a",
+                2,
+                "done"
+              ],
+              [
+                "a",
+                2,
+                "done"
+              ]
+            ]
+          ],
+          "expected": {
+            "value": {
+              "a": "done"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "conflict-rejected",
+      "visibility": "heldout",
+      "cases": [
+        {
+          "args": [
+            [
+              [
+                "a",
+                2,
+                "done"
+              ],
+              [
+                "a",
+                2,
+                "new"
+              ]
+            ]
+          ],
+          "expected": {
+            "exception": "ValueError"
+          }
+        },
+        {
+          "args": [
+            [
+              [
+                "x",
+                1,
+                "a"
+              ],
+              [
+                "x",
+                1,
+                "b"
+              ]
+            ]
+          ],
+          "expected": {
+            "exception": "ValueError"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "matched_pairs": 3,
+  "direct": {
+    "verified": 1,
+    "failed": 2,
+    "blocked": 0,
+    "model_calls": 3,
+    "input_tokens": 1017,
+    "output_tokens": 490,
+    "mean_duration_ms": 7541.666666666667
+  },
+  "opencode_initial": {
+    "verified": 0,
+    "failed": 3,
+    "blocked": 0,
+    "model_calls": 3,
+    "input_tokens": 2226,
+    "output_tokens": 3,
+    "mean_duration_ms": 4729
+  },
+  "opencode_configured": {
+    "verified": 1,
+    "failed": 2,
+    "blocked": 0,
+    "model_calls": 3,
+    "input_tokens": 1753,
+    "output_tokens": 491,
+    "mean_duration_ms": 11349
+  },
+  "configured_input_overhead_pct": 72.36971484759096,
+  "configured_mean_duration_overhead_pct": 50.48397790055248,
+  "pairs": [
+    {
+      "task": "graph-order",
+      "task_revision": "2b5134c3997aab91a03f17816def0c74ca4321acb73da5c071a02bc1e7b9f67f",
+      "repeat": 1,
+      "direct": {
+        "status": "pass",
+        "duration_ms": 8500
+      },
+      "opencode_initial": {
+        "status": "fail",
+        "duration_ms": 4625
+      },
+      "opencode_configured": {
+        "status": "pass",
+        "duration_ms": 12297
+      }
+    },
+    {
+      "task": "invoice-rounding",
+      "task_revision": "d7416858fcf8d658be93e907887361ec54d738ce0e8594f6ca91122687a05f7e",
+      "repeat": 1,
+      "direct": {
+        "status": "fail",
+        "duration_ms": 6906
+      },
+      "opencode_initial": {
+        "status": "fail",
+        "duration_ms": 4687
+      },
+      "opencode_configured": {
+        "status": "fail",
+        "duration_ms": 10953
+      }
+    },
+    {
+      "task": "matrix-product",
+      "task_revision": "eb7ba297b470a90fcc235adb54a6a19663413b47f9bd2195a9476e0820b0357c",
+      "repeat": 1,
+      "direct": {
+        "status": "fail",
+        "duration_ms": 7219
+      },
+      "opencode_initial": {
+        "status": "fail",
+        "duration_ms": 4875
+      },
+      "opencode_configured": {
+        "status": "fail",
+        "duration_ms": 10797
+      }
+    }
+  ],
+  "limitations": [
+    "OpenCode proposal-only pilot, not its full interactive agent; tools disabled.",
+    "Initial run used a one-step termination setting and omitted temperature in actual HTTP requests; no parseable proposals and no candidate graded.",
+    "Second run removed step limit and loopback proxy explicitly set temperature=0 and max_tokens=2048; these two changes were not separately isolated.",
+    "Direct adapter used JSON-schema constrained non-streaming generation, whereas OpenCode used streaming with schema described in the prompt.",
+    "One repetition per arm, historical earlier direct arm, no counterbalancing; descriptive only. Not a standard workflow_eval backend."
+  ]
+}

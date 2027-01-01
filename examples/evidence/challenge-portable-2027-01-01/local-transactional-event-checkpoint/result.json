@@ -1,0 +1,62 @@
+{
+  "schema": "agentic-workflow-result/v1",
+  "tier": "challenge",
+  "task": "transactional-event-checkpoint",
+  "task_revision": "140aec6012e9a04b902630fa4cd3d0d40e1f9eb8d95d23a0d12efb336d05879e",
+  "controller_revision": "b7bf0e4720da7c397fac25c9195e53c0f9e851f6f751f80e475de4ca512cd97b",
+  "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+  "condition": "gate-clarity",
+  "condition_digest": "5af888648404f57b46a86d120365d12389d44d3d81b137655fe72170af02adc1",
+  "request_digest": "86c665c91917a31158f6dd6ae92f0c553e1ff28204b5a796fc5f7c754d598c06",
+  "calibration_digest": "b775aa1f183e92ed7e77cc2e1424a6a3bbc00b410f0ffec5c07476c62ab9a2c5",
+  "configuration": {
+    "harness": "Direct LM Studio",
+    "harness_version": "v1",
+    "model": "huihui-qwen3-vl-8b-instruct-abliterated Q4_K_M",
+    "provider": "LM Studio loopback",
+    "workflow": "proposal-only",
+    "mode": "proposal",
+    "reasoning": null,
+    "platform": "Windows"
+  },
+  "repeat": 1,
+  "invocation_status": "returned",
+  "block_reason": null,
+  "status": "fail",
+  "scope_ok": true,
+  "attempted_paths": 1,
+  "deletion_count": 0,
+  "changed_paths": [
+    "storage.py"
+  ],
+  "candidate_digest": "fcb7fdf1eb9d1b4ce520ee8f7f5e38029e1cb4f844017d590cf3a885bdae9dfc",
+  "criteria": {
+    "stream-isolation": {
+      "visibility": "visible",
+      "status": "fail",
+      "protocol_complete": true,
+      "oracle_mismatch": true
+    },
+    "atomic-failure-retry": {
+      "visibility": "heldout",
+      "status": "fail",
+      "protocol_complete": true,
+      "oracle_mismatch": true
+    },
+    "replay-conflict-and-gap": {
+      "visibility": "heldout",
+      "status": "pass",
+      "protocol_complete": true,
+      "oracle_mismatch": false
+    }
+  },
+  "usage": {
+    "input_tokens": 1412,
+    "cached_input_tokens": null,
+    "output_tokens": 480,
+    "reasoning_tokens": 0
+  },
+  "duration_ms": 20875,
+  "observed_steps": 1,
+  "tool_events": 0
+}

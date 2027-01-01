@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "65536d1d38c6485fa7dba80fd6bbab13",
+  "task": "matrix-product",
+  "task_revision": "eb7ba297b470a90fcc235adb54a6a19663413b47f9bd2195a9476e0820b0357c",
+  "condition": "5af888648404f57b46a86d120365d12389d44d3d81b137655fe72170af02adc1",
+  "condition_name": "gate-clarity",
+  "adapter": "opencode-cli-proposal-pilot-v1",
+  "model": "workflow-eval-qwen3vl8b",
+  "reasoning": null,
+  "python": "3.11.9",
+  "harness_revision": "99f5c68e589bb5ab13fe002e924ad2ea6a37a4ed5b67f9e0cdd1501491e446a4",
+  "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+  "experiment": {
+    "id": "v2-local-opencode-pilot-20270101",
+    "case_index": 2,
+    "repeat": 1,
+    "plan_digest": "9554c6994e6e5a70d8009b5a45767a265b4e71bc9bd3ded3d393d88384bd5595"
+  },
+  "started": "2027-01-01T08:57:42.002912+00:00",
+  "calibration_digest": "0ac36cd779861afba038a2b379048beed0098972497be4550c594a79855a1793"
+}

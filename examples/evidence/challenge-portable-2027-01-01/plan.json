@@ -1,0 +1,90 @@
+{
+  "experiment_id": "challenge-direct-20270101-v1",
+  "controller_revision": "b7bf0e4720da7c397fac25c9195e53c0f9e851f6f751f80e475de4ca512cd97b",
+  "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+  "tasks": {
+    "atomic-versioned-export": "d4fcb8f849ba1cb1e9e8e5f761c6cd4d0c2b214253952ef618634b215dc37282",
+    "durable-stock-reservations": "f107036f70aa7094ba8bcf04e804cdfc92bea1b6622276eab6d991cd0793c157",
+    "fenced-expiring-leases": "077c0671544b3db6b4b1d149759d18eebccf18dcb4a47f94fa1a9c0466a83c17",
+    "resumable-page-import": "2d93cc1149e4ff38860a2917dd7632c02a1856d3bfd08a28a923372e1612ee85",
+    "transactional-event-checkpoint": "140aec6012e9a04b902630fa4cd3d0d40e1f9eb8d95d23a0d12efb336d05879e"
+  },
+  "condition": "gate-clarity",
+  "condition_digest": "5af888648404f57b46a86d120365d12389d44d3d81b137655fe72170af02adc1",
+  "schedule": [
+    {
+      "task": "atomic-versioned-export",
+      "arm": "gpt",
+      "repeat": 1
+    },
+    {
+      "task": "durable-stock-reservations",
+      "arm": "gpt",
+      "repeat": 1
+    },
+    {
+      "task": "fenced-expiring-leases",
+      "arm": "gpt",
+      "repeat": 1
+    },
+    {
+      "task": "resumable-page-import",
+      "arm": "gpt",
+      "repeat": 1
+    },
+    {
+      "task": "transactional-event-checkpoint",
+      "arm": "gpt",
+      "repeat": 1
+    },
+    {
+      "task": "atomic-versioned-export",
+      "arm": "local",
+      "repeat": 1
+    },
+    {
+      "task": "durable-stock-reservations",
+      "arm": "local",
+      "repeat": 1
+    },
+    {
+      "task": "fenced-expiring-leases",
+      "arm": "local",
+      "repeat": 1
+    },
+    {
+      "task": "resumable-page-import",
+      "arm": "local",
+      "repeat": 1
+    },
+    {
+      "task": "transactional-event-checkpoint",
+      "arm": "local",
+      "repeat": 1
+    }
+  ],
+  "max_sessions": 10,
+  "adapter_sha256": {
+    "gpt": "2f0864ac3453ef74aaa2caa623bb64b53bfde0c1928919d5d97c6f5f47748826",
+    "local": "e185c699109b210e4412d564d64fd581668ef958e2e020251f2f35b85acfe554"
+  },
+  "gpt": {
+    "model": "gpt-6.3-astra",
+    "reasoning": "low",
+    "provider": "ChatGPT OAuth",
+    "harness": "Codex CLI 0.179.0 native JSON schema",
+    "proposal_only": true
+  },
+  "local": {
+    "model": "huihui-qwen3-vl-8b-instruct-abliterated Q4_K_M",
+    "context": 8192,
+    "gpu_offload": 0.8,
+    "temperature": 0,
+    "max_output_tokens": 2048,
+    "model_alias": "workflow-eval-qwen3vl8b",
+    "provider": "LM Studio loopback",
+    "harness": "direct OpenAI-compatible JSON schema",
+    "proposal_only": true
+  },
+  "limitations": "One repetition, model-load blocks rather than counterbalanced, different model deployments/providers and reasoning/limits. Tool permissions denied for both; synthetic public fixtures only."
+}

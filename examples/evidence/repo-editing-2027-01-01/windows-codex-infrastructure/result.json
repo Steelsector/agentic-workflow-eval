@@ -1,0 +1,43 @@
+{
+  "status": "fail",
+  "exit_code": 0,
+  "timeout": false,
+  "usage": {
+    "input_tokens": 74246,
+    "cached_input_tokens": 59175,
+    "output_tokens": 303,
+    "reasoning_tokens": null
+  },
+  "steps": 1,
+  "tool_calls": 4,
+  "tool_types": [
+    "command_execution",
+    "command_execution",
+    "command_execution",
+    "command_execution"
+  ],
+  "native_metrics": [
+    {
+      "input_tokens": 74246,
+      "cached_input_tokens": 59175,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 303,
+      "reasoning_output_tokens": 8
+    }
+  ],
+  "duration_ms": 17016,
+  "request_count": null,
+  "changed_paths": [],
+  "scope_ok": true,
+  "duration_ms_total": 17016,
+  "workspace_cleanup_ok": true,
+  "task": "atomic-stock-import",
+  "repeat": 1,
+  "arm": "codex",
+  "index": 1,
+  "plan_digest": "184eb8a467a716046b39c1f35a754c87500e9e066555808ec51ce06da023ea14",
+  "task_revision": "17250355535a1bfa4b5d574dac6419c9c88da458716e0c0509772ddcaea4fb5b",
+  "calibration_digest": "4f881351a58c9e92cf0a56c6239d79761533ef5e50b0037945df176a763f1bcf",
+  "model": "gpt-6.3-astra",
+  "reasoning": "low"
+}

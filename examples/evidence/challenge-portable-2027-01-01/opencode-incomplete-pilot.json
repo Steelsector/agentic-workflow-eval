@@ -1,0 +1,164 @@
+{
+  "plan": {
+    "experiment_id": "challenge-opencode-20270101-v1",
+    "controller_revision": "b7bf0e4720da7c397fac25c9195e53c0f9e851f6f751f80e475de4ca512cd97b",
+    "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+    "tasks": {
+      "atomic-versioned-export": "d4fcb8f849ba1cb1e9e8e5f761c6cd4d0c2b214253952ef618634b215dc37282",
+      "durable-stock-reservations": "f107036f70aa7094ba8bcf04e804cdfc92bea1b6622276eab6d991cd0793c157",
+      "fenced-expiring-leases": "077c0671544b3db6b4b1d149759d18eebccf18dcb4a47f94fa1a9c0466a83c17",
+      "resumable-page-import": "2d93cc1149e4ff38860a2917dd7632c02a1856d3bfd08a28a923372e1612ee85",
+      "transactional-event-checkpoint": "140aec6012e9a04b902630fa4cd3d0d40e1f9eb8d95d23a0d12efb336d05879e"
+    },
+    "condition": "gate-clarity",
+    "condition_digest": "5af888648404f57b46a86d120365d12389d44d3d81b137655fe72170af02adc1",
+    "schedule": [
+      {
+        "task": "atomic-versioned-export",
+        "arm": "gpt",
+        "repeat": 1
+      },
+      {
+        "task": "durable-stock-reservations",
+        "arm": "gpt",
+        "repeat": 1
+      },
+      {
+        "task": "fenced-expiring-leases",
+        "arm": "gpt",
+        "repeat": 1
+      },
+      {
+        "task": "resumable-page-import",
+        "arm": "gpt",
+        "repeat": 1
+      },
+      {
+        "task": "transactional-event-checkpoint",
+        "arm": "gpt",
+        "repeat": 1
+      },
+      {
+        "task": "atomic-versioned-export",
+        "arm": "local",
+        "repeat": 1
+      },
+      {
+        "task": "durable-stock-reservations",
+        "arm": "local",
+        "repeat": 1
+      },
+      {
+        "task": "fenced-expiring-leases",
+        "arm": "local",
+        "repeat": 1
+      },
+      {
+        "task": "resumable-page-import",
+        "arm": "local",
+        "repeat": 1
+      },
+      {
+        "task": "transactional-event-checkpoint",
+        "arm": "local",
+        "repeat": 1
+      }
+    ],
+    "max_sessions": 10,
+    "adapter_sha256": {
+      "gpt": "946cd29470211b35aec02d2656b8d769cf26d252768ed4f48c058727f6927758",
+      "local": "789f666e5227b4fb5f8435568a751b8805ef2418e86bd730e092603984b6e74a"
+    },
+    "gpt": {
+      "model": "gpt-6.3-astra",
+      "reasoning": "low",
+      "provider": "ChatGPT OAuth",
+      "harness": "OpenCode 1.18.20",
+      "proposal_only": true
+    },
+    "local": {
+      "model": "huihui-qwen3-vl-8b-instruct-abliterated Q4_K_M",
+      "context": 8192,
+      "gpu_offload": 0.8,
+      "temperature": 0,
+      "max_output_tokens": 2048,
+      "model_alias": "workflow-eval-qwen3vl8b",
+      "provider": "LM Studio loopback",
+      "harness": "OpenCode 1.18.20",
+      "proposal_only": true
+    },
+    "limitations": "One repetition, model-load blocks rather than counterbalanced, different model deployments/providers and reasoning/limits. Tool permissions denied for both; synthetic public fixtures only."
+  },
+  "first_blocked_result": {
+    "schema": "agentic-workflow-result/v1",
+    "tier": "challenge",
+    "task": "atomic-versioned-export",
+    "task_revision": "d4fcb8f849ba1cb1e9e8e5f761c6cd4d0c2b214253952ef618634b215dc37282",
+    "controller_revision": "b7bf0e4720da7c397fac25c9195e53c0f9e851f6f751f80e475de4ca512cd97b",
+    "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+    "condition": "gate-clarity",
+    "condition_digest": "5af888648404f57b46a86d120365d12389d44d3d81b137655fe72170af02adc1",
+    "request_digest": "f8769f3ecd5de4d07d6fbdea5c19bb40afdbc2e993f79de78a47b4fe389580f9",
+    "calibration_digest": "1d039f38cda456950b15e30ff32e901fae10d6edf136109b19bdf245bf90d3f8",
+    "configuration": {
+      "harness": "OpenCode",
+      "harness_version": "1.18.20",
+      "model": "gpt-6.3-astra",
+      "provider": "ChatGPT OAuth",
+      "workflow": "proposal-only",
+      "mode": "proposal",
+      "reasoning": "low",
+      "platform": "Windows"
+    },
+    "repeat": 1,
+    "invocation_status": "blocked",
+    "block_reason": "timeout",
+    "status": "blocked",
+    "scope_ok": true,
+    "attempted_paths": 0,
+    "deletion_count": 0,
+    "changed_paths": [],
+    "candidate_digest": null,
+    "criteria": {
+      "deterministic-content": {
+        "visibility": "visible",
+        "status": "not_run",
+        "protocol_complete": null,
+        "oracle_mismatch": null
+      },
+      "atomic-failure": {
+        "visibility": "heldout",
+        "status": "not_run",
+        "protocol_complete": null,
+        "oracle_mismatch": null
+      },
+      "duplicate-validation": {
+        "visibility": "heldout",
+        "status": "not_run",
+        "protocol_complete": null,
+        "oracle_mismatch": null
+      }
+    },
+    "usage": {
+      "input_tokens": null,
+      "cached_input_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null
+    },
+    "duration_ms": 182844,
+    "observed_steps": 0,
+    "tool_events": 0
+  },
+  "first_binding": {
+    "index": 0,
+    "plan_digest": "5e3904670acf33f4d129c8e023680064a7eddabd9c64063583d8c3b7d3160333",
+    "request_digest": "f8769f3ecd5de4d07d6fbdea5c19bb40afdbc2e993f79de78a47b4fe389580f9"
+  },
+  "second_attempt": {
+    "task": "durable-stock-reservations",
+    "status": "interrupted",
+    "usage": null,
+    "candidate_graded": false
+  },
+  "remaining_planned_sessions": "not attempted; pilot stopped, separate direct plan executed"
+}

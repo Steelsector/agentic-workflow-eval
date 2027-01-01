@@ -1,0 +1,63 @@
+{
+  "schema": "agentic-workflow-result/v1",
+  "tier": "challenge",
+  "task": "atomic-versioned-export",
+  "task_revision": "d4fcb8f849ba1cb1e9e8e5f761c6cd4d0c2b214253952ef618634b215dc37282",
+  "controller_revision": "b7bf0e4720da7c397fac25c9195e53c0f9e851f6f751f80e475de4ca512cd97b",
+  "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+  "condition": "baseline",
+  "condition_digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+  "request_digest": "db087234346f2b5428542fbcdcb8c642b2a877116b581b0cc4e11e90f823297b",
+  "calibration_digest": "1d039f38cda456950b15e30ff32e901fae10d6edf136109b19bdf245bf90d3f8",
+  "configuration": {
+    "harness": "portable-reference-demo",
+    "harness_version": "1",
+    "model": "none-control",
+    "provider": "none",
+    "workflow": "reference-control",
+    "mode": "native-edit",
+    "reasoning": null,
+    "platform": "Windows"
+  },
+  "repeat": 1,
+  "invocation_status": "returned",
+  "block_reason": null,
+  "status": "pass",
+  "scope_ok": true,
+  "attempted_paths": 2,
+  "deletion_count": 0,
+  "changed_paths": [
+    "service.py",
+    "storage.py"
+  ],
+  "candidate_digest": "b1ef8cf973584a16b67b85029205f1ec705116032b00ff205c2378b4759e79f1",
+  "criteria": {
+    "deterministic-content": {
+      "visibility": "visible",
+      "status": "pass",
+      "protocol_complete": true,
+      "oracle_mismatch": false
+    },
+    "atomic-failure": {
+      "visibility": "heldout",
+      "status": "pass",
+      "protocol_complete": true,
+      "oracle_mismatch": false
+    },
+    "duplicate-validation": {
+      "visibility": "heldout",
+      "status": "pass",
+      "protocol_complete": true,
+      "oracle_mismatch": false
+    }
+  },
+  "usage": {
+    "input_tokens": null,
+    "cached_input_tokens": null,
+    "output_tokens": null,
+    "reasoning_tokens": null
+  },
+  "duration_ms": null,
+  "observed_steps": null,
+  "tool_events": null
+}

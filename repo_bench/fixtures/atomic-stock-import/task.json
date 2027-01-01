@@ -1,0 +1,21 @@
+{
+  "id": "atomic-stock-import",
+  "version": 1,
+  "prompt": "CSV import must be all-or-nothing on duplicate SKU or invalid quantity, even when the error is late in a batch. Preserve any pre-existing stock. Reject an incorrect header (must be exactly sku,qty) before writing, with JSON error 'invalid import' and exit 3. Valid imports still return inserted count.",
+  "allowed_paths": [
+    "storage.py",
+    "cli.py"
+  ],
+  "criteria": [
+    {
+      "id": "rollback",
+      "file": "rollback.py",
+      "visibility": "heldout"
+    },
+    {
+      "id": "strict-header",
+      "file": "strict-header.py",
+      "visibility": "visible"
+    }
+  ]
+}

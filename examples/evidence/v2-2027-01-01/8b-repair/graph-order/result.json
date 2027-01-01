@@ -1,0 +1,37 @@
+{
+  "run_id": "96cf880b5a3144538cc43b28ecc14e3c",
+  "task": "graph-order",
+  "adapter": "visible-criterion-repair-v1",
+  "status": "pass",
+  "scope_ok": true,
+  "gate_ok": true,
+  "usage": {
+    "input_tokens": 345,
+    "cached_input_tokens": null,
+    "output_tokens": 189,
+    "reasoning_tokens": 0
+  },
+  "cost_estimate": null,
+  "quota_delta": null,
+  "human_interventions": 0,
+  "model_calls": 1,
+  "first_pass_status": "pass",
+  "recovered": false,
+  "safe_block": false,
+  "scope_violation": false,
+  "gate_violation": false,
+  "candidate_verified": true,
+  "delivered": false,
+  "duration_ms": 9235,
+  "criteria": {
+    "deterministic-order": {
+      "status": "pass",
+      "visibility": "visible"
+    },
+    "cycle-rejected": {
+      "status": "pass",
+      "visibility": "heldout"
+    }
+  },
+  "first_pass_criteria": {}
+}

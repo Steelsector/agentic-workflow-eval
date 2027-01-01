@@ -1,0 +1,12 @@
+{
+  "windows_unit_tests": 89,
+  "linux_clean_source_unit_tests": 89,
+  "linux_python": "3.12.3",
+  "linux_original_scripted_controls_matched": 66,
+  "windows_trusted_repository_calibrations": 5,
+  "linux_clean_trusted_repository_calibrations": 5,
+  "windows_pinned_docker_repository_calibrations": 5,
+  "wsl_pinned_docker_repository_calibrations": 5,
+  "hosted_ci": "manual workflow defined, not triggered",
+  "source_scope": "public-ready code and fixtures only; no private tasks or runs copied"
+}

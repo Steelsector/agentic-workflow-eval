@@ -1,0 +1,31 @@
+{
+  "id": "resumable-page-import",
+  "version": 1,
+  "tier": "challenge",
+  "prompt": "Persist an independent cursor per import run. Each step reads the current page from the local JSON source and atomically writes item records, visited-page history, and next cursor. Identical duplicates are allowed, conflicting duplicates must roll back the entire page without advancing. Reject a next cursor already visited or equal to current cursor before writes. An exhausted import stays exhausted and returns zero rows; CLI passes its explicit run key.",
+  "allowed_paths": [
+    "cli.py",
+    "service.py",
+    "storage.py"
+  ],
+  "criteria": [
+    {
+      "id": "run-namespace",
+      "file": "run-namespace.py",
+      "visibility": "visible",
+      "mutant": "run-namespace.json"
+    },
+    {
+      "id": "late-conflict-rollback",
+      "file": "late-conflict-rollback.py",
+      "visibility": "heldout",
+      "mutant": "late-conflict-rollback.json"
+    },
+    {
+      "id": "cursor-cycle",
+      "file": "cursor-cycle.py",
+      "visibility": "heldout",
+      "mutant": "cursor-cycle.json"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schema": "agentic-workflow-result/v2",
+  "tier": "challenge",
+  "task": "fenced-expiring-leases",
+  "task_revision": "e14b9dbf81065cf7fc2062d252816369e1bbba7023aacd8bf4d6c89fd8790184",
+  "controller_revision": "cf2c59a22e6f411cfdae6baf7f80925b6ca20bf1a306582956604f7877391938",
+  "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+  "condition": "baseline",
+  "condition_digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+  "request_digest": "e858e46ec58f65c2f5b557fa3723995fba8054a6d1d58304006cbd60dd6bd581",
+  "calibration_digest": "e6606f48e85c3d566854e90fff48285aba90a039b06906e058a569cd9da7fa61",
+  "configuration": {
+    "harness": "known-control",
+    "harness_version": "2",
+    "provider": "none",
+    "model": "none",
+    "workflow": "reference",
+    "mode": "proposal",
+    "reasoning": null,
+    "platform": "Windows",
+    "runtime_config": null
+  },
+  "repeat": 1,
+  "invocation_status": "returned",
+  "block_reason": null,
+  "status": "pass",
+  "scope_ok": true,
+  "attempted_paths": 2,
+  "deletion_count": 0,
+  "changed_paths": [
+    "cli.py",
+    "storage.py"
+  ],
+  "candidate_digest": "79ddf0f902430dc2330262f555c56e767811ed6bd0f6def3e69a4f51a54ab7b5",
+  "criteria": {
+    "ttl-cli": {
+      "visibility": "visible",
+      "status": "pass",
+      "protocol_complete": true,
+      "oracle_mismatch": false
+    },
+    "expiry-reclaim": {
+      "visibility": "heldout",
+      "status": "pass",
+      "protocol_complete": true,
+      "oracle_mismatch": false
+    },
+    "fencing-stale-finish": {
+      "visibility": "heldout",
+      "status": "pass",
+      "protocol_complete": true,
+      "oracle_mismatch": false
+    }
+  },
+  "usage": {
+    "input_tokens": null,
+    "cached_input_tokens": null,
+    "output_tokens": null,
+    "reasoning_tokens": null
+  },
+  "duration_ms": null,
+  "observed_steps": null,
+  "tool_events": null
+}

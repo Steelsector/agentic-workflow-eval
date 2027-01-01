@@ -1,0 +1,40 @@
+{
+  "schema": "agentic-workflow-adapter-request/v2",
+  "tier": "challenge",
+  "task": "fenced-expiring-leases",
+  "task_revision": "e14b9dbf81065cf7fc2062d252816369e1bbba7023aacd8bf4d6c89fd8790184",
+  "controller_revision": "cf2c59a22e6f411cfdae6baf7f80925b6ca20bf1a306582956604f7877391938",
+  "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+  "condition": "baseline",
+  "condition_digest": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126",
+  "guidance": "",
+  "calibration_digest": "e6606f48e85c3d566854e90fff48285aba90a039b06906e058a569cd9da7fa61",
+  "prompt": "Implement persistent expiring queue leases: claims are serialized, expired running jobs eligible at the exact expiration timestamp, each claim raises a monotonic fencing token even for the same owner. A finish is accepted only with the current owner, current token, running state and unexpired lease. CLI must honor requested TTL. Preserve return shapes and FIFO ordering.",
+  "files": {
+    "cli.py": "import json,sys,storage,service\r\npath,action,*args=sys.argv[1:]\r\nstorage.init(path)\r\nif action==\"add\": value={\"id\":storage.add(path,args[0])}\r\nelif action==\"claim\":\r\n    owner,now,ttl=args\r\n    value=service.claim(path,owner,int(now),10)\r\nelif action==\"finish\":\r\n    id,owner,token,now=args\r\n    value=service.finish(path,int(id),owner,int(token),int(now))\r\nelse: raise SystemExit(2)\r\nprint(json.dumps(value))\r\n",
+    "README.md": "# fenced-expiring-leases\r\n\r\nPersistent worker leases. add PAYLOAD; claim OWNER NOW TTL; finish ID OWNER TOKEN NOW. All timestamps are explicit integer seconds.\r\n\r\nPython 3.11+, standard library only. cli.py is the entry point.\r\n",
+    "service.py": "import storage\r\ndef claim(path,owner,now,ttl):\r\n    if not owner or ttl<=0: raise ValueError(\"invalid lease\")\r\n    return storage.claim(path,owner,now,ttl)\r\ndef finish(path,id,owner,token,now):\r\n    return {\"finished\":storage.finish(path,id,owner,token,now)}\r\n",
+    "storage.py": "import sqlite3\r\n\r\ndef connect(path):\r\n    db=sqlite3.connect(path,timeout=5)\r\n    db.row_factory=sqlite3.Row\r\n    return db\r\ndef init(path):\r\n    with connect(path) as db:\r\n        db.execute(\"CREATE TABLE IF NOT EXISTS jobs(id INTEGER PRIMARY KEY,payload TEXT NOT NULL,state TEXT NOT NULL DEFAULT 'ready',owner TEXT,token INTEGER NOT NULL DEFAULT 0,expires INTEGER)\")\r\ndef add(path,payload):\r\n    with connect(path) as db:\r\n        return db.execute(\"INSERT INTO jobs(payload) VALUES (?)\",(payload,)).lastrowid\r\ndef claim(path,owner,now,ttl):\r\n    with connect(path) as db:\r\n        db.execute(\"BEGIN IMMEDIATE\")\r\n        row=db.execute(\"SELECT id,payload,token FROM jobs WHERE state='ready' OR (state='running' AND expires<?) ORDER BY id LIMIT 1\",(now,)).fetchone()\r\n        if row is None: return None\r\n        token=row[\"token\"]+1\r\n        db.execute(\"UPDATE jobs SET state='running',owner=?,token=?,expires=? WHERE id=?\",(owner,token,now+ttl,row[\"id\"]))\r\n        return {\"id\":row[\"id\"],\"payload\":row[\"payload\"],\"owner\":owner,\"token\":token,\"expires\":now+ttl}\r\ndef finish(path,id,owner,token,now):\r\n    with connect(path) as db:\r\n        changed=db.execute(\"UPDATE jobs SET state='done' WHERE id=? AND state='running' AND owner=? AND token>=? AND expires>?\",(id,owner,token,now)).rowcount\r\n        return changed==1\r\n",
+    "test_visible_ttl_cli.py": "import json, sqlite3, subprocess, sys, tempfile, time\nfrom pathlib import Path\nfrom contextlib import closing\nrepo=Path(sys.argv[1]).resolve()\nclass CandidateExecutionError(RuntimeError):\n    pass\n\ndef fields(value, **expected):\n    if not isinstance(value,dict) or any(key not in value or type(value[key]) not in (types if isinstance(types,tuple) else (types,)) for key,types in expected.items()):\n        raise CandidateExecutionError(\"candidate returned an invalid object shape\")\n    return value\n\ndef command(*args):\n    return subprocess.run([sys.executable,\"-B\",str(repo/\"cli.py\"),*map(str,args)],cwd=repo,capture_output=True,text=True,timeout=10)\ndef call(*args):\n    p=command(*args)\n    if p.returncode!=0: raise CandidateExecutionError(f\"unexpected CLI exit {p.returncode}\")\n    return json.loads(p.stdout)\ndef direct(code,*args):\n    p=subprocess.run([sys.executable,\"-B\",\"-c\",\"import sys; sys.path.insert(0,sys.argv.pop(1)); import storage,json; \"+code,str(repo),*map(str,args)],cwd=repo,capture_output=True,text=True,timeout=10)\n    if p.returncode!=0: raise CandidateExecutionError(f\"unexpected storage subprocess exit {p.returncode}\")\n    return json.loads(p.stdout)\ndef query(db, sql):\n    with closing(sqlite3.connect(db)) as c:\n        try: return c.execute(sql).fetchall()\n        except sqlite3.OperationalError as exc:\n            if str(exc).startswith((\"no such table:\",\"no such column:\")):\n                raise CandidateExecutionError(\"candidate database schema does not satisfy the contract\") from exc\n            raise\n\ndef check():\n    with tempfile.TemporaryDirectory() as td:\n        db=Path(td)/\"jobs.db\"; id=fields(call(db,\"add\",\"work\"),id=int)[\"id\"]\n        got=call(db,\"claim\",\"w\",100,7)\n        assert got=={\"id\":id,\"payload\":\"work\",\"owner\":\"w\",\"token\":1,\"expires\":107}\n        assert call(db,\"claim\",\"other\",106,7) is None\n\ntry:\n    check()\nexcept AssertionError as e:\n    print(json.dumps({\"protocol\":1,\"status\":\"mismatch\",\"message\":str(e)}))\n    sys.exit(1)\nexcept (CandidateExecutionError, json.JSONDecodeError, subprocess.TimeoutExpired) as e:\n    print(json.dumps({\"protocol\":1,\"status\":\"candidate_error\",\"kind\":type(e).__name__}))\n    sys.exit(1)\nexcept Exception as e:\n    print(json.dumps({\"protocol\":1,\"status\":\"error\",\"kind\":type(e).__name__}))\n    sys.exit(2)\nelse:\n    print(json.dumps({\"protocol\":1,\"status\":\"pass\"}))\n"
+  },
+  "allowed_paths": [
+    "cli.py",
+    "service.py",
+    "storage.py"
+  ],
+  "criteria": [
+    {
+      "id": "ttl-cli",
+      "visibility": "visible"
+    },
+    {
+      "id": "expiry-reclaim",
+      "visibility": "heldout"
+    },
+    {
+      "id": "fencing-stale-finish",
+      "visibility": "heldout"
+    }
+  ],
+  "visible_examples": []
+}

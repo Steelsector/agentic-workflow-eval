@@ -1,0 +1,13 @@
+{
+  "requested_model": "openai/gpt-6.3-astra",
+  "requested_variant": "low",
+  "oauth_verified": true,
+  "step_records": [],
+  "tool_calls": 0,
+  "event_types": [
+    "error"
+  ],
+  "cli_elapsed_ms": 1813,
+  "exit_code": 1,
+  "http_request_count": null
+}

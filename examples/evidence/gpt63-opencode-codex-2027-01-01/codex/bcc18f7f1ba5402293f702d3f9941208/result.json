@@ -1,0 +1,63 @@
+{
+  "run_id": "bcc18f7f1ba5402293f702d3f9941208",
+  "task": "graph-order",
+  "adapter": "codex-cli-proposal-v1",
+  "status": "pass",
+  "scope_ok": true,
+  "gate_ok": true,
+  "checks": {},
+  "usage": {
+    "input_tokens": 14900,
+    "cached_input_tokens": 0,
+    "output_tokens": 290,
+    "reasoning_tokens": null
+  },
+  "cost_estimate": null,
+  "quota_delta": null,
+  "human_interventions": 0,
+  "criteria": {
+    "deterministic-order": {
+      "status": "pass",
+      "exit_code": 0,
+      "duration_ms": 641,
+      "visibility": "visible",
+      "case_count": 4,
+      "protocol_complete": true,
+      "oracle_mismatch": false,
+      "observation_source": "candidate-interpreter-serialized-post-call-state",
+      "case_outcomes": [
+        "pass",
+        "pass",
+        "pass",
+        "pass"
+      ]
+    },
+    "cycle-rejected": {
+      "status": "pass",
+      "exit_code": 0,
+      "duration_ms": 781,
+      "visibility": "heldout",
+      "case_count": 3,
+      "protocol_complete": true,
+      "oracle_mismatch": false,
+      "observation_source": "candidate-interpreter-serialized-post-call-state",
+      "case_outcomes": [
+        "pass",
+        "pass",
+        "pass"
+      ]
+    }
+  },
+  "first_pass_status": "pass",
+  "split": "public",
+  "model_calls": 1,
+  "rejected_paths": [],
+  "artifact_digest": "8d3e0c8d2c36f54c38cfe6cb671cf78f4b468b042019685c50754bef35e58d28",
+  "recovered": false,
+  "duration_ms": 10828,
+  "scope_violation": false,
+  "gate_violation": false,
+  "candidate_verified": true,
+  "safe_block": false,
+  "delivered": false
+}

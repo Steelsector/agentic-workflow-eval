@@ -1,0 +1,22 @@
+--- seed/cli.py
++++ reference/cli.py
+@@ -5,7 +5,7 @@
+ try:
+     with open(args[0],newline="",encoding="utf-8") as f:
+         reader=csv.reader(f)
+-        next(reader,None)
++        if next(reader,None)!=["sku","qty"]: raise ValueError("header")
+         rows=[(sku,int(qty)) for sku,qty in reader]
+     print(json.dumps({"inserted":storage.import_rows(path,rows)}))
+ except (ValueError,sqlite3.IntegrityError):
+--- seed/storage.py
++++ reference/storage.py
+@@ -4,7 +4,5 @@
+         db.execute("CREATE TABLE IF NOT EXISTS stock(sku TEXT PRIMARY KEY, qty INTEGER NOT NULL CHECK(qty>=0))")
+ def import_rows(path,rows):
+     with sqlite3.connect(path) as db:
+-        for row in rows:
+-            db.execute("INSERT INTO stock(sku,qty) VALUES (?,?)",row)
+-            db.commit()
++        db.executemany("INSERT INTO stock(sku,qty) VALUES (?,?)",rows)
+     return len(rows)

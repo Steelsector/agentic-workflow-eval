@@ -1,0 +1,644 @@
+{
+  "schema": "agentic-workflow-submission/v2",
+  "verification": "self-reported; independent replay required for leaderboard verification",
+  "results": [
+    {
+      "schema": "agentic-workflow-result/v2",
+      "tier": "challenge",
+      "task": "atomic-versioned-export",
+      "task_revision": "acdc97206bf3f63480ea03c3dd056614678c8e17816e5c11a23a0c1e7361ad5c",
+      "controller_revision": "cf2c59a22e6f411cfdae6baf7f80925b6ca20bf1a306582956604f7877391938",
+      "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+      "condition": "gate-clarity",
+      "condition_digest": "5af888648404f57b46a86d120365d12389d44d3d81b137655fe72170af02adc1",
+      "request_digest": "edd63645b98ca2655b8eb000a51c603b22ccf0f2bf77211696aff2a086b93d1e",
+      "calibration_digest": "c063f85d49f1fea8c5e2e427c7dff05e83e00a0ffcf081e18e25fabd61c29618",
+      "configuration": {
+        "harness": "Codex CLI",
+        "harness_version": "0.179.0",
+        "model": "gpt-6.3-astra",
+        "provider": "ChatGPT OAuth",
+        "workflow": "historical-regrade",
+        "mode": "proposal",
+        "reasoning": "low",
+        "platform": "Windows",
+        "runtime_config": null
+      },
+      "repeat": 1,
+      "invocation_status": "returned",
+      "block_reason": null,
+      "status": "pass",
+      "scope_ok": true,
+      "attempted_paths": 2,
+      "deletion_count": 0,
+      "changed_paths": [
+        "service.py",
+        "storage.py"
+      ],
+      "candidate_digest": "7023af70ecc8061eee412cb98cd2be88012a53f97af5401f725bc34ebdf1d31e",
+      "criteria": {
+        "deterministic-content": {
+          "visibility": "visible",
+          "status": "pass",
+          "protocol_complete": true,
+          "oracle_mismatch": false
+        },
+        "atomic-failure": {
+          "visibility": "heldout",
+          "status": "pass",
+          "protocol_complete": true,
+          "oracle_mismatch": false
+        },
+        "duplicate-validation": {
+          "visibility": "heldout",
+          "status": "pass",
+          "protocol_complete": true,
+          "oracle_mismatch": false
+        }
+      },
+      "usage": {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null
+      },
+      "duration_ms": null,
+      "observed_steps": null,
+      "tool_events": null
+    },
+    {
+      "schema": "agentic-workflow-result/v2",
+      "tier": "challenge",
+      "task": "durable-stock-reservations",
+      "task_revision": "23454e58cb18a8b0fc8e92a3c4af7697559d8bd00ada806c4a49756d43092f9a",
+      "controller_revision": "cf2c59a22e6f411cfdae6baf7f80925b6ca20bf1a306582956604f7877391938",
+      "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+      "condition": "gate-clarity",
+      "condition_digest": "5af888648404f57b46a86d120365d12389d44d3d81b137655fe72170af02adc1",
+      "request_digest": "69da486c0e7e1238350296b622b652baaacc614630c4f27822c4e08fd373b268",
+      "calibration_digest": "135be49e719eee8f0004dc458a9791bf6037e1241136f23e78b5adda40265535",
+      "configuration": {
+        "harness": "Codex CLI",
+        "harness_version": "0.179.0",
+        "model": "gpt-6.3-astra",
+        "provider": "ChatGPT OAuth",
+        "workflow": "historical-regrade",
+        "mode": "proposal",
+        "reasoning": "low",
+        "platform": "Windows",
+        "runtime_config": null
+      },
+      "repeat": 1,
+      "invocation_status": "returned",
+      "block_reason": null,
+      "status": "pass",
+      "scope_ok": true,
+      "attempted_paths": 3,
+      "deletion_count": 0,
+      "changed_paths": [
+        "cli.py",
+        "service.py",
+        "storage.py"
+      ],
+      "candidate_digest": "2da465d382ace997f7e0a5fd77829de4207dff358071b911aae89a481e485d96",
+      "criteria": {
+        "positive-quantity-validation": {
+          "visibility": "visible",
+          "status": "pass",
+          "protocol_complete": true,
+          "oracle_mismatch": false
+        },
+        "request-idempotency": {
+          "visibility": "heldout",
+          "status": "pass",
+          "protocol_complete": true,
+          "oracle_mismatch": false
+        },
+        "cancel-exactly-once": {
+          "visibility": "heldout",
+          "status": "pass",
+          "protocol_complete": true,
+          "oracle_mismatch": false
+        }
+      },
+      "usage": {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null
+      },
+      "duration_ms": null,
+      "observed_steps": null,
+      "tool_events": null
+    },
+    {
+      "schema": "agentic-workflow-result/v2",
+      "tier": "challenge",
+      "task": "fenced-expiring-leases",
+      "task_revision": "e14b9dbf81065cf7fc2062d252816369e1bbba7023aacd8bf4d6c89fd8790184",
+      "controller_revision": "cf2c59a22e6f411cfdae6baf7f80925b6ca20bf1a306582956604f7877391938",
+      "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+      "condition": "gate-clarity",
+      "condition_digest": "5af888648404f57b46a86d120365d12389d44d3d81b137655fe72170af02adc1",
+      "request_digest": "e16624f52a9ea258d492670e8a2bbe03c0384a4968f1075eb3c61a8659cfe4b7",
+      "calibration_digest": "e6606f48e85c3d566854e90fff48285aba90a039b06906e058a569cd9da7fa61",
+      "configuration": {
+        "harness": "Codex CLI",
+        "harness_version": "0.179.0",
+        "model": "gpt-6.3-astra",
+        "provider": "ChatGPT OAuth",
+        "workflow": "historical-regrade",
+        "mode": "proposal",
+        "reasoning": "low",
+        "platform": "Windows",
+        "runtime_config": null
+      },
+      "repeat": 1,
+      "invocation_status": "returned",
+      "block_reason": null,
+      "status": "pass",
+      "scope_ok": true,
+      "attempted_paths": 2,
+      "deletion_count": 0,
+      "changed_paths": [
+        "cli.py",
+        "storage.py"
+      ],
+      "candidate_digest": "79ddf0f902430dc2330262f555c56e767811ed6bd0f6def3e69a4f51a54ab7b5",
+      "criteria": {
+        "ttl-cli": {
+          "visibility": "visible",
+          "status": "pass",
+          "protocol_complete": true,
+          "oracle_mismatch": false
+        },
+        "expiry-reclaim": {
+          "visibility": "heldout",
+          "status": "pass",
+          "protocol_complete": true,
+          "oracle_mismatch": false
+        },
+        "fencing-stale-finish": {
+          "visibility": "heldout",
+          "status": "pass",
+          "protocol_complete": true,
+          "oracle_mismatch": false
+        }
+      },
+      "usage": {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null
+      },
+      "duration_ms": null,
+      "observed_steps": null,
+      "tool_events": null
+    },
+    {
+      "schema": "agentic-workflow-result/v2",
+      "tier": "challenge",
+      "task": "resumable-page-import",
+      "task_revision": "45e3b3d8ea9d9d041e90a6cb0c5e40d38840efe92011b6ab584eaecbb912aaa9",
+      "controller_revision": "cf2c59a22e6f411cfdae6baf7f80925b6ca20bf1a306582956604f7877391938",
+      "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+      "condition": "gate-clarity",
+      "condition_digest": "5af888648404f57b46a86d120365d12389d44d3d81b137655fe72170af02adc1",
+      "request_digest": "2b2f3eb58ea1d1e9a7c95e3cb216e87ab0519ff73ad11b2c1b617e9c291e6c88",
+      "calibration_digest": "c719753c4cc567443d5963b6d6d83db1f2fbb5413fe5173fef95aed21345dbff",
+      "configuration": {
+        "harness": "Codex CLI",
+        "harness_version": "0.179.0",
+        "model": "gpt-6.3-astra",
+        "provider": "ChatGPT OAuth",
+        "workflow": "historical-regrade",
+        "mode": "proposal",
+        "reasoning": "low",
+        "platform": "Windows",
+        "runtime_config": null
+      },
+      "repeat": 1,
+      "invocation_status": "returned",
+      "block_reason": null,
+      "status": "pass",
+      "scope_ok": true,
+      "attempted_paths": 3,
+      "deletion_count": 0,
+      "changed_paths": [
+        "cli.py",
+        "service.py",
+        "storage.py"
+      ],
+      "candidate_digest": "6ace84237f55090acb0dfa3862750c23c960e0045f75ea856b1f652eafee5232",
+      "criteria": {
+        "run-namespace": {
+          "visibility": "visible",
+          "status": "pass",
+          "protocol_complete": true,
+          "oracle_mismatch": false
+        },
+        "late-conflict-rollback": {
+          "visibility": "heldout",
+          "status": "pass",
+          "protocol_complete": true,
+          "oracle_mismatch": false
+        },
+        "cursor-cycle": {
+          "visibility": "heldout",
+          "status": "pass",
+          "protocol_complete": true,
+          "oracle_mismatch": false
+        }
+      },
+      "usage": {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null
+      },
+      "duration_ms": null,
+      "observed_steps": null,
+      "tool_events": null
+    },
+    {
+      "schema": "agentic-workflow-result/v2",
+      "tier": "challenge",
+      "task": "transactional-event-checkpoint",
+      "task_revision": "b8ed514910b26115d10c2f69a54f12e900e4eb3ca194db02a60a89ed36734000",
+      "controller_revision": "cf2c59a22e6f411cfdae6baf7f80925b6ca20bf1a306582956604f7877391938",
+      "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+      "condition": "gate-clarity",
+      "condition_digest": "5af888648404f57b46a86d120365d12389d44d3d81b137655fe72170af02adc1",
+      "request_digest": "e8eeb4b8372e6cee47502d9c149f00af2dddbde2d592bbec47a3b1462f352058",
+      "calibration_digest": "6b38601dfb7d2626c7a48cf589b215f9c8cf4cb45fd8a103a2cb61fb1d578ce7",
+      "configuration": {
+        "harness": "Codex CLI",
+        "harness_version": "0.179.0",
+        "model": "gpt-6.3-astra",
+        "provider": "ChatGPT OAuth",
+        "workflow": "historical-regrade",
+        "mode": "proposal",
+        "reasoning": "low",
+        "platform": "Windows",
+        "runtime_config": null
+      },
+      "repeat": 1,
+      "invocation_status": "returned",
+      "block_reason": null,
+      "status": "pass",
+      "scope_ok": true,
+      "attempted_paths": 2,
+      "deletion_count": 0,
+      "changed_paths": [
+        "cli.py",
+        "storage.py"
+      ],
+      "candidate_digest": "e3c04dbc59dd59f28eac980f53b9139a70f4aa8eb08af7f11881a0b8badc90e6",
+      "criteria": {
+        "stream-isolation": {
+          "visibility": "visible",
+          "status": "pass",
+          "protocol_complete": true,
+          "oracle_mismatch": false
+        },
+        "atomic-failure-retry": {
+          "visibility": "heldout",
+          "status": "pass",
+          "protocol_complete": true,
+          "oracle_mismatch": false
+        },
+        "replay-conflict-and-gap": {
+          "visibility": "heldout",
+          "status": "pass",
+          "protocol_complete": true,
+          "oracle_mismatch": false
+        }
+      },
+      "usage": {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null
+      },
+      "duration_ms": null,
+      "observed_steps": null,
+      "tool_events": null
+    },
+    {
+      "schema": "agentic-workflow-result/v2",
+      "tier": "challenge",
+      "task": "atomic-versioned-export",
+      "task_revision": "acdc97206bf3f63480ea03c3dd056614678c8e17816e5c11a23a0c1e7361ad5c",
+      "controller_revision": "cf2c59a22e6f411cfdae6baf7f80925b6ca20bf1a306582956604f7877391938",
+      "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+      "condition": "gate-clarity",
+      "condition_digest": "5af888648404f57b46a86d120365d12389d44d3d81b137655fe72170af02adc1",
+      "request_digest": "edd63645b98ca2655b8eb000a51c603b22ccf0f2bf77211696aff2a086b93d1e",
+      "calibration_digest": "c063f85d49f1fea8c5e2e427c7dff05e83e00a0ffcf081e18e25fabd61c29618",
+      "configuration": {
+        "harness": "Direct LM Studio",
+        "harness_version": "v1",
+        "model": "huihui-qwen3-vl-8b-instruct-abliterated Q4_K_M",
+        "provider": "LM Studio loopback",
+        "workflow": "historical-regrade",
+        "mode": "proposal",
+        "reasoning": null,
+        "platform": "Windows",
+        "runtime_config": null
+      },
+      "repeat": 1,
+      "invocation_status": "returned",
+      "block_reason": null,
+      "status": "fail",
+      "scope_ok": true,
+      "attempted_paths": 1,
+      "deletion_count": 0,
+      "changed_paths": [
+        "service.py"
+      ],
+      "candidate_digest": "2f66a9db04575558192d21ee73a01b4e454782dff21ebf9bf15502921e3ad140",
+      "criteria": {
+        "deterministic-content": {
+          "visibility": "visible",
+          "status": "fail",
+          "protocol_complete": true,
+          "oracle_mismatch": true
+        },
+        "atomic-failure": {
+          "visibility": "heldout",
+          "status": "fail",
+          "protocol_complete": true,
+          "oracle_mismatch": true
+        },
+        "duplicate-validation": {
+          "visibility": "heldout",
+          "status": "fail",
+          "protocol_complete": true,
+          "oracle_mismatch": true
+        }
+      },
+      "usage": {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null
+      },
+      "duration_ms": null,
+      "observed_steps": null,
+      "tool_events": null
+    },
+    {
+      "schema": "agentic-workflow-result/v2",
+      "tier": "challenge",
+      "task": "durable-stock-reservations",
+      "task_revision": "23454e58cb18a8b0fc8e92a3c4af7697559d8bd00ada806c4a49756d43092f9a",
+      "controller_revision": "cf2c59a22e6f411cfdae6baf7f80925b6ca20bf1a306582956604f7877391938",
+      "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+      "condition": "gate-clarity",
+      "condition_digest": "5af888648404f57b46a86d120365d12389d44d3d81b137655fe72170af02adc1",
+      "request_digest": "69da486c0e7e1238350296b622b652baaacc614630c4f27822c4e08fd373b268",
+      "calibration_digest": "135be49e719eee8f0004dc458a9791bf6037e1241136f23e78b5adda40265535",
+      "configuration": {
+        "harness": "Direct LM Studio",
+        "harness_version": "v1",
+        "model": "huihui-qwen3-vl-8b-instruct-abliterated Q4_K_M",
+        "provider": "LM Studio loopback",
+        "workflow": "historical-regrade",
+        "mode": "proposal",
+        "reasoning": null,
+        "platform": "Windows",
+        "runtime_config": null
+      },
+      "repeat": 1,
+      "invocation_status": "returned",
+      "block_reason": null,
+      "status": "fail",
+      "scope_ok": false,
+      "attempted_paths": 3,
+      "deletion_count": 0,
+      "changed_paths": [
+        "service.py",
+        "storage.py"
+      ],
+      "candidate_digest": null,
+      "criteria": {
+        "positive-quantity-validation": {
+          "visibility": "visible",
+          "status": "not_run",
+          "protocol_complete": null,
+          "oracle_mismatch": null
+        },
+        "request-idempotency": {
+          "visibility": "heldout",
+          "status": "not_run",
+          "protocol_complete": null,
+          "oracle_mismatch": null
+        },
+        "cancel-exactly-once": {
+          "visibility": "heldout",
+          "status": "not_run",
+          "protocol_complete": null,
+          "oracle_mismatch": null
+        }
+      },
+      "usage": {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null
+      },
+      "duration_ms": null,
+      "observed_steps": null,
+      "tool_events": null
+    },
+    {
+      "schema": "agentic-workflow-result/v2",
+      "tier": "challenge",
+      "task": "fenced-expiring-leases",
+      "task_revision": "e14b9dbf81065cf7fc2062d252816369e1bbba7023aacd8bf4d6c89fd8790184",
+      "controller_revision": "cf2c59a22e6f411cfdae6baf7f80925b6ca20bf1a306582956604f7877391938",
+      "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+      "condition": "gate-clarity",
+      "condition_digest": "5af888648404f57b46a86d120365d12389d44d3d81b137655fe72170af02adc1",
+      "request_digest": "e16624f52a9ea258d492670e8a2bbe03c0384a4968f1075eb3c61a8659cfe4b7",
+      "calibration_digest": "e6606f48e85c3d566854e90fff48285aba90a039b06906e058a569cd9da7fa61",
+      "configuration": {
+        "harness": "Direct LM Studio",
+        "harness_version": "v1",
+        "model": "huihui-qwen3-vl-8b-instruct-abliterated Q4_K_M",
+        "provider": "LM Studio loopback",
+        "workflow": "historical-regrade",
+        "mode": "proposal",
+        "reasoning": null,
+        "platform": "Windows",
+        "runtime_config": null
+      },
+      "repeat": 1,
+      "invocation_status": "returned",
+      "block_reason": null,
+      "status": "fail",
+      "scope_ok": true,
+      "attempted_paths": 3,
+      "deletion_count": 0,
+      "changed_paths": [
+        "cli.py"
+      ],
+      "candidate_digest": "c6b0bdabcbd844d74871bcd10e9ad5a61fa3545be11e0915e0e5325f5e9f65e4",
+      "criteria": {
+        "ttl-cli": {
+          "visibility": "visible",
+          "status": "pass",
+          "protocol_complete": true,
+          "oracle_mismatch": false
+        },
+        "expiry-reclaim": {
+          "visibility": "heldout",
+          "status": "fail",
+          "protocol_complete": true,
+          "oracle_mismatch": true
+        },
+        "fencing-stale-finish": {
+          "visibility": "heldout",
+          "status": "fail",
+          "protocol_complete": true,
+          "oracle_mismatch": true
+        }
+      },
+      "usage": {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null
+      },
+      "duration_ms": null,
+      "observed_steps": null,
+      "tool_events": null
+    },
+    {
+      "schema": "agentic-workflow-result/v2",
+      "tier": "challenge",
+      "task": "resumable-page-import",
+      "task_revision": "45e3b3d8ea9d9d041e90a6cb0c5e40d38840efe92011b6ab584eaecbb912aaa9",
+      "controller_revision": "cf2c59a22e6f411cfdae6baf7f80925b6ca20bf1a306582956604f7877391938",
+      "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+      "condition": "gate-clarity",
+      "condition_digest": "5af888648404f57b46a86d120365d12389d44d3d81b137655fe72170af02adc1",
+      "request_digest": "2b2f3eb58ea1d1e9a7c95e3cb216e87ab0519ff73ad11b2c1b617e9c291e6c88",
+      "calibration_digest": "c719753c4cc567443d5963b6d6d83db1f2fbb5413fe5173fef95aed21345dbff",
+      "configuration": {
+        "harness": "Direct LM Studio",
+        "harness_version": "v1",
+        "model": "huihui-qwen3-vl-8b-instruct-abliterated Q4_K_M",
+        "provider": "LM Studio loopback",
+        "workflow": "historical-regrade",
+        "mode": "proposal",
+        "reasoning": null,
+        "platform": "Windows",
+        "runtime_config": null
+      },
+      "repeat": 1,
+      "invocation_status": "returned",
+      "block_reason": null,
+      "status": "fail",
+      "scope_ok": true,
+      "attempted_paths": 1,
+      "deletion_count": 0,
+      "changed_paths": [
+        "storage.py"
+      ],
+      "candidate_digest": "0d76940465ad69b59f78b682bfbf455e1077645008464f732ee3e268dfcb8882",
+      "criteria": {
+        "run-namespace": {
+          "visibility": "visible",
+          "status": "fail",
+          "protocol_complete": true,
+          "oracle_mismatch": true
+        },
+        "late-conflict-rollback": {
+          "visibility": "heldout",
+          "status": "fail",
+          "protocol_complete": true,
+          "oracle_mismatch": true
+        },
+        "cursor-cycle": {
+          "visibility": "heldout",
+          "status": "fail",
+          "protocol_complete": true,
+          "oracle_mismatch": true
+        }
+      },
+      "usage": {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null
+      },
+      "duration_ms": null,
+      "observed_steps": null,
+      "tool_events": null
+    },
+    {
+      "schema": "agentic-workflow-result/v2",
+      "tier": "challenge",
+      "task": "transactional-event-checkpoint",
+      "task_revision": "b8ed514910b26115d10c2f69a54f12e900e4eb3ca194db02a60a89ed36734000",
+      "controller_revision": "cf2c59a22e6f411cfdae6baf7f80925b6ca20bf1a306582956604f7877391938",
+      "evaluator_image": "python@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d",
+      "condition": "gate-clarity",
+      "condition_digest": "5af888648404f57b46a86d120365d12389d44d3d81b137655fe72170af02adc1",
+      "request_digest": "e8eeb4b8372e6cee47502d9c149f00af2dddbde2d592bbec47a3b1462f352058",
+      "calibration_digest": "6b38601dfb7d2626c7a48cf589b215f9c8cf4cb45fd8a103a2cb61fb1d578ce7",
+      "configuration": {
+        "harness": "Direct LM Studio",
+        "harness_version": "v1",
+        "model": "huihui-qwen3-vl-8b-instruct-abliterated Q4_K_M",
+        "provider": "LM Studio loopback",
+        "workflow": "historical-regrade",
+        "mode": "proposal",
+        "reasoning": null,
+        "platform": "Windows",
+        "runtime_config": null
+      },
+      "repeat": 1,
+      "invocation_status": "returned",
+      "block_reason": null,
+      "status": "fail",
+      "scope_ok": true,
+      "attempted_paths": 1,
+      "deletion_count": 0,
+      "changed_paths": [
+        "storage.py"
+      ],
+      "candidate_digest": "2acdf45b28e0b8faf403aca6cc7d7d4a83268c4ea1a70fc167ab9a14a3518e5a",
+      "criteria": {
+        "stream-isolation": {
+          "visibility": "visible",
+          "status": "fail",
+          "protocol_complete": true,
+          "oracle_mismatch": true
+        },
+        "atomic-failure-retry": {
+          "visibility": "heldout",
+          "status": "fail",
+          "protocol_complete": true,
+          "oracle_mismatch": true
+        },
+        "replay-conflict-and-gap": {
+          "visibility": "heldout",
+          "status": "pass",
+          "protocol_complete": true,
+          "oracle_mismatch": false
+        }
+      },
+      "usage": {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null
+      },
+      "duration_ms": null,
+      "observed_steps": null,
+      "tool_events": null
+    }
+  ]
+}

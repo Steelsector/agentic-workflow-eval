@@ -1,1 +1,8 @@
 * text=auto eol=lf
+# Frozen evaluation bytes: do not normalize the byte-hashed fixtures or runners.
+repo_bench/fixtures/** -text !eol diff
+repo_bench/bench.py -text !eol diff
+repo_bench/linux_arm.py -text !eol diff
+challenge_bench/fixtures/** -text !eol diff
+challenge_bench/bench.py -text !eol diff
+bench_api/__main__.py -text !eol diff

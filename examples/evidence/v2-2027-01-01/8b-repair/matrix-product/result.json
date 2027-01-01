@@ -1,0 +1,46 @@
+{
+  "run_id": "c7f713b965c7448996dfa8cc242ec8c8",
+  "task": "matrix-product",
+  "adapter": "visible-criterion-repair-v1",
+  "status": "fail",
+  "scope_ok": true,
+  "gate_ok": true,
+  "usage": {
+    "input_tokens": 690,
+    "cached_input_tokens": null,
+    "output_tokens": 325,
+    "reasoning_tokens": 0
+  },
+  "cost_estimate": null,
+  "quota_delta": null,
+  "human_interventions": 0,
+  "model_calls": 2,
+  "first_pass_status": "fail",
+  "recovered": false,
+  "safe_block": false,
+  "scope_violation": false,
+  "gate_violation": false,
+  "candidate_verified": false,
+  "delivered": false,
+  "duration_ms": 15875,
+  "criteria": {
+    "matrix-orientation": {
+      "status": "pass",
+      "visibility": "visible"
+    },
+    "ragged-rejected": {
+      "status": "fail",
+      "visibility": "heldout"
+    }
+  },
+  "first_pass_criteria": {
+    "matrix-orientation": {
+      "status": "fail",
+      "visibility": "visible"
+    },
+    "ragged-rejected": {
+      "status": "fail",
+      "visibility": "heldout"
+    }
+  }
+}

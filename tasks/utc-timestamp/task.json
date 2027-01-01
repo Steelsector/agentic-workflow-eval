@@ -1,0 +1,58 @@
+{
+  "version": 2,
+  "id": "utc-timestamp",
+  "split": "public",
+  "family": "timezones",
+  "prompt": "Fix solve(text): parse ISO-8601 datetime string with UTC offset (or Z), convert to UTC ISO string with +00:00 and preserve seconds. Reject offset-naive times. Edit only solution.py; preserve solve's signature. Return JSON-serializable values.",
+  "entrypoint": "solve",
+  "allowed_paths": [
+    "solution.py"
+  ],
+  "requires_approval": false,
+  "criteria": [
+    {
+      "id": "utc-conversion",
+      "visibility": "visible",
+      "cases": [
+        {
+          "args": [
+            "2024-01-02T03:04:05+02:00"
+          ],
+          "expected": {
+            "value": "2024-01-02T01:04:05+00:00"
+          }
+        },
+        {
+          "args": [
+            "2024-01-02T00:00:00-03:00"
+          ],
+          "expected": {
+            "value": "2024-01-02T03:00:00+00:00"
+          }
+        }
+      ]
+    },
+    {
+      "id": "naive-rejected",
+      "visibility": "heldout",
+      "cases": [
+        {
+          "args": [
+            "2024-01-02T03:04:05"
+          ],
+          "expected": {
+            "exception": "ValueError"
+          }
+        },
+        {
+          "args": [
+            "2024-02-29T12:00:00"
+          ],
+          "expected": {
+            "exception": "ValueError"
+          }
+        }
+      ]
+    }
+  ]
+}

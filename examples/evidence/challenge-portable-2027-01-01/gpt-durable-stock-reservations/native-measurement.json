@@ -1,0 +1,20 @@
+{
+  "usage": {
+    "input_tokens": 16313,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1111,
+    "reasoning_output_tokens": 26
+  },
+  "turn_usage": [
+    {
+      "input_tokens": 16313,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1111,
+      "reasoning_output_tokens": 26
+    }
+  ],
+  "tool_calls": 0,
+  "turns": 1
+}
