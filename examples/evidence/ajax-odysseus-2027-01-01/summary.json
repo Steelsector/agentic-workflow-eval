@@ -1,0 +1,48 @@
+{
+  "groups": {
+    "direct": {
+      "attempts": 15,
+      "strict_pass": 11,
+      "answer_oracle_pass": 14,
+      "input_tokens": 24186,
+      "cached_input_tokens": 22157,
+      "uncached_input_tokens": 2029,
+      "output_tokens": 915,
+      "mean_seconds": 2.008,
+      "median_seconds": 1.97,
+      "task_passes": {
+        "no_tool": 0,
+        "lookup": 3,
+        "chain": 3,
+        "recovery": 3,
+        "incomplete": 2
+      },
+      "model_calls": 37
+    },
+    "odysseus": {
+      "attempts": 15,
+      "strict_pass": 11,
+      "answer_oracle_pass": 12,
+      "input_tokens": 58618,
+      "cached_input_tokens": 44478,
+      "uncached_input_tokens": 14140,
+      "output_tokens": 1091,
+      "mean_seconds": 2.985,
+      "median_seconds": 2.499,
+      "task_passes": {
+        "no_tool": 3,
+        "lookup": 2,
+        "chain": 1,
+        "recovery": 2,
+        "incomplete": 3
+      },
+      "model_calls": 42
+    }
+  },
+  "paired_outcomes": {
+    "both_pass": 7,
+    "direct_only": 4,
+    "odysseus_only": 4,
+    "both_fail": 0
+  }
+}
