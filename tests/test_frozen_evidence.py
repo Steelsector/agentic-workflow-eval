@@ -1,5 +1,6 @@
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -27,10 +28,15 @@ class FrozenEvidenceTests(unittest.TestCase):
                     self.assertFalse(p.is_absolute() or ".." in p.parts)
                     self.assertIn(p.parts[0],("workflow_eval","bench_api","repo_bench","challenge_bench","tasks","conditions"))
                 archive.extractall(checkout)
+            # Exercise an inherited import path that would resolve the current controller instead.
+            env={**os.environ,"PYTHONPATH":str(ROOT),"PYTHONSAFEPATH":"1"}
+            def invoke(module,*args):
+                completed=subprocess.run([sys.executable,"-E","-S","-B","-m",module,*map(str,args)],cwd=checkout,
+                    env=env,capture_output=True,text=True,encoding="utf-8",timeout=60)
+                self.assertEqual(completed.returncode,0,completed.stderr or completed.stdout)
+                return completed.stdout
             def run(module,*args):
-                completed=subprocess.run([sys.executable,"-B","-m",module,*map(str,args)],cwd=checkout,
-                    capture_output=True,text=True,encoding="utf-8",timeout=60,check=True)
-                return json.loads(completed.stdout)
+                return json.loads(invoke(module,*args))
             challenge=EVIDENCE/"challenge-portable-2027-01-01"
             self.assertEqual(run("bench_api","validate",challenge/"submission.json")["results"],10)
             self.assertEqual(run("bench_api","validate",challenge/"portable-control-submission.json")["results"],4)
@@ -38,7 +44,7 @@ class FrozenEvidenceTests(unittest.TestCase):
             repo=EVIDENCE/"repo-editing-2027-01-01"
             self.assertEqual(run("repo_bench.report",repo/"opencode-windows",repo/"codex-wsl"),json.loads((repo/"comparison.json").read_text(encoding="utf-8")))
             for module in ("bench_api.replay","bench_api.report"):
-                subprocess.run([sys.executable,"-B","-m",module,"--help"],cwd=checkout,capture_output=True,check=True,timeout=10)
+                invoke(module,"--help")
         # Current release never accepts an old controller binding.
         from bench_api import __main__ as api
         old=json.loads((challenge/"submission.json").read_text(encoding="utf-8"))
