@@ -18,7 +18,8 @@ class FrozenEvidenceTests(unittest.TestCase):
     def test_exact_historical_controller_and_reports(self):
         self.assertEqual(hashlib.sha256(ARCHIVE.read_bytes()).hexdigest(),ARCHIVE_SHA)
         with tempfile.TemporaryDirectory() as td:
-            checkout=Path(td)
+            # Canonicalize Windows 8.3 temp paths before the archived controller starts.
+            checkout=Path(td).resolve()
             with zipfile.ZipFile(ARCHIVE) as archive:
                 files=archive.namelist()
                 self.assertEqual(len(files),282)
